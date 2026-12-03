@@ -45,6 +45,21 @@ Bio-Bank-App/
 
 For a video guide on starting the server with Live Server in VS Code, see: [How to use Live Server in VS Code](https://www.youtube.com/watch?v=9kEOkw_LvGU)
 
+### Automatic startup on Windows
+
+Install Node.js, then run `run_v2.bat` and approve the administrator prompt. It registers a Windows scheduled task that starts the server at boot, even before sign-in, and restarts it if it exits. Open `http://localhost:8000/login.html` to check the app. The application folder and Node.js executable must remain accessible to the Windows SYSTEM account.
+
+To stop or start the server, open PowerShell as Administrator and run:
+
+```powershell
+Stop-ScheduledTask -TaskName "BioBank_NodeJS_Server"
+Start-ScheduledTask -TaskName "BioBank_NodeJS_Server"
+```
+
+Run both commands in order to restart the server. Stopping the task does not disable automatic startup at the next boot.
+
+If the server does not start, check `%ProgramData%\BioBank\server-startup.log` and the `BioBank_NodeJS_Server` task in Task Scheduler. Make sure port 8000 is not already in use. To disable automatic startup, delete that task in Task Scheduler.
+
 ## Version Control
 
 ### Version 1.7.1
@@ -128,8 +143,8 @@ Issues Resolved:
 
 - Issue resolved with excel download where Tissue Box Name column was missing for FT
 - Issue resolved related mrn not being displayed and data getting cleared in bbnmrn node in firbase (tested at 3G network)
-  1. Added condition to check mrn and bioBankId.
-  2. Added loading screen to waiting mrn and data is loaded
+    1. Added condition to check mrn and bioBankId.
+    2. Added loading screen to waiting mrn and data is loaded
 
 <hr>
 
@@ -233,7 +248,7 @@ Following features and changes have been incorporates:
 - Issue related to entries being updated in the wrong sequence order is resolved.
 - Options for the question "Other Tissue / Organ Involvement" in Endometrium cancer have been updated.
 - Issues in the Sample search tab are resolved.
-<hr>
+  <hr>
 
 ### Version 1.8.7
 
@@ -243,63 +258,63 @@ Following features and changes have been incorporates:
 2. The issue related to the Histological Subtype in the cervical cancer sample search has been resolved.
 3. For Grade in Ovary Cancer type:
    The following options are available by default:
-   1. Not applicable
-   2. GB, borderline tumor
-   3. G1, well-differentiated
-   4. G2, moderately differentiated
-   5. G3, poorly differentiated
-   6. GX, cannot be assessed
+    1. Not applicable
+    2. GB, borderline tumor
+    3. G1, well-differentiated
+    4. G2, moderately differentiated
+    5. G3, poorly differentiated
+    6. GX, cannot be assessed
 
-   Additional grade options are dynamically added based on the selected Histological Subtype as follows:
-   1. Microinvasive mucinous adenocarcinoma
-      - FIGO Grade 1 (5% or less of non-squamous solid growth)
-      - FIGO Grade 2 (6% to 50% of non-squamous solid growth)
-      - FIGO Grade 3 (more than 50% of non-squamous solid growth)
-      - Silverberg Grade 1 (scores 3–5)
-      - Silverberg Grade 2 (scores 6–7)
-      - Silverberg Grade 3 (scores 8–9)
-      - Low-grade, growth pattern-based
-      - High-grade, growth pattern-based
-      - Other growth pattern-based grading
+    Additional grade options are dynamically added based on the selected Histological Subtype as follows:
+    1. Microinvasive mucinous adenocarcinoma
+        - FIGO Grade 1 (5% or less of non-squamous solid growth)
+        - FIGO Grade 2 (6% to 50% of non-squamous solid growth)
+        - FIGO Grade 3 (more than 50% of non-squamous solid growth)
+        - Silverberg Grade 1 (scores 3–5)
+        - Silverberg Grade 2 (scores 6–7)
+        - Silverberg Grade 3 (scores 8–9)
+        - Low-grade, growth pattern-based
+        - High-grade, growth pattern-based
+        - Other growth pattern-based grading
 
-   2. Mucinous adenocarcinoma
-      - FIGO Grade 1 (5% or less of non-squamous solid growth)
-      - FIGO Grade 2 (6% to 50% of non-squamous solid growth)
-      - FIGO Grade 3 (more than 50% of non-squamous solid growth)
-      - Silverberg Grade 1 (scores 3–5)
-      - Silverberg Grade 2 (scores 6–7)
-      - Silverberg Grade 3 (scores 8–9)
-      - Low-grade, growth pattern-based
-      - High-grade, growth pattern-based
-      - Other growth pattern-based grading
+    2. Mucinous adenocarcinoma
+        - FIGO Grade 1 (5% or less of non-squamous solid growth)
+        - FIGO Grade 2 (6% to 50% of non-squamous solid growth)
+        - FIGO Grade 3 (more than 50% of non-squamous solid growth)
+        - Silverberg Grade 1 (scores 3–5)
+        - Silverberg Grade 2 (scores 6–7)
+        - Silverberg Grade 3 (scores 8–9)
+        - Low-grade, growth pattern-based
+        - High-grade, growth pattern-based
+        - Other growth pattern-based grading
 
-   3. Endometrioid carcinoma
-      - FIGO Grade 1 (5% or less of non-squamous solid growth)
-      - FIGO Grade 2 (6% to 50% of non-squamous solid growth)
-      - FIGO Grade 3 (more than 50% of non-squamous solid growth)
-      - Silverberg Grade 1 (scores 3–5)
-      - Silverberg Grade 2 (scores 6–7)
-      - Silverberg Grade 3 (scores 8–9)
+    3. Endometrioid carcinoma
+        - FIGO Grade 1 (5% or less of non-squamous solid growth)
+        - FIGO Grade 2 (6% to 50% of non-squamous solid growth)
+        - FIGO Grade 3 (more than 50% of non-squamous solid growth)
+        - Silverberg Grade 1 (scores 3–5)
+        - Silverberg Grade 2 (scores 6–7)
+        - Silverberg Grade 3 (scores 8–9)
 
-   4. Endometrioid carcinoma, seromucinous type
-      - FIGO Grade 1 (5% or less of non-squamous solid growth)
-      - FIGO Grade 2 (6% to 50% of non-squamous solid growth)
-      - FIGO Grade 3 (more than 50% of non-squamous solid growth)
-      - Silverberg Grade 1 (scores 3–5)
-      - Silverberg Grade 2 (scores 6–7)
-      - Silverberg Grade 3 (scores 8–9)
+    4. Endometrioid carcinoma, seromucinous type
+        - FIGO Grade 1 (5% or less of non-squamous solid growth)
+        - FIGO Grade 2 (6% to 50% of non-squamous solid growth)
+        - FIGO Grade 3 (more than 50% of non-squamous solid growth)
+        - Silverberg Grade 1 (scores 3–5)
+        - Silverberg Grade 2 (scores 6–7)
+        - Silverberg Grade 3 (scores 8–9)
 
-   5. Sertoli-Leydig cell tumor
-      - Grade 1 (low-grade)
-      - Grade 2 (high-grade)
-      - Grade 3 (high-grade)
+    5. Sertoli-Leydig cell tumor
+        - Grade 1 (low-grade)
+        - Grade 2 (high-grade)
+        - Grade 3 (high-grade)
 
-   6. Immature teratoma
-      - Low-grade
-      - High-grade
-      - Grade 1 (low-grade)
-      - Grade 2 (high-grade)
-      - Grade 3 (high-grade)
+    6. Immature teratoma
+        - Low-grade
+        - High-grade
+        - Grade 1 (low-grade)
+        - Grade 2 (high-grade)
+        - Grade 3 (high-grade)
 
 <hr>
 
@@ -416,49 +431,48 @@ Following features and changes have been incorporates:
 
 Head & Neck Cancer Sample Entry Form Updates:
 
-  - Changed "Head & Neck Cancer type" to "Head & Neck location".
-  - Reordered fields on the second page so that "Head & Neck location", "Tumour site", and "Tumour subsite" appear first.
-  - Updated the "HPV status" option "Others" to "NA".
-  - Updated "Tumour subsite" so that textbox-entry is only available for the "Others" option.
-  - Configured "HPV status" and "p16 IHC" to appear only when "Tumour site" is set to "Oropharynx".
-  - Mapped options for "HPV independent Histological subtype" to "Equivocal", "Unknown", and "NA" alongside "Negative".
-  - Enabled the text box for "Closest Specimen Margin(s) to Invasive Tumor" and "Specimen Margin(s) Involved by Invasive Tumor (per orientation)" when "Specify location(s) of closest specimen margin" is selected.
-  - Added fields similar to Cervical Cancer NART (and its related fields) to the first page.
-  - Updated "Macroscopic Tumor Extent" to appear only when "Major and minor Salivary Gland" is selected in "Head & Neck location". For all other types, a separate "pTNM" field is included after "Tumor Extent".
-  - Changed "Number of Tested Nodes" and "Number of Positive Nodes" to numeric input fields.
-  - Removed the "Regional lymph nodes present" option under "Regional Lymph Node Status".
-  - Conditional logic updates for "Regional Lymph Node Status":
-      - Selecting "Not applicable (no regional lymph nodes submitted or found)" hides: "Number of Nodes tested", "Number of Positive Nodes", "Nodal site with tumour", "Laterality of Lymph Node(s) with Tumour", "Size of Largest Nodal Metastatic Deposit (cm)", and "Extranodal Extension (ENE)".
-      - Entering 0 for "Number of Positive Nodes" hides: "Nodal site with tumour", "Laterality of Lymph Node(s) with Tumor", "Size of Largest Nodal Metastatic Deposit (cm)", and "Extranodal Extension (ENE)".
-  - Added a text box to the "Other" option in "Histological Type", and removed the text box entry from the related "Histological Subtype" options.
-  - Added "Minor Salivary Gland" to the "Tumour Site" options.
+- Changed "Head & Neck Cancer type" to "Head & Neck location".
+- Reordered fields on the second page so that "Head & Neck location", "Tumour site", and "Tumour subsite" appear first.
+- Updated the "HPV status" option "Others" to "NA".
+- Updated "Tumour subsite" so that textbox-entry is only available for the "Others" option.
+- Configured "HPV status" and "p16 IHC" to appear only when "Tumour site" is set to "Oropharynx".
+- Mapped options for "HPV independent Histological subtype" to "Equivocal", "Unknown", and "NA" alongside "Negative".
+- Enabled the text box for "Closest Specimen Margin(s) to Invasive Tumor" and "Specimen Margin(s) Involved by Invasive Tumor (per orientation)" when "Specify location(s) of closest specimen margin" is selected.
+- Added fields similar to Cervical Cancer NART (and its related fields) to the first page.
+- Updated "Macroscopic Tumor Extent" to appear only when "Major and minor Salivary Gland" is selected in "Head & Neck location". For all other types, a separate "pTNM" field is included after "Tumor Extent".
+- Changed "Number of Tested Nodes" and "Number of Positive Nodes" to numeric input fields.
+- Removed the "Regional lymph nodes present" option under "Regional Lymph Node Status".
+- Conditional logic updates for "Regional Lymph Node Status":
+    - Selecting "Not applicable (no regional lymph nodes submitted or found)" hides: "Number of Nodes tested", "Number of Positive Nodes", "Nodal site with tumour", "Laterality of Lymph Node(s) with Tumour", "Size of Largest Nodal Metastatic Deposit (cm)", and "Extranodal Extension (ENE)".
+    - Entering 0 for "Number of Positive Nodes" hides: "Nodal site with tumour", "Laterality of Lymph Node(s) with Tumor", "Size of Largest Nodal Metastatic Deposit (cm)", and "Extranodal Extension (ENE)".
+- Added a text box to the "Other" option in "Histological Type", and removed the text box entry from the related "Histological Subtype" options.
+- Added "Minor Salivary Gland" to the "Tumour Site" options.
 
 General Form Updates:
 
-  - Moved the "sTILs Percent Scores" field to the Metadata form (updated across Head and Neck, Breast, and Lung Cancer Sample Entry forms).
-
+- Moved the "sTILs Percent Scores" field to the Metadata form (updated across Head and Neck, Breast, and Lung Cancer Sample Entry forms).
 
 <hr>
 
 ### Version 1.9.6
 
-   - Fixed the issue where "Histological Type" did not populate at Resection to Event and Biopsy to Resection.
-   - Resolved the issue where the NART and related questions were not populating in Excel.
-   - Resolved the issue where "Regional lymph nodes present" and related fields were not hiding.
-   - Added "Others" to the "Surgeon name" field in Lung Cancer.
-   - Added "sTILs Percent Scores" to all other cancer types.
-   - Updated the option from "germine" to "germline" in the "Genetic Testing Results" field for Ovarian Cancer.
-   - Replaced "BRCA NGS" with "BRCA NGS Panel" in Ovarian Cancer.
-   - Removed the field "Mutation report available Y/N" below "Surgery date" in Form 2 for Ovarian Cancer.
-   - Configured Locoregional Chemotherapy in Ovarian Cancer so that selecting HIPEC, NIPEC, or PIDAC displays the related fields.
-   - Removed IHC and KI67 from Form 3 in Ovarian Cancer.
+- Fixed the issue where "Histological Type" did not populate at Resection to Event and Biopsy to Resection.
+- Resolved the issue where the NART and related questions were not populating in Excel.
+- Resolved the issue where "Regional lymph nodes present" and related fields were not hiding.
+- Added "Others" to the "Surgeon name" field in Lung Cancer.
+- Added "sTILs Percent Scores" to all other cancer types.
+- Updated the option from "germine" to "germline" in the "Genetic Testing Results" field for Ovarian Cancer.
+- Replaced "BRCA NGS" with "BRCA NGS Panel" in Ovarian Cancer.
+- Removed the field "Mutation report available Y/N" below "Surgery date" in Form 2 for Ovarian Cancer.
+- Configured Locoregional Chemotherapy in Ovarian Cancer so that selecting HIPEC, NIPEC, or PIDAC displays the related fields.
+- Removed IHC and KI67 from Form 3 in Ovarian Cancer.
 
 <hr>
 
 ### Version 1.9.7
 
-   - Resolved an issue where "Dosage & Fractions" were not displayed in Excel for Head and Neck Cancer.
-   - Added "Surgeon Name (Other)" column in Excel for Lung Cancer.
-   - Removed the 'IHC' and 'KI67' columns from the Excel export for Ovarian cancer.
+- Resolved an issue where "Dosage & Fractions" were not displayed in Excel for Head and Neck Cancer.
+- Added "Surgeon Name (Other)" column in Excel for Lung Cancer.
+- Removed the 'IHC' and 'KI67' columns from the Excel export for Ovarian cancer.
 
 <hr>

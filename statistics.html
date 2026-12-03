@@ -1,528 +1,528 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bio Bank | Home</title>
-    <link rel="icon" type="image/png" href="assets/images/main_logo.png" />
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Round|Material+Icons+Sharp|Material+Icons+Two+Tone" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Bio Bank | Home</title>
+        <link rel="icon" type="image/png" href="assets/images/main_logo.png" />
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Round|Material+Icons+Sharp|Material+Icons+Two+Tone" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-    <!-- Bootstrap 4.6 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+        <!-- Bootstrap 4.6 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
 
-    <!-- Bootstrap Select -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/css/bootstrap-select.min.css" />
+        <!-- Bootstrap Select -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/css/bootstrap-select.min.css" />
 
-    <!-- Bootstrap Datepicker -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
+        <!-- Bootstrap Datepicker -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
 
-    <!-- jQuery UI -->
-    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+        <!-- jQuery UI -->
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
 
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <!-- jQuery -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <!-- Bootstrap Bundle (includes Popper) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Bootstrap Bundle (includes Popper) -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- jQuery UI -->
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+        <!-- jQuery UI -->
+        <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
 
-    <!-- Bootstrap Datepicker -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+        <!-- Bootstrap Datepicker -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
 
-    <!-- Moment -->
-    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js"></script>
+        <!-- Moment -->
+        <script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js"></script>
 
-    <!-- Tempus Dominus -->
-    <script src="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4@5.39.0/build/js/tempusdominus-bootstrap-4.min.js"></script>
+        <!-- Tempus Dominus -->
+        <script src="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4@5.39.0/build/js/tempusdominus-bootstrap-4.min.js"></script>
 
-    <!-- ECharts -->
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.0.2/dist/echarts.min.js"></script>
+        <!-- ECharts -->
+        <script src="https://cdn.jsdelivr.net/npm/echarts@5.0.2/dist/echarts.min.js"></script>
 
-    <!-- Firebase -->
-    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-database-compat.js"></script>
+        <!-- Firebase -->
+        <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-auth-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-database-compat.js"></script>
 
-    <!-- Your Scripts -->
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/statistics.css" />
-    <script src="./assets/js/chart.js"></script>
-    <script src="./assets/js/index.js"></script>
-  </head>
+        <!-- Your Scripts -->
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/statistics.css" />
+        <script src="./assets/js/chart.js"></script>
+        <script src="./assets/js/index.js"></script>
+    </head>
 
-  <body>
-    <img class="navbar-image-logo2" src="assets/images/bio_bank_option1.png" />
-    <nav class="navbar sticky-top navbar-expand-lg navbar-light app-navbar">
-      <div class="container-fluid">
-        <a class="navbar-brand" style="background-color: #fff"> </a>
-        <div class="mx-auto p-2">
-          <ul class="nav nav-pills nav-fill">
-            <li class="nav-item">
-              <a class="nav-link active" href="#">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="home.html">Sample</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="search.html">Search</a>
-            </li>
-            <li class="nav-item position-relative">
-              <a class="nav-link" href="todo.html">To-Do list<span id="todoBadge" class="badge badge-pill badge-danger todo-badge">0</span></a>
-            </li>
-          </ul>
-        </div>
-        <div id="loading" class="spinmodal" style="display: none">
-          <!-- Initially hidden -->
-          <div class="spinmodal-content">
-            <div class="row">
-              <div class="col-4">
-                <div class="spinner"></div>
-                <!-- Spinner circle -->
-              </div>
-              <div class="col-8">
-                <h3 style="align-content: center; padding-top: 20px">Loading...</h3>
-              </div>
+    <body>
+        <img class="navbar-image-logo2" src="assets/images/bio_bank_option1.png" />
+        <nav class="navbar sticky-top navbar-expand-lg navbar-light app-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand" style="background-color: #fff"> </a>
+                <div class="mx-auto p-2">
+                    <ul class="nav nav-pills nav-fill">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="home.html">Sample</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="search.html">Search</a>
+                        </li>
+                        <li class="nav-item position-relative">
+                            <a class="nav-link" href="todo.html">To-Do list<span id="todoBadge" class="badge badge-pill badge-danger todo-badge">0</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="loading" class="spinmodal" style="display: none">
+                    <!-- Initially hidden -->
+                    <div class="spinmodal-content">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="spinner"></div>
+                                <!-- Spinner circle -->
+                            </div>
+                            <div class="col-8">
+                                <h3 style="align-content: center; padding-top: 20px">Loading...</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
+        </nav>
+        <div class="d-flex ms-auto align-items-center justify-content-center" style="position: absolute; top: 8px; right: 8px; z-index: 2000; pointer-events: auto; background-color: rgba(25, 145, 201, 1); width: 50px; height: 50px">
+            <button onclick="logout()" id="logout" type="button" class="btn btn-link p-0 w-100 h-100 d-flex align-items-center justify-content-center" aria-label="Logout" title="Logout" style="line-height: 1">
+                <span class="material-icons text-white" style="font-size: 28px">logout</span>
+            </button>
         </div>
-      </div>
-    </nav>
-    <div class="d-flex ms-auto align-items-center justify-content-center" style="position: absolute; top: 8px; right: 8px; z-index: 2000; pointer-events: auto; background-color: rgba(25, 145, 201, 1); width: 50px; height: 50px">
-      <button onclick="logout()" id="logout" type="button" class="btn btn-link p-0 w-100 h-100 d-flex align-items-center justify-content-center" aria-label="Logout" title="Logout" style="line-height: 1">
-        <span class="material-icons text-white" style="font-size: 28px">logout</span>
-      </button>
-    </div>
-    <div class="wrapper container">
-      <div class="row" style="justify-content: center">
-        <div class="form-group col-xs-2 mr-2">
-          <label for="optionInput">Date</label>
-          <select id="optionInput" class="form-control">
-            <option value="day">Day</option>
-            <option value="week">Week</option>
-            <option value="month">Month</option>
-            <option value="custom">Custom</option>
-          </select>
+        <div class="wrapper container">
+            <div class="row" style="justify-content: center">
+                <div class="form-group col-xs-2 mr-2">
+                    <label for="optionInput">Date</label>
+                    <select id="optionInput" class="form-control">
+                        <option value="day">Day</option>
+                        <option value="week">Week</option>
+                        <option value="month">Month</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                <div class="form-group col-xs-2 mr-2">
+                    <label for="startInput">From</label>
+                    <input type="text" id="startInput" class="form-control" placeholder="Select start date" disabled />
+                </div>
+                <!-- To Date/Month Picker -->
+                <div class="form-group col-xs-2">
+                    <label for="endInput">To</label>
+                    <input type="text" id="endInput" class="form-control" placeholder="Select end date" disabled />
+                </div>
+                <!-- Submit Button -->
+                <div class="form-group col-1">
+                    <label for="searchBtn">Search</label>
+                    <button type="submit" class="btn btn-primary" id="searchBtn">Submit</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="container mt-5 col-lg-6">
+                    <h4 class="section-title" style="color: #0099e0; font-weight: bolder">Total Samples: <span id="samples"></span></h4>
+                </div>
+            </div>
+            <div class="row">
+                <div class="container mt-5 col-lg-6">
+                    <h6 class="section-title">Age Segregation</h6>
+                    <div id="chart1" style="width: 100%; height: 250px"></div>
+                </div>
+                <div class="container mt-5 col-lg-6">
+                    <h6 class="section-title">Type of Cancer</h6>
+                    <div id="chart2" style="width: 100%; height: 250px"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="container mt-5 col-lg-6">
+                    <h6 class="section-title">Procedure</h6>
+                    <div id="chart3" style="width: 100%; height: 250px"></div>
+                </div>
+                <div class="container mt-5 col-lg-6">
+                    <h6 class="section-title">Sample Type</h6>
+                    <div id="chart4" style="width: 100%; height: 250px"></div>
+                </div>
+            </div>
         </div>
-        <div class="form-group col-xs-2 mr-2">
-          <label for="startInput">From</label>
-          <input type="text" id="startInput" class="form-control" placeholder="Select start date" disabled />
-        </div>
-        <!-- To Date/Month Picker -->
-        <div class="form-group col-xs-2">
-          <label for="endInput">To</label>
-          <input type="text" id="endInput" class="form-control" placeholder="Select end date" disabled />
-        </div>
-        <!-- Submit Button -->
-        <div class="form-group col-1">
-          <label for="searchBtn">Search</label>
-          <button type="submit" class="btn btn-primary" id="searchBtn">Submit</button>
-        </div>
-      </div>
-      <div class="row">
-        <div class="container mt-5 col-lg-6">
-          <h4 class="section-title" style="color: #0099e0; font-weight: bolder">Total Samples: <span id="samples"></span></h4>
-        </div>
-      </div>
-      <div class="row">
-        <div class="container mt-5 col-lg-6">
-          <h6 class="section-title">Age Segregation</h6>
-          <div id="chart1" style="width: 100%; height: 250px"></div>
-        </div>
-        <div class="container mt-5 col-lg-6">
-          <h6 class="section-title">Type of Cancer</h6>
-          <div id="chart2" style="width: 100%; height: 250px"></div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="container mt-5 col-lg-6">
-          <h6 class="section-title">Procedure</h6>
-          <div id="chart3" style="width: 100%; height: 250px"></div>
-        </div>
-        <div class="container mt-5 col-lg-6">
-          <h6 class="section-title">Sample Type</h6>
-          <div id="chart4" style="width: 100%; height: 250px"></div>
-        </div>
-      </div>
-    </div>
-    <footer id="footer">
-      <div class="container footer-bottom clearfix">
-        <div class="copyright">
-          &copy; Copyright <strong><span></span></strong>. All Rights Reserved
-        </div>
-        <div class="credits"></div>
-        <div class="version" style="float: right; font-size: 12px; color: rgb(255, 255, 255)">Version 1.9.7</div>
-      </div>
-    </footer>
-    <script>
-      if (!sessionStorage.getItem("isLoggedIn") || sessionStorage.getItem("isLoggedIn") !== "true") {
-        window.location.href = "login.html";
-      }
-      $(document).ready(function () {
-        let startInput = $("#startInput");
-        let endInput = $("#endInput");
+        <footer id="footer">
+            <div class="container footer-bottom clearfix">
+                <div class="copyright">
+                    &copy; Copyright <strong><span></span></strong>. All Rights Reserved
+                </div>
+                <div class="credits"></div>
+                <div class="version" style="float: right; font-size: 12px; color: rgb(255, 255, 255)">Version 1.9.7</div>
+            </div>
+        </footer>
+        <script>
+            if (!sessionStorage.getItem("isLoggedIn") || sessionStorage.getItem("isLoggedIn") !== "true") {
+                window.location.href = "login.html";
+            }
+            $(document).ready(function () {
+                let startInput = $("#startInput");
+                let endInput = $("#endInput");
 
-        $("#optionInput").on("change", function () {
-          let selectedOption = $(this).val();
+                $("#optionInput").on("change", function () {
+                    let selectedOption = $(this).val();
 
-          startInput.val("");
-          endInput.val("");
+                    startInput.val("");
+                    endInput.val("");
 
-          localStorage.removeItem("startInput");
-          localStorage.removeItem("endInput");
+                    localStorage.removeItem("startInput");
+                    localStorage.removeItem("endInput");
 
-          startInput.datepicker("destroy");
-          endInput.datepicker("destroy");
+                    startInput.datepicker("destroy");
+                    endInput.datepicker("destroy");
 
-          if (selectedOption === "day") {
-            let currentDate = new Date();
-            let formattedDate = currentDate.toLocaleDateString("en-IN", {
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-            });
+                    if (selectedOption === "day") {
+                        let currentDate = new Date();
+                        let formattedDate = currentDate.toLocaleDateString("en-IN", {
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                        });
 
-            startInput.attr("placeholder", formattedDate);
-            endInput.attr("placeholder", formattedDate);
+                        startInput.attr("placeholder", formattedDate);
+                        endInput.attr("placeholder", formattedDate);
 
-            startInput.attr("disabled", true);
-            endInput.attr("disabled", true);
-            localStorage.setItem("startInput", formattedDate);
-            localStorage.setItem("endInput", formattedDate);
-          } else if (selectedOption === "month") {
-            let currentDate = new Date();
-            let startDate = new Date(currentDate);
-            startDate.setDate(currentDate.getDate() - 30); // 30 days ago
-            let endDate = currentDate;
-            let formattedStartDate = startDate.toLocaleDateString("en-IN", {
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-            });
-            let formattedEndDate = endDate.toLocaleDateString("en-IN", {
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-            });
-            startInput.attr("placeholder", formattedStartDate);
-            endInput.attr("placeholder", formattedEndDate);
-            startInput.attr("disabled", true);
-            endInput.attr("disabled", true);
-            localStorage.setItem("startInput", formattedStartDate);
-            localStorage.setItem("endInput", formattedEndDate);
-          } else if (selectedOption === "week") {
-            let currentDate = new Date();
+                        startInput.attr("disabled", true);
+                        endInput.attr("disabled", true);
+                        localStorage.setItem("startInput", formattedDate);
+                        localStorage.setItem("endInput", formattedDate);
+                    } else if (selectedOption === "month") {
+                        let currentDate = new Date();
+                        let startDate = new Date(currentDate);
+                        startDate.setDate(currentDate.getDate() - 30); // 30 days ago
+                        let endDate = currentDate;
+                        let formattedStartDate = startDate.toLocaleDateString("en-IN", {
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                        });
+                        let formattedEndDate = endDate.toLocaleDateString("en-IN", {
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                        });
+                        startInput.attr("placeholder", formattedStartDate);
+                        endInput.attr("placeholder", formattedEndDate);
+                        startInput.attr("disabled", true);
+                        endInput.attr("disabled", true);
+                        localStorage.setItem("startInput", formattedStartDate);
+                        localStorage.setItem("endInput", formattedEndDate);
+                    } else if (selectedOption === "week") {
+                        let currentDate = new Date();
 
-            let startDate = new Date(currentDate);
-            startDate.setDate(currentDate.getDate() - 7); // 30 days ago
-            let endDate = currentDate;
-            let formattedStartDate = startDate.toLocaleDateString("en-IN", {
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-            });
-            let formattedEndDate = endDate.toLocaleDateString("en-IN", {
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-            });
+                        let startDate = new Date(currentDate);
+                        startDate.setDate(currentDate.getDate() - 7); // 30 days ago
+                        let endDate = currentDate;
+                        let formattedStartDate = startDate.toLocaleDateString("en-IN", {
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                        });
+                        let formattedEndDate = endDate.toLocaleDateString("en-IN", {
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                        });
 
-            startInput.attr("placeholder", formattedStartDate);
-            endInput.attr("placeholder", formattedEndDate);
+                        startInput.attr("placeholder", formattedStartDate);
+                        endInput.attr("placeholder", formattedEndDate);
 
-            startInput.attr("disabled", true);
-            endInput.attr("disabled", true);
-            localStorage.setItem("startInput", formattedStartDate);
-            localStorage.setItem("endInput", formattedEndDate);
-          } else if (selectedOption === "custom") {
-            startInput.attr("disabled", false);
-            endInput.attr("disabled", false);
-            startInput.attr("placeholder", "Start date");
-            endInput.attr("placeholder", "End date");
+                        startInput.attr("disabled", true);
+                        endInput.attr("disabled", true);
+                        localStorage.setItem("startInput", formattedStartDate);
+                        localStorage.setItem("endInput", formattedEndDate);
+                    } else if (selectedOption === "custom") {
+                        startInput.attr("disabled", false);
+                        endInput.attr("disabled", false);
+                        startInput.attr("placeholder", "Start date");
+                        endInput.attr("placeholder", "End date");
 
-            startInput
-              .datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                todayHighlight: true,
-              })
-              .on("change", function () {
-                var st = this.value;
-                let currentDate = new Date();
-                let sunday = new Date(currentDate.setDate(st));
+                        startInput
+                            .datepicker({
+                                format: "dd/mm/yyyy",
+                                autoclose: true,
+                                todayHighlight: true,
+                            })
+                            .on("change", function () {
+                                var st = this.value;
+                                let currentDate = new Date();
+                                let sunday = new Date(currentDate.setDate(st));
 
-                let formattedSunday = sunday.toLocaleDateString("en-In", {
-                  year: "numeric",
-                  month: "2-digit",
-                  day: "2-digit",
+                                let formattedSunday = sunday.toLocaleDateString("en-In", {
+                                    year: "numeric",
+                                    month: "2-digit",
+                                    day: "2-digit",
+                                });
+
+                                localStorage.setItem("startInput", st);
+                            });
+
+                        endInput
+                            .datepicker({
+                                format: "dd/mm/yyyy",
+                                autoclose: true,
+                                todayHighlight: true,
+                            })
+                            .on("change", function () {
+                                var et = this.value;
+                                let currentDate = new Date();
+                                let endday = new Date(currentDate.setDate(et));
+
+                                let eformattedDate = endday.toLocaleDateString("en-In", {
+                                    year: "numeric",
+                                    month: "2-digit",
+                                    day: "2-digit",
+                                });
+
+                                localStorage.setItem("endInput", et);
+                            });
+                    } else {
+                        console.error("Invalid date format. Please enter dates in dd/mm/yyyy format.");
+                    }
                 });
+            });
+        </script>
 
-                localStorage.setItem("startInput", st);
-              });
+        <script>
+            function logout() {
+                sessionStorage.removeItem("isLoggedIn");
+                sessionStorage.removeItem("userName");
+                window.location.href = "login.html";
+            }
+        </script>
+        <script>
+            const app = firebase.initializeApp(firebaseConfig);
+            const db = firebase.database(app);
 
-            endInput
-              .datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                todayHighlight: true,
-              })
-              .on("change", function () {
-                var et = this.value;
+            let clickEvent = false;
+            document.addEventListener("DOMContentLoaded", function () {
+                document.getElementById("searchBtn").addEventListener("click", populateGraph);
+            });
+            window.onload = function () {
+                document.getElementById("optionInput").value = "select";
+                localStorage.setItem("startInput", "");
+                localStorage.setItem("endInput", "");
+                clickEvent = true;
+                document.getElementById("optionInput").value = "month";
+                $("#optionInput").trigger("change"); // Trigger the change event to load the data
                 let currentDate = new Date();
-                let endday = new Date(currentDate.setDate(et));
-
-                let eformattedDate = endday.toLocaleDateString("en-In", {
-                  year: "numeric",
-                  month: "2-digit",
-                  day: "2-digit",
+                let startDate = new Date(currentDate);
+                startDate.setDate(currentDate.getDate() - 30); // 30 days ago
+                let endDate = currentDate;
+                let formattedStartDate = startDate.toLocaleDateString("en-IN", {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
                 });
+                let formattedEndDate = endDate.toLocaleDateString("en-IN", {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                });
+                $("#startInput").attr("placeholder", formattedStartDate);
+                $("#endInput").attr("placeholder", formattedEndDate);
+                $("#startInput").attr("disabled", true);
+                $("#endInput").attr("disabled", true);
+                localStorage.setItem("startInput", formattedStartDate);
+                localStorage.setItem("endInput", formattedEndDate);
+                populateGraph();
+            };
 
-                localStorage.setItem("endInput", et);
-              });
-          } else {
-            console.error("Invalid date format. Please enter dates in dd/mm/yyyy format.");
-          }
-        });
-      });
-    </script>
+            function populateGraph() {
+                try {
+                    if (!clickEvent) {
+                        searchLoadingModal();
+                    }
+                    clickEvent = false;
+                    let startDate = localStorage.getItem("startInput");
+                    let endDate = localStorage.getItem("endInput");
+                    if (!startDate || !endDate) {
+                        hideLoadingModal();
+                        alert("Please select From and To Date");
+                        return; // Exit the function if dates are not valid
+                    }
 
-    <script>
-      function logout() {
-        sessionStorage.removeItem("isLoggedIn");
-        sessionStorage.removeItem("userName");
-        window.location.href = "login.html";
-      }
-    </script>
-    <script>
-      const app = firebase.initializeApp(firebaseConfig);
-      const db = firebase.database(app);
+                    db.ref("Patients")
+                        .once("value")
+                        .then((snapshot) => {
+                            if (snapshot && snapshot.exists()) {
+                                const patientsData = snapshot.val();
 
-      let clickEvent = false;
-      document.addEventListener("DOMContentLoaded", function () {
-        document.getElementById("searchBtn").addEventListener("click", populateGraph);
-      });
-      window.onload = function () {
-        document.getElementById("optionInput").value = "select";
-        localStorage.setItem("startInput", "");
-        localStorage.setItem("endInput", "");
-        clickEvent = true;
-        document.getElementById("optionInput").value = "month";
-        $("#optionInput").trigger("change"); // Trigger the change event to load the data
-        let currentDate = new Date();
-        let startDate = new Date(currentDate);
-        startDate.setDate(currentDate.getDate() - 30); // 30 days ago
-        let endDate = currentDate;
-        let formattedStartDate = startDate.toLocaleDateString("en-IN", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        });
-        let formattedEndDate = endDate.toLocaleDateString("en-IN", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        });
-        $("#startInput").attr("placeholder", formattedStartDate);
-        $("#endInput").attr("placeholder", formattedEndDate);
-        $("#startInput").attr("disabled", true);
-        $("#endInput").attr("disabled", true);
-        localStorage.setItem("startInput", formattedStartDate);
-        localStorage.setItem("endInput", formattedEndDate);
-        populateGraph();
-      };
+                                let countUnder30 = 0;
+                                let count30to39 = 0;
+                                let count40to49 = 0;
+                                let count50to59 = 0;
+                                let countAbove60 = 0;
 
-      function populateGraph() {
-        try {
-          if (!clickEvent) {
-            searchLoadingModal();
-          }
-          clickEvent = false;
-          let startDate = localStorage.getItem("startInput");
-          let endDate = localStorage.getItem("endInput");
-          if (!startDate || !endDate) {
-            hideLoadingModal();
-            alert("Please select From and To Date");
-            return; // Exit the function if dates are not valid
-          }
+                                let breastCancer = 0;
+                                let ceixCancer = 0;
+                                let endmCancer = 0;
+                                let ovryCancer = 0;
+                                let heneCancer = 0;
+                                let lungCancer = 0;
+                                let colorectalCancer = 0;
+                                let esophagealCancer = 0;
+                                let analCancer = 0;
+                                let gastricCancer = 0;
 
-          db.ref("Patients")
-            .once("value")
-            .then((snapshot) => {
-              if (snapshot && snapshot.exists()) {
-                const patientsData = snapshot.val();
+                                let biopsy = 0;
+                                let resection = 0;
 
-                let countUnder30 = 0;
-                let count30to39 = 0;
-                let count40to49 = 0;
-                let count50to59 = 0;
-                let countAbove60 = 0;
+                                let countBS = 0; // Blood Samples
+                                let countSS = 0; // Specimen Samples
+                                let countOS = 0; // Other Samples
+                                let countRLT = 0; // RLT Samples
+                                let countPC = 0; // PC Samples
+                                let countCombined = 0; // Combined Samples
 
-                let breastCancer = 0;
-                let ceixCancer = 0;
-                let endmCancer = 0;
-                let ovryCancer = 0;
-                let heneCancer = 0;
-                let lungCancer = 0;
-                let colorectalCancer = 0;
-                let esophagealCancer = 0;
-                let analCancer = 0;
-                let gastricCancer = 0;
+                                let count = 0; // This will count the total number of sequences (s1, s2, etc.) that meet the timestamp condition
 
-                let biopsy = 0;
-                let resection = 0;
+                                let startDate = localStorage.getItem("startInput");
+                                let endDate = localStorage.getItem("endInput");
 
-                let countBS = 0; // Blood Samples
-                let countSS = 0; // Specimen Samples
-                let countOS = 0; // Other Samples
-                let countRLT = 0; // RLT Samples
-                let countPC = 0; // PC Samples
-                let countCombined = 0; // Combined Samples
+                                if (startDate !== "" && endDate !== "") {
+                                    let startTimestamp = getTimestamp(startDate); // Start of the day timestamp
+                                    let endTimestamp = getTimestamp(endDate, true); // End of the day timestamp
 
-                let count = 0; // This will count the total number of sequences (s1, s2, etc.) that meet the timestamp condition
+                                    Object.keys(patientsData).forEach((bioBankId) => {
+                                        const biobankData = patientsData[bioBankId];
+                                        Object.keys(biobankData).forEach((cancer_type) => {
+                                            const cancerData = biobankData[cancer_type];
+                                            Object.keys(cancerData).forEach((seqNum) => {
+                                                const sectionData = cancerData[seqNum];
+                                                const timestampExists = sectionData && sectionData.ts ? sectionData.ts * 1000 <= endTimestamp && sectionData.ts * 1000 >= startTimestamp : false;
+                                                if (timestampExists) {
+                                                    count++;
+                                                    const age = parseInt(sectionData?.age) || "";
+                                                    const cancer = sectionData?.ct || "";
+                                                    const gender = sectionData?.gndr || "";
+                                                    const procedure = sectionData?.typ || "";
+                                                    const smty = sectionData?.smty !== "" ? sectionData?.smty.split(",") || [] : []; // Split the sample types string into an array
 
-                let startDate = localStorage.getItem("startInput");
-                let endDate = localStorage.getItem("endInput");
+                                                    if (age < 30) countUnder30++;
+                                                    else if (age >= 30 && age <= 39) count30to39++;
+                                                    else if (age >= 40 && age <= 49) count40to49++;
+                                                    else if (age >= 50 && age <= 59) count50to59++;
+                                                    else if (age >= 60) countAbove60++;
 
-                if (startDate !== "" && endDate !== "") {
-                  let startTimestamp = getTimestamp(startDate); // Start of the day timestamp
-                  let endTimestamp = getTimestamp(endDate, true); // End of the day timestamp
+                                                    if (cancer === "brst") breastCancer++;
+                                                    else if (cancer === "ceix") ceixCancer++;
+                                                    else if (cancer === "endm") endmCancer++;
+                                                    else if (cancer === "ovry") ovryCancer++;
+                                                    else if (cancer === "hene") heneCancer++;
+                                                    else if (cancer === "lung") lungCancer++;
+                                                    else if (cancer === "esph") esophagealCancer++;
+                                                    else if (cancer === "colo") colorectalCancer++;
+                                                    else if (cancer === "anal") analCancer++;
+                                                    else if (cancer === "gast") gastricCancer++;
 
-                  Object.keys(patientsData).forEach((bioBankId) => {
-                    const biobankData = patientsData[bioBankId];
-                    Object.keys(biobankData).forEach((cancer_type) => {
-                      const cancerData = biobankData[cancer_type];
-                      Object.keys(cancerData).forEach((seqNum) => {
-                        const sectionData = cancerData[seqNum];
-                        const timestampExists = sectionData && sectionData.ts ? sectionData.ts * 1000 <= endTimestamp && sectionData.ts * 1000 >= startTimestamp : false;
-                        if (timestampExists) {
-                          count++;
-                          const age = parseInt(sectionData?.age) || "";
-                          const cancer = sectionData?.ct || "";
-                          const gender = sectionData?.gndr || "";
-                          const procedure = sectionData?.typ || "";
-                          const smty = sectionData?.smty !== "" ? sectionData?.smty.split(",") || [] : []; // Split the sample types string into an array
+                                                    if (procedure === "b") biopsy++;
+                                                    else if (procedure === "r") resection++;
 
-                          if (age < 30) countUnder30++;
-                          else if (age >= 30 && age <= 39) count30to39++;
-                          else if (age >= 40 && age <= 49) count40to49++;
-                          else if (age >= 50 && age <= 59) count50to59++;
-                          else if (age >= 60) countAbove60++;
+                                                    let hasBlood = smty.includes("B");
+                                                    let hasSpecimen = smty.includes("S");
+                                                    let hasOther = smty.includes("O");
+                                                    let hasRLT = smty.includes("R");
+                                                    let hasPC = smty.includes("P");
 
-                          if (cancer === "brst") breastCancer++;
-                          else if (cancer === "ceix") ceixCancer++;
-                          else if (cancer === "endm") endmCancer++;
-                          else if (cancer === "ovry") ovryCancer++;
-                          else if (cancer === "hene") heneCancer++;
-                          else if (cancer === "lung") lungCancer++;
-                          else if (cancer === "esph") esophagealCancer++;
-                          else if (cancer === "colo") colorectalCancer++;
-                          else if (cancer === "anal") analCancer++;
-                          else if (cancer === "gast") gastricCancer++;
+                                                    if (
+                                                        (hasBlood && hasSpecimen) ||
+                                                        (hasBlood && hasOther) ||
+                                                        (hasBlood && hasRLT) ||
+                                                        (hasBlood && hasPC) ||
+                                                        (hasSpecimen && hasOther) ||
+                                                        (hasSpecimen && hasRLT) ||
+                                                        (hasSpecimen && hasPC) ||
+                                                        (hasOther && hasRLT) ||
+                                                        (hasOther && hasPC) ||
+                                                        (hasRLT && hasPC)
+                                                    ) {
+                                                        countCombined++; // Increment combined count
+                                                    } else if (hasBlood && !hasSpecimen && !hasOther && !hasRLT && !hasPC) {
+                                                        countBS++; // Increment blood count
+                                                    } else if (hasSpecimen && !hasBlood && !hasOther && !hasRLT && !hasPC) {
+                                                        countSS++; // Increment specimen count
+                                                    } else if (hasOther && !hasBlood && !hasSpecimen && !hasRLT && !hasPC) {
+                                                        countOS++; // Increment other count
+                                                    } else if (hasRLT && !hasBlood && !hasSpecimen && !hasOther && !hasPC) {
+                                                        countRLT++; // Increment RLT count
+                                                    } else if (hasPC && !hasBlood && !hasSpecimen && !hasOther && !hasRLT) {
+                                                        countPC++; // Increment PC count
+                                                    }
+                                                }
+                                            });
+                                        });
+                                    });
 
-                          if (procedure === "b") biopsy++;
-                          else if (procedure === "r") resection++;
+                                    let allCancerTypes = [
+                                        { value: breastCancer, name: "Breast" },
+                                        { value: ceixCancer, name: "Cervix" },
+                                        { value: endmCancer, name: "Endometrial" },
+                                        { value: ovryCancer, name: "Ovary" },
+                                        { value: heneCancer, name: "Head & Neck" },
+                                        { value: lungCancer, name: "Lung" },
+                                        { value: colorectalCancer, name: "Colorectal" },
+                                        { value: esophagealCancer, name: "Esophageal" },
+                                        { value: analCancer, name: "Anal" },
+                                        { value: gastricCancer, name: "Gastric" },
+                                    ];
+                                    allCancerTypes = allCancerTypes.filter((cancer) => cancer.value > 0);
+                                    allCancerTypes = allCancerTypes.sort((a, b) => b.value - a.value);
+                                    document.getElementById("samples").innerHTML = count;
 
-                          let hasBlood = smty.includes("B");
-                          let hasSpecimen = smty.includes("S");
-                          let hasOther = smty.includes("O");
-                          let hasRLT = smty.includes("R");
-                          let hasPC = smty.includes("P");
-
-                          if (
-                            (hasBlood && hasSpecimen) ||
-                            (hasBlood && hasOther) ||
-                            (hasBlood && hasRLT) ||
-                            (hasBlood && hasPC) ||
-                            (hasSpecimen && hasOther) ||
-                            (hasSpecimen && hasRLT) ||
-                            (hasSpecimen && hasPC) ||
-                            (hasOther && hasRLT) ||
-                            (hasOther && hasPC) ||
-                            (hasRLT && hasPC)
-                          ) {
-                            countCombined++; // Increment combined count
-                          } else if (hasBlood && !hasSpecimen && !hasOther && !hasRLT && !hasPC) {
-                            countBS++; // Increment blood count
-                          } else if (hasSpecimen && !hasBlood && !hasOther && !hasRLT && !hasPC) {
-                            countSS++; // Increment specimen count
-                          } else if (hasOther && !hasBlood && !hasSpecimen && !hasRLT && !hasPC) {
-                            countOS++; // Increment other count
-                          } else if (hasRLT && !hasBlood && !hasSpecimen && !hasOther && !hasPC) {
-                            countRLT++; // Increment RLT count
-                          } else if (hasPC && !hasBlood && !hasSpecimen && !hasOther && !hasRLT) {
-                            countPC++; // Increment PC count
-                          }
-                        }
-                      });
-                    });
-                  });
-
-                  let allCancerTypes = [
-                    { value: breastCancer, name: "Breast" },
-                    { value: ceixCancer, name: "Cervix" },
-                    { value: endmCancer, name: "Endometrial" },
-                    { value: ovryCancer, name: "Ovary" },
-                    { value: heneCancer, name: "Head & Neck" },
-                    { value: lungCancer, name: "Lung" },
-                    { value: colorectalCancer, name: "Colorectal" },
-                    { value: esophagealCancer, name: "Esophageal" },
-                    { value: analCancer, name: "Anal" },
-                    { value: gastricCancer, name: "Gastric" },
-                  ];
-                  allCancerTypes = allCancerTypes.filter((cancer) => cancer.value > 0);
-                  allCancerTypes = allCancerTypes.sort((a, b) => b.value - a.value);
-                  document.getElementById("samples").innerHTML = count;
-
-                  ageChart(countUnder30, count30to39, count40to49, count50to59, countAbove60);
-                  cancerChart(allCancerTypes);
-                  procedureChart(biopsy, resection);
-                  sampleTypeChart(countBS, countSS, countOS, countRLT, countPC, countCombined);
-                  hideLoadingModal();
-                } else {
-                  alert("Please select From and To Date");
+                                    ageChart(countUnder30, count30to39, count40to49, count50to59, countAbove60);
+                                    cancerChart(allCancerTypes);
+                                    procedureChart(biopsy, resection);
+                                    sampleTypeChart(countBS, countSS, countOS, countRLT, countPC, countCombined);
+                                    hideLoadingModal();
+                                } else {
+                                    alert("Please select From and To Date");
+                                }
+                            } else {
+                                console.log("No seat data available.");
+                                document.getElementById("samples").innerHTML = 0;
+                                ageChart(0, 0, 0, 0, 0);
+                                cancerChart([]);
+                                procedureChart(0, 0);
+                                sampleTypeChart(0, 0, 0, 0, 0, 0);
+                                hideLoadingModal();
+                            }
+                        })
+                        .catch((error) => {
+                            console.error("Error fetching seat data from Firebase:", error);
+                        });
+                } catch (error) {
+                    console.error("Error processing seat data:", error);
                 }
-              } else {
-                console.log("No seat data available.");
-                document.getElementById("samples").innerHTML = 0;
-                ageChart(0, 0, 0, 0, 0);
-                cancerChart([]);
-                procedureChart(0, 0);
-                sampleTypeChart(0, 0, 0, 0, 0, 0);
-                hideLoadingModal();
-              }
-            })
-            .catch((error) => {
-              console.error("Error fetching seat data from Firebase:", error);
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                fetchPendingEntries();
+                fetchPendingFollowUps();
+                updateTodoBadge("todoBadge");
             });
-        } catch (error) {
-          console.error("Error processing seat data:", error);
-        }
-      }
 
-      document.addEventListener("DOMContentLoaded", () => {
-        fetchPendingEntries();
-        fetchPendingFollowUps();
-        updateTodoBadge("todoBadge");
-      });
-
-      function getTimestamp(dateString, isEndOfDay = false) {
-        let [day, month, year] = dateString.split("/").map(Number);
-        let date = new Date(year, month - 1, day);
-        if (isEndOfDay) {
-          date.setHours(23, 59, 59, 999); // End of the day
-        } else {
-          date.setHours(0, 0, 0, 0); // Start of the day
-        }
-        return date.getTime();
-      }
-    </script>
-  </body>
+            function getTimestamp(dateString, isEndOfDay = false) {
+                let [day, month, year] = dateString.split("/").map(Number);
+                let date = new Date(year, month - 1, day);
+                if (isEndOfDay) {
+                    date.setHours(23, 59, 59, 999); // End of the day
+                } else {
+                    date.setHours(0, 0, 0, 0); // Start of the day
+                }
+                return date.getTime();
+            }
+        </script>
+    </body>
 </html>
