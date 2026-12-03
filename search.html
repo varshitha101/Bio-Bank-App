@@ -7781,7 +7781,7 @@
                             "Regional Lymph Node Status": rlnS_hene(row?.sefData?.md?.rlnsts) || "-",
                             "Number Of Nodes Tested": row?.sefData?.md?.nnt || "-",
                             "Number Of Positive Nodes": row?.sefData?.md?.npn || "-",
-                            Laterality: !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
+                            "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
 
                             "Tumor Deposits": decode_tDep_anal(row?.sefData?.md?.tDep) || "-",
@@ -8117,7 +8117,7 @@
                             "Other medications": findComorb("other2", row?.sefData?.md?.cm),
                             "FF QC comments": row?.sefData?.md?.ffqc || "-",
                             "FF Tissue Remarks": row?.sefData?.md?.ftr || "-",
-                            "Tumor Site": decodeProcedureType(row?.sefData?.md?.tst) || "-",
+                            Laterality: decodeProcedureType(row?.sefData?.md?.tst) || "-",
                             "Tumor Percentage": row?.sefData?.md?.tp || "-",
                             "Age At Diagnosis": row?.sefData?.md?.ad || "-",
                             "Clinical Stage ": row?.sefData?.md?.cs || "-",
@@ -8138,7 +8138,7 @@
                             "AJCC Staging": row?.sefData?.md?.as || "-",
                             "Number Of Nodes Tested": row?.sefData?.md?.nnt || "-",
                             "Number Of Positive Nodes": row?.sefData?.md?.npn || "-",
-                            Laterality: !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
+                            "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
 
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
                             "RCB Score": row?.sefData?.md?.rcbs || "-",
@@ -8290,7 +8290,7 @@
                             "Other medications": findComorb("other2", row?.sefData?.md?.cm),
                             "FF QC comments": row?.sefData?.md?.ffqc || "-",
                             "FF Tissue Remarks": row?.sefData?.md?.ftr || "-",
-                            "Tumor Site": row?.sefData?.md?.tst || "-",
+                            Laterality: row?.sefData?.md?.tst || "-",
                             "Tumor Subsite": row?.sefData?.md?.tsub || "-",
                             "Tumor Laterality": decodetsub_lung(row?.sefData?.md?.tlat) || "-",
                             "Tumor Percentage": row?.sefData?.md?.tp || "-",
@@ -8343,7 +8343,7 @@
                             "Size of Largest Nodal Metastatic Deposit (cm)": row?.sefData?.md?.sizeLNMD,
                             "Extranodal Extension (ENE)": ene_hene(row?.sefData?.md?.ene) || "-",
                             "DISTANT METASTASIS": row?.sefData?.md?.disM || "-",
-                            Laterality: !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
+                            "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
                             "Invasive Tumor Size": row?.sefData?.md?.invTS || "-",
                             "Total Tumor Size": row?.sefData?.md?.tTS || "-",
@@ -9061,11 +9061,11 @@
                             "Other medications": findComorb("other2", row?.sefData?.md?.cm),
                             "FF QC comments": row?.sefData?.md?.ffqc || "-",
                             "FF Tissue Remarks": row?.sefData?.md?.ftr || "-",
-                            "Tumor Site": tst_ovry(row?.sefData?.md?.tst) || "-",
-                            "Tumor Site (Ovary, laterality cannot be determined)": getData(row?.sefData?.md?.tst, "op4"),
-                            "Tumor Site (Fallopian tube, laterality cannot be determined)": getData(row?.sefData?.md?.tst, "op8"),
-                            "Tumor Site (Tubo-ovarian, laterality cannot be determined)": getData(row?.sefData?.md?.tst, "op12"),
-                            "Tumor Site (Other)": getData(row?.sefData?.md?.tst, "op14"),
+                            Laterality: tst_ovry(row?.sefData?.md?.tst) || "-",
+                            "Laterality (Ovary, laterality cannot be determined)": getData(row?.sefData?.md?.tst, "op4"),
+                            "Laterality (Fallopian tube, laterality cannot be determined)": getData(row?.sefData?.md?.tst, "op8"),
+                            "Laterality (Tubo-ovarian, laterality cannot be determined)": getData(row?.sefData?.md?.tst, "op12"),
+                            "Laterality (Other)": getData(row?.sefData?.md?.tst, "op14"),
                             "Tumor Percentage": row?.sefData?.md?.tp || "-",
                             "Age At Diagnosis": row?.sefData?.md?.ad || "-",
                             "Clinical Stage ": row?.sefData?.md?.cs || "-",
@@ -9121,7 +9121,7 @@
                             "Number Of Para-aortic Nodes Tested": row?.sefData?.md?.pant || "-",
                             "Number Of Positive Para-aortic Nodes": row?.sefData?.md?.ppan || "-",
                             "Size of the largest deposit": row?.sefData?.md?.sld || "-",
-                            Laterality: !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
+                            "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
 
                             ACT: decodeProcedureType(row?.sefData?.md?.act) || "-",
@@ -9219,14 +9219,13 @@
                                 extension: "png",
                             });
 
+                            worksheet.mergeCells("A1:B8");
                             worksheet.addImage(imageId1, {
                                 tl: { col: 0, row: 0 },
                                 br: { col: 2, row: 8 },
                             });
                             const headers = Object.keys(excelData[0] || {});
-                            for (let i = 0; i < 9; i++) {
-                                worksheet.addRow([]);
-                            }
+                            worksheet.addRow([]);
                             const headerRow = worksheet.addRow(headers);
                             headerRow.eachCell((cell) => {
                                 cell.font = { bold: true };
@@ -9254,9 +9253,9 @@
                                     };
                                 });
                             });
-                            worksheet.columns.forEach((col, idx) => {
-                                const width = Math.min(Math.max(colWidths[idx] + 2, 10), 50);
-                                col.width = width;
+                            colWidths.forEach((colWidth, idx) => {
+                                const width = Math.min(Math.max(colWidth + 2, 10), 50);
+                                worksheet.getColumn(idx + 1).width = width;
                             });
                             const current = new Date();
                             const formattedDate = current.toLocaleDateString("en-GB", {
