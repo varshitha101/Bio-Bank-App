@@ -175,19 +175,6 @@
                                             <option value="anal">Anal Cancer</option>
                                             <option value="esph">Esophagus Cancer</option>
                                             <option value="gast">Gastric Cancer</option>
-                                            <!-- <option value="pncr" disabled>Pancreas</option>
-                      <option value="utrs" disabled>Uterus</option>
-                      <option value="omnt" disabled>Omentum</option>
-                      <option value="vlva" disabled>Vulva</option>
-                      <option value="rctm" disabled>Rectum</option>
-                      <option value="cln" disabled>Colon</option>
-                      <option value="stmc" disabled>Stomach</option>
-                      <option value="lvr" disabled>Liver</option>
-                      <option value="urb" disabled>Urinary Bladder</option>
-                      <option value="urt" disabled>Ureter</option>
-                      <option value="thy" disabled>Thyroid</option>
-                      <option value="lymph" disabled>Lymph node</option>
-                      <option value="soft" disabled>Soft tissue</option> -->
                                         </select>
                                     </div>
                                 </div>
@@ -246,9 +233,9 @@
                                     </div>
 
                                     <div class="row ml-1 mb-3">
-                                        <label for="surgeonName" class="col-sm-2 mb-1 col-form-label">Surgeon Name</label>
+                                        <label for="surgeonName_brst" class="col-sm-2 mb-1 col-form-label">Surgeon Name</label>
                                         <div class="col-sm-10 mt-2">
-                                            <select id="surgeonName" class="form-control">
+                                            <select id="surgeonName_brst" class="form-control">
                                                 <option value=""></option>
                                                 <option value="Dr.BSSrinath">Dr.BSSrinath</option>
                                                 <option value="Dr.Manjunath Shastry">Dr.Manjunath Shastry</option>
@@ -263,7 +250,9 @@
                                                 <option value="Dr. Arjun Kashyap">Dr. Arjun Kashyap</option>
                                                 <option value="Dr. Sasi Mouli">Dr. Sasi Mouli</option>
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
+                                                <option value="Other">Other</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="otherDr_brst" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -864,7 +853,9 @@
                                                 <option value="Dr.Sanjeev Kulkarni">Dr.Sanjeev Kulkarni</option>
                                                 <option value="Dr. Vishnu Kurpad">Dr. Vishnu Kurpad</option>
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
+                                                <option value="Other">Other</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="otherDr_ceix" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -1488,7 +1479,9 @@
                                                 <option value="Dr.Sanjeev Kulkarni">Dr.Sanjeev Kulkarni</option>
                                                 <option value="Dr. Vishnu Kurpad">Dr. Vishnu Kurpad</option>
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
+                                                <option value="Other">Other</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="otherDr_ovry" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -2084,7 +2077,9 @@
                                                 <option value="Dr.Sanjeev Kulkarni">Dr.Sanjeev Kulkarni</option>
                                                 <option value="Dr. Vishnu Kurpad">Dr. Vishnu Kurpad</option>
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
+                                                <option value="Other">Other</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="otherDr_emdm" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -3998,7 +3993,9 @@
                                                 <option value="Dr. Arjun Kashyap">Dr. Arjun Kashyap</option>
                                                 <option value="Dr. Sasi Mouli">Dr. Sasi Mouli</option>
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
+                                                <option value="Other">Other</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="otherDr_colo" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -4615,7 +4612,9 @@
                                                 <option value="Dr. Arjun Kashyap">Dr. Arjun Kashyap</option>
                                                 <option value="Dr. Sasi Mouli">Dr. Sasi Mouli</option>
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
+                                                <option value="Other">Other</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="otherDr_esph" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -4685,7 +4684,7 @@
                                             <input type="text" class="form-control mt-2" id="relT_Oth_esph" placeholder="" />
                                         </div>
                                     </div>
-                                    <div class="row ml-1 mb-3">
+                                    <!-- <div class="row ml-1 mb-3">
                                         <label for="disT_esph" class="col-sm-2 mb-1 col-form-label">Distance of Tumor Center from Esophagogastric Junction</label>
                                         <div class="col-sm-10 mt-2">
                                             <select id="disT_esph" class="form-control">
@@ -4697,7 +4696,7 @@
                                             </select>
                                             <input type="text" class="form-control mt-2" id="disT_Oth_esph" placeholder="" disabled />
                                         </div>
-                                    </div>
+                                    </div> -->
 
                                     <div class="row ml-1 mb-3">
                                         <label for="specimenSample_esph" class="col-sm-2 mb-1 col-form-label">Tissue Sample <span style="color: red; font-weight: bold">*</span></label>
@@ -5244,7 +5243,9 @@
                                                 <option value="Dr. Arjun Kashyap">Dr. Arjun Kashyap</option>
                                                 <option value="Dr. Sasi Mouli">Dr. Sasi Mouli</option>
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
+                                                <option value="Other">Other</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="otherDr_anal" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -5861,7 +5862,9 @@
                                                 <option value="Dr. Arjun Kashyap">Dr. Arjun Kashyap</option>
                                                 <option value="Dr. Sasi Mouli">Dr. Sasi Mouli</option>
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
+                                                <option value="Other">Other</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="otherDr_gast" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -5931,7 +5934,7 @@
                                             <input type="text" class="form-control mt-2" id="relT_Oth_gast" placeholder="" />
                                         </div>
                                     </div>
-                                    <div class="row ml-1 mb-3">
+                                    <!-- <div class="row ml-1 mb-3">
                                         <label for="disT_gast" class="col-sm-2 mb-1 col-form-label">Distance of Tumor Center from Esophagogastric Junction</label>
                                         <div class="col-sm-10 mt-2">
                                             <select id="disT_gast" class="form-control">
@@ -5943,7 +5946,7 @@
                                             </select>
                                             <input type="text" class="form-control mt-2" id="disT_Oth_gast" placeholder="" />
                                         </div>
-                                    </div>
+                                    </div> -->
 
                                     <div class="row ml-1 mb-3">
                                         <label for="specimenSample_gast" class="col-sm-2 mb-1 col-form-label">Tissue Sample <span style="color: red; font-weight: bold">*</span></label>
@@ -6561,7 +6564,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
-                                        <label for="tumor" class="col-sm-3 mb-1 col-form-label">Tumor Site</label>
+                                        <label for="tumor" class="col-sm-3 mb-1 col-form-label">Laterality</label>
                                         <div class="col-sm-8">
                                             <div class="custom-control custom-radio custom-control-inline">
                                                 <input type="radio" id="tumorR" name="tumorSite" class="custom-control-input" value="R" />
@@ -7173,7 +7176,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
-                                        <label for="tumorSite_ovry" class="col-sm-3 mb-1 col-form-label">Tumor Site</label>
+                                        <label for="tumorSite_ovry" class="col-sm-3 mb-1 col-form-label">Laterality</label>
                                         <div class="col-sm-8">
                                             <div>
                                                 <div class="custom-control custom-checkbox mb-2">
@@ -8779,94 +8782,9 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
-                                        <label for="ot_endm" class="col-sm-3 mb-1 col-form-label">Other Tissue / Organ Involvement (select all that apply)</label>
-                                        <div class="col-sm-8">
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp1_endm" name="ot_endm" class="custom-control-input" value="op1" />
-                                                <label class="custom-control-label" for="otOp1_endm">Not applicable (no other tissues / organs submitted)</label>
-                                            </div>
-
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp2_endm" name="ot_endm" class="custom-control-input" value="op2" />
-                                                <label class="custom-control-label" for="otOp2_endm">Not identified (other tissues / organs submitted and not involved)</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp3_endm" name="ot_endm" class="custom-control-input" value="op3" />
-                                                <label class="custom-control-label" for="otOp3_endm">Right ovary</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp4_endm" name="ot_endm" class="custom-control-input" value="op4" />
-                                                <label class="custom-control-label" for="otOp4_endm">Left ovary</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp5_endm" name="ot_endm" class="custom-control-input" value="op5" />
-                                                <label class="custom-control-label" for="otOp5_endm">Ovary (side not specified)</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp6_endm" name="ot_endm" class="custom-control-input" value="op6" />
-                                                <label class="custom-control-label" for="otOp6_endm">Right fallopian tube</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp7_endm" name="ot_endm" class="custom-control-input" value="op7" />
-                                                <label class="custom-control-label" for="otOp7_endm">Left fallopian tube</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp8_endm" name="ot_endm" class="custom-control-input" value="op8" />
-                                                <label class="custom-control-label" for="otOp8_endm">Fallopian tube (side not specified)</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp9_endm" name="ot_endm" class="custom-control-input" value="op9" />
-                                                <label class="custom-control-label" for="otOp9_endm">Vagina</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp10_endm" name="ot_endm" class="custom-control-input" value="op10" />
-                                                <label class="custom-control-label" for="otOp10_endm">Right parametrium</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp11_endm" name="ot_endm" class="custom-control-input" value="op11" />
-                                                <label class="custom-control-label" for="otOp11_endm">Left parametrium</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp12_endm" name="ot_endm" class="custom-control-input" value="op12" />
-                                                <label class="custom-control-label" for="otOp12_endm">Parametrium (side not specified)</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp13_endm" name="ot_endm" class="custom-control-input" value="op13" />
-                                                <label class="custom-control-label" for="otOp13_endm">Pelvic wall</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp14_endm" name="ot_endm" class="custom-control-input" value="op14" />
-                                                <label class="custom-control-label" for="otOp14_endm">Bladder wall without mucosal involvement</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp15_endm" name="ot_endm" class="custom-control-input" value="op15" />
-                                                <label class="custom-control-label" for="otOp15_endm">Bladder wall with mucosal involvement</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp16_endm" name="ot_endm" class="custom-control-input" value="op16" />
-                                                <label class="custom-control-label" for="otOp16_endm">Bowel wall without mucosal involvement</label>
-                                            </div>
-                                            <div class="custom-control custom-checkbox mb-2">
-                                                <input type="checkbox" id="otOp17_endm" name="ot_endm" class="custom-control-input" value="op17" />
-                                                <label class="custom-control-label" for="otOp17_endm">Bowel wall with mucosal involvement</label>
-                                            </div>
-                                            <div class="w-100 mb-2">
-                                                <div class="custom-control custom-checkbox">
-                                                    <input type="checkbox" id="otOp18_endm" name="ot_endm" class="custom-control-input" value="op18" data-toggle-target="otOp18Explain_endm" />
-                                                    <label class="custom-control-label" for="otOp18_endm">Other organs / tissue</label>
-                                                </div>
-                                                <input type="text" class="form-control mt-2" id="otOp18Explain_endm" placeholder="Specify" disabled />
-                                            </div>
-                                            <div class="w-100 mb-2">
-                                                <div class="custom-control custom-checkbox">
-                                                    <input type="checkbox" id="otOp19_endm" name="ot_endm" class="custom-control-input" value="op19" data-toggle-target="otOp19Explain_endm" />
-                                                    <label class="custom-control-label" for="otOp19_endm">Cannot be determined</label>
-                                                </div>
-                                                <input type="text" class="form-control mt-2" id="otOp19Explain_endm" placeholder="Explain" disabled />
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-1 mt-2 erase-icon-container-ot-endm">
-                                            <!-- The icon will be dynamically inserted here -->
+                                        <label for="ot_endm" class="col-sm-3 mb-1 col-form-label">Other Tissue / Organ Involvement</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" id="ot_endm" placeholder="" />
                                         </div>
                                     </div>
 
@@ -9101,6 +9019,34 @@
                                         <label for="rtDate_endm" class="col-sm-3 mb-1 col-form-label">Radiotherapy Date of last Cycle</label>
                                         <div class="col-sm-9">
                                             <input type="date" class="form-control" id="radiotherapyLastCycleDate_endm" placeholder="Select Date" />
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3">
+                                        <label for="brachyThy_endm" class="col-sm-3 mb-1 col-form-label">Brachytherapy</label>
+                                        <div class="col-sm-8">
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="BTYes_endm" name="brachyT_endm" class="custom-control-input" value="true" />
+                                                <label class="custom-control-label" for="BTYes_endm">Yes</label>
+                                            </div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="BTNo_endm" name="brachyT_endm" class="custom-control-input" value="false" />
+                                                <label class="custom-control-label" for="BTNo_endm">No</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1 mt-2 erase-icon-container-BT-endm">
+                                            <!-- The icon will be dynamically inserted here -->
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="btDC1_endm" style="display: none">
+                                        <label for="BT_Cycles_endm" class="col-sm-3 mb-1 col-form-label">Dosage</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" id="btDetails1_endm" placeholder="" />
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="btDLC_endm" style="display: none">
+                                        <label for="btDate_endm" class="col-sm-3 mb-1 col-form-label">Brachytherapy Date of last Cycle</label>
+                                        <div class="col-sm-9">
+                                            <input type="date" class="form-control" id="brachytherapyLastCycleDate_endm" placeholder="Select Date" />
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
@@ -12877,7 +12823,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
-                                        <label for="tumorSite_lung" class="col-sm-3 mb-1 col-form-label">Tumor Site</label>
+                                        <label for="tumorSite_lung" class="col-sm-3 mb-1 col-form-label">Laterality</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="tumorSite_lung" placeholder="" />
                                         </div>
@@ -12943,7 +12889,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3" id="ihcDescr_lung" style="display: none">
-                                        <label for="IHC_Description_lung" class="col-sm-3 mb-1 col-form-label">IHC Marker Description</label>
+                                        <label for="IHC_Description_lung" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_lung" placeholder="" />
                                         </div>
@@ -13727,7 +13673,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3" id="ihcDescr_anal" style="display: none">
-                                        <label for="IHC_Description_anal" class="col-sm-3 mb-1 col-form-label">IHC Marker Description</label>
+                                        <label for="IHC_Description_anal" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_anal" placeholder="" />
                                         </div>
@@ -14558,7 +14504,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
-                                        <label for="tumor_colo" class="col-sm-3 mb-1 col-form-label">Tumor Site</label>
+                                        <label for="tumor_colo" class="col-sm-3 mb-1 col-form-label">Laterality</label>
                                         <div class="col-sm-9">
                                             <select id="tumor_colo" class="form-control">
                                                 <option value=""></option>
@@ -14627,7 +14573,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3" id="ihcDescr_colo" style="display: none">
-                                        <label for="IHC_Description_colo" class="col-sm-3 mb-1 col-form-label">IHC Marker Description</label>
+                                        <label for="IHC_Description_colo" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_colo" placeholder="" />
                                         </div>
@@ -15496,7 +15442,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3" id="ihcDescr_esph" style="display: none">
-                                        <label for="IHC_Description_esph" class="col-sm-3 mb-1 col-form-label">IHC Marker Description</label>
+                                        <label for="IHC_Description_esph" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_esph" placeholder="" />
                                         </div>
@@ -16410,7 +16356,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3" id="ihcDescr_gast" style="display: none">
-                                        <label for="IHC_Description_gast" class="col-sm-3 mb-1 col-form-label">IHC Marker Description</label>
+                                        <label for="IHC_Description_gast" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_gast" placeholder="" />
                                         </div>
@@ -16484,6 +16430,7 @@
                                                 <option value="op15">Mixed adenocarcinoma-neuroendocrine tumor</option>
                                                 <option value="op20">Other histologic type not listed</option>
                                             </select>
+                                            <input type="text" class="form-control mt-2" id="pType_Oth_gast" placeholder="" disabled />
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3" id="subType_container_gast" style="display: none">
@@ -17965,7 +17912,28 @@
                                             <input type="text" class="form-control" id="pcvm_colo" placeholder="" />
                                         </div>
                                     </div>
-
+                                    <div class="row ml-1 mb-3">
+                                        <label for="mulPRadio_colo" class="col-sm-2 mb-1 col-form-label">Multiple Polyps</label>
+                                        <div class="col-sm-9 mt-2">
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="mulPPos_colo" name="mulPRadio_colo" class="custom-control-input" value="true" />
+                                                <label class="custom-control-label" for="mulPPos_colo">Yes</label>
+                                            </div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="mulPNev_colo" name="mulPRadio_colo" class="custom-control-input" value="false" />
+                                                <label class="custom-control-label" for="mulPNev_colo">No</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1 mt-2 erase-icon-container-mulPRadio-lung">
+                                            <!-- The icon will be dynamically inserted here -->
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="mulP_desc_container_colo" style="display: none">
+                                        <label for="mulP_desc_colo" class="col-sm-2 mb-1 col-form-label">Multiple Polyps description</label>
+                                        <div class="col-sm-10 mt-2">
+                                            <input type="text" class="form-control" id="mulP_desc_colo" placeholder="" />
+                                        </div>
+                                    </div>
                                     <div class="col-12">
                                         <div class="row" style="justify-content: space-around">
                                             <div class="col-4 mt-6" style="text-align: center">
@@ -17983,7 +17951,7 @@
                                 <!-- Esophagus specific form entry start -->
                                 <div id="ET_Specific_form_entry">
                                     <div class="row ml-1 mb-3">
-                                        <h3>ET Specific</h3>
+                                        <h3>EP Specific</h3>
                                     </div>
                                     <div id="brfCurrentUser_esph" style="display: none">
                                         <div class="row ml-1 mb-3">
@@ -18064,7 +18032,7 @@
                                 <!-- Gastric specific form entry start -->
                                 <div id="GT_Specific_form_entry">
                                     <div class="row ml-1 mb-3">
-                                        <h3>GT Specific</h3>
+                                        <h3>ST Specific</h3>
                                     </div>
                                     <div id="brfCurrentUser_gast" style="display: none">
                                         <div class="row ml-1 mb-3">
@@ -19201,6 +19169,7 @@
                     "NACT_cycle_D_endm",
                     "actDateLastCycle_endm",
                     "radiotherapyLastCycleDate_endm",
+                    "brachytherapyLastCycleDate_endm",
                     "sampleReceivedDate_endm",
                     "sampleProcessedDate_endm",
                     "bloodSampleProcessedDate_endm",
@@ -21665,8 +21634,8 @@
                     hene: "bn/HN",
                     colo: "bn/CO",
                     anal: "bn/AN",
-                    esph: "bn/ET",
-                    gast: "bn/GT",
+                    esph: "bn/EP",
+                    gast: "bn/ST",
                 };
                 return mapping[cancerTypeElement.value] || "bn/BR";
             }
@@ -24181,8 +24150,8 @@
                     HN: "hene",
                     CO: "colo",
                     AN: "anal",
-                    ET: "esph",
-                    GT: "gast",
+                    EP: "esph",
+                    ST: "gast",
                 };
 
                 return cancerTypeMap[activeCancerType] || "";
@@ -24447,9 +24416,9 @@
                 } else if (ct === "colo") {
                     prefix = "CO"; // force CO for colon
                 } else if (ct === "esph") {
-                    prefix = "ET"; // force ET for esophagus
+                    prefix = "EP"; // force EP for esophagus
                 } else if (ct === "gast") {
-                    prefix = "GT"; // force GT for gastric
+                    prefix = "ST"; // force ST for gastric
                 } else {
                     prefix = prefix.slice(0, 2);
                 }
@@ -24647,29 +24616,34 @@
                         ["fn_tubes_esph", "fngrid_esph"],
                     ].forEach(([tubesId, gridId]) => setupGridToggle(tubesId, gridId));
                 }
-                // Head and Neck
-                function doctor_hene() {
+                function doctor_surgeon(type) {
                     if (mode === "undefined") {
-                        if ($("#surgeonName_hene").val() === "Other") {
-                            $("#otherDr_hene").prop("disabled", false);
+                        if ($("#surgeonName_" + type).val() === "Other") {
+                            $("#otherDr_" + type).prop("disabled", false);
                         } else {
-                            $("#otherDr_hene").prop("disabled", true).val("");
+                            $("#otherDr_" + type)
+                                .prop("disabled", true)
+                                .val("");
                         }
                     }
                 }
-                doctor_hene();
-                $("#surgeonName_hene").on("change", doctor_hene);
-                function doctor_lung() {
-                    if (mode === "undefined") {
-                        if ($("#surgeonName_lung").val() === "Other") {
-                            $("#otherDr_lung").prop("disabled", false);
-                        } else {
-                            $("#otherDr_lung").prop("disabled", true).val("");
-                        }
-                    }
-                }
-                doctor_lung();
-                $("#surgeonName_lung").on("change", doctor_lung);
+
+                const surgeonTypes = ["brst", "ceix", "ovry", "endm", "hene", "lung", "colo", "anal", "gast", "esph"];
+
+                // Initialize all surgeon fields
+                surgeonTypes.forEach(doctor_surgeon);
+
+                // Attach change event to all surgeon dropdowns
+                surgeonTypes
+                    .map((type) => "#surgeonName_" + type)
+                    .join(", ")
+                    .split(", ")
+                    .join(", ");
+
+                $(surgeonTypes.map((type) => "#surgeonName_" + type).join(", ")).on("change", function () {
+                    const type = this.id.split("_")[1];
+                    doctor_surgeon(type);
+                });
 
                 // Breast
                 function familyHabitToggle() {
@@ -24830,6 +24804,11 @@
                     } else {
                         $("#subType_container_gast").hide();
                         $("#subType_gast").val("");
+                    }
+                    if ($("#pType_gast").val() === "op20") {
+                        $("#pType_Oth_gast").prop("disabled", isReadOnlyViewMode(mode));
+                    } else {
+                        $("#pType_Oth_gast").prop("disabled", true).val("");
                     }
                 }
                 pType_gast();
@@ -27479,6 +27458,19 @@
                 $('input[name="MetastasisSample_gast"], input[name="denovo_gast"]').change(function () {
                     toggleMetastasisFields_gast();
                 });
+                function togglemulPRadio_colo() {
+                    const isMetastasisSampleYes = $("#mulPPos_colo").is(":checked");
+                    if (isMetastasisSampleYes) {
+                        $("#mulP_desc_container_colo").show();
+                    } else {
+                        $("#mulP_desc_container_colo").hide();
+                        $("#mulP_desc_colo").val();
+                    }
+                }
+                togglemulPRadio_colo();
+                $('input[name="mulPRadio_colo"]').change(function () {
+                    togglemulPRadio_colo();
+                });
                 // Cervix
                 function toggleMetastasisFields_ceix() {
                     const isMetastasisSampleYes = $("#MetastasisSampleY_ceix").is(":checked");
@@ -27674,19 +27666,19 @@
                 $("#relT_gast").change(function () {
                     togglerelT_gast();
                 });
-                // Lung Cancer
-                function toggledisT_gast() {
-                    const option = $("#disT_gast").val();
-                    if (option === "op1" || option === "op2" || option === "op3") {
-                        $("#disT_Oth_gast").prop("disabled", isReadOnlyViewMode(mode));
-                    } else {
-                        $("#disT_Oth_gast").prop("disabled", true).val("");
-                    }
-                }
-                toggledisT_gast();
-                $("#disT_gast").change(function () {
-                    toggledisT_gast();
-                });
+                // // Lung Cancer
+                // function toggledisT_gast() {
+                //     const option = $("#disT_gast").val();
+                //     if (option === "op1" || option === "op2" || option === "op3") {
+                //         $("#disT_Oth_gast").prop("disabled", isReadOnlyViewMode(mode));
+                //     } else {
+                //         $("#disT_Oth_gast").prop("disabled", true).val("");
+                //     }
+                // }
+                // toggledisT_gast();
+                // $("#disT_gast").change(function () {
+                //     toggledisT_gast();
+                // });
                 // Lung Cancer
                 // function toggleSite_esph() {
                 //   const option = $("#mpt_site_esph").val();
@@ -27714,18 +27706,18 @@
                     togglerelT_esph();
                 });
                 // Lung Cancer
-                function toggledisT_esph() {
-                    const option = $("#disT_esph").val();
-                    if (option === "op1" || option === "op2" || option === "op3") {
-                        $("#disT_Oth_esph").prop("disabled", isReadOnlyViewMode(mode));
-                    } else {
-                        $("#disT_Oth_esph").prop("disabled", true).val("");
-                    }
-                }
-                toggledisT_esph();
-                $("#disT_esph").change(function () {
-                    toggledisT_esph();
-                });
+                // function toggledisT_esph() {
+                //     const option = $("#disT_esph").val();
+                //     if (option === "op1" || option === "op2" || option === "op3") {
+                //         $("#disT_Oth_esph").prop("disabled", isReadOnlyViewMode(mode));
+                //     } else {
+                //         $("#disT_Oth_esph").prop("disabled", true).val("");
+                //     }
+                // }
+                // toggledisT_esph();
+                // $("#disT_esph").change(function () {
+                //     toggledisT_esph();
+                // });
                 function toggledisTCEJ_esph() {
                     const option = $("#disTCEJ_esph").val();
                     if (option === "op1" || option === "op2" || option === "op3") {
@@ -30755,6 +30747,21 @@
                 $('input[name="RadioT_endm"]').change(function () {
                     RadioTYes_endm();
                 });
+                function BrachyTYes_endm() {
+                    if ($("#BTYes_endm").is(":checked")) {
+                        $("#btDC1_endm").show();
+                        $("#btDLC_endm").show();
+                    } else {
+                        $("#btDC1_endm").hide();
+                        $("#btDLC_endm").hide();
+                        $("#btDetails1_endm").val("");
+                        $("#brachytherapyLastCycleDate_endm").val("");
+                    }
+                }
+                BrachyTYes_endm();
+                $('input[name="brachyT_endm"]').change(function () {
+                    BrachyTYes_endm();
+                });
                 // Ovary
                 function LC_ovry() {
                     const hipecSelected = $("#LC_HIPEC_ovry").is(":checked");
@@ -31753,7 +31760,7 @@
                     let biobankID = localStorage.getItem("bioid");
 
                     function getSurgeonEntryIds(biobankID) {
-                        if (biobankID.startsWith("BR")) return "surgeonName";
+                        if (biobankID.startsWith("BR")) return "surgeonName_brst";
                         if (biobankID.startsWith("CV")) return "surgeonName_ceix";
                         if (biobankID.startsWith("EM")) return "surgeonName_endm";
                         if (biobankID.startsWith("OV")) return "surgeonName_ovry";
@@ -31761,8 +31768,8 @@
                         if (biobankID.startsWith("LU")) return "surgeonName_lung";
                         if (biobankID.startsWith("CO")) return "surgeonName_colo";
                         if (biobankID.startsWith("AN")) return "surgeonName_anal";
-                        if (biobankID.startsWith("ET")) return "surgeonName_esph";
-                        if (biobankID.startsWith("GT")) return "surgeonName_gast";
+                        if (biobankID.startsWith("EP")) return "surgeonName_esph";
+                        if (biobankID.startsWith("ST")) return "surgeonName_gast";
                     }
                     function getDataEntryIds(biobankID) {
                         if (biobankID.startsWith("BR"))
@@ -31813,13 +31820,13 @@
                                 mdCurrentUser: "mdCurrentUser_colo",
                                 brfCurrentUser: "brfCurrentUser_colo",
                             };
-                        if (biobankID.startsWith("ET"))
+                        if (biobankID.startsWith("EP"))
                             return {
                                 sefCurrentUser: "sefCurrentUser_esph",
                                 mdCurrentUser: "mdCurrentUser_esph",
                                 brfCurrentUser: "brfCurrentUser_esph",
                             };
-                        if (biobankID.startsWith("GT"))
+                        if (biobankID.startsWith("ST"))
                             return {
                                 sefCurrentUser: "sefCurrentUser_gast",
                                 mdCurrentUser: "mdCurrentUser_gast",
@@ -33595,10 +33602,7 @@
                         groupName: "melf_pattern_of_invasion_endm",
                         containerClass: "erase-icon-container-MELF-endm",
                     },
-                    {
-                        groupName: "ot_endm",
-                        containerClass: "erase-icon-container-ot-endm",
-                    },
+
                     // form 3
                     {
                         groupName: "RadioFHabit_endm",
@@ -34284,6 +34288,10 @@
                     {
                         groupName: "msiIHC_colo",
                         containerClass: "erase-icon-container-msiIHC-colo",
+                    },
+                    {
+                        groupName: "mulPRadio_lung",
+                        containerClass: "erase-icon-container-mulPRadio-lung",
                     },
 
                     // Gastric
@@ -36588,6 +36596,7 @@
                                         document.getElementById("clinicalStage_gast").value = mdDataArr?.cs || "";
                                         document.getElementById("pType_gast").value = mdDataArr?.pt || "";
                                         document.getElementById("pType_gast").dispatchEvent(new Event("change"));
+                                        document.getElementById("pType_Oth_gast").value = mdDataArr?.ptOth || "";
                                         document.getElementById("subType_gast").value = mdDataArr?.pst || "";
                                     }
                                     console.log("Form filled successfully for Biospy to Resection.");
@@ -38384,6 +38393,7 @@
                                             document.getElementById("clinicalStage_gast").value = mdDataArr.cs || "";
                                             document.getElementById("pType_gast").value = mdDataArr?.pt || "";
                                             document.getElementById("pType_gast").dispatchEvent(new Event("change"));
+                                            document.getElementById("pType_Oth_gast").value = mdDataArr?.ptOth || "";
                                             document.getElementById("subType_gast").value = mdDataArr?.pst || "";
                                         }
                                         console.log("Form filled for Resection to Sample at event.");
@@ -39150,34 +39160,6 @@
                             syncOtExplainInput(this);
                         });
                         syncOtExplainInput(checkbox);
-                    });
-                }
-                const otCheckboxes_endm = document.querySelectorAll('input[name="ot_endm"]');
-
-                if (otCheckboxes_endm.length) {
-                    function syncOtExplainInputEndm(checkbox) {
-                        const targetId = checkbox.dataset.toggleTarget;
-                        if (!targetId) {
-                            return;
-                        }
-
-                        const targetInput = document.getElementById(targetId);
-                        if (!targetInput) {
-                            return;
-                        }
-
-                        const shouldEnable = checkbox.checked && !isReadOnlyMode() && !checkbox.disabled;
-                        targetInput.disabled = !shouldEnable;
-                        if (!checkbox.checked) {
-                            targetInput.value = "";
-                        }
-                    }
-
-                    otCheckboxes_endm.forEach((checkbox) => {
-                        checkbox.addEventListener("change", function () {
-                            syncOtExplainInputEndm(this);
-                        });
-                        syncOtExplainInputEndm(checkbox);
                     });
                 }
 

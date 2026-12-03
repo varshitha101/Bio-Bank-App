@@ -201,19 +201,6 @@
                                     <option value="ovry">Ovarian Cancer</option>
                                     <option value="lung">Lung Cancer</option>
                                     <option value="gast">Gastric Cancer</option>
-                                    <!-- <option value="5" disabled>Pancreas</option>
-                  <option value="6" disabled>Uterus</option>
-                  <option value="7" disabled>Omentum</option>
-                  <option value="8" disabled>Vulva</option>
-                  <option value="9" disabled>Rectum</option>
-                  <option value="10" disabled>Colon</option>
-                  <option value="12" disabled>Stomach</option>
-                  <option value="13" disabled>Liver</option>
-                  <option value="15" disabled>Urinary Bladder</option>
-                  <option value="17" disabled>Ureter</option>
-                  <option value="18" disabled>Thyroid</option>
-                  <option value="19" disabled>Lymph node</option>
-                  <option value="20" disabled>Soft tissue</option> -->
                                 </select>
                             </div>
                         </form>
@@ -378,6 +365,14 @@
                                         <option value="All" selected>All</option>
                                         <option value="Yes">Yes</option>
                                         <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-2 mr-2">
+                                    <label for="HoS1_lung">History of Smoking</label>
+                                    <select id="HoS1_lung" class="form-control">
+                                        <option value="All" selected>All</option>
+                                        <option value="true">Yes</option>
+                                        <option value="false">No</option>
                                     </select>
                                 </div>
                                 <div class="form-group col-xs-2 mr-2">
@@ -1358,7 +1353,7 @@
             </div>
         </footer>
         <script>
-            const allowedPrefixes = ["BR", "HN", "LU", "CV", "EM", "OV", "AN", "ET", "GT", "CO"];
+            const allowedPrefixes = ["BR", "HN", "LU", "CV", "EM", "OV", "AN", "EP", "ST", "CO"];
 
             function formatBioInput(input) {
                 let raw = (input.value || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
@@ -1496,6 +1491,7 @@
                 if (document.getElementById("nactInput_lung")) document.getElementById("nactInput_lung").value = "All";
                 if (document.getElementById("pathType_lung")) document.getElementById("pathType_lung").value = "All";
                 if (document.getElementById("fh1_lung")) document.getElementById("fh1_lung").value = "All";
+                if (document.getElementById("HoS1_lung")) document.getElementById("HoS1_lung").value = "All";
                 if (document.getElementById("ajccInput_lung")) document.getElementById("ajccInput_lung").value = "All";
                 if (document.getElementById("biobankIdInput_lung")) document.getElementById("biobankIdInput_lung").value = "";
                 // Esphagus Cancer
@@ -3025,6 +3021,7 @@
                 document.getElementById("nactInput_lung").value = "All";
                 document.getElementById("pathType_lung").value = "All";
                 document.getElementById("fh1_lung").value = "All";
+                document.getElementById("HoS1_lung").value = "All";
                 document.getElementById("ajccInput_lung").value = "All";
                 document.getElementById("biobankIdInput_lung").value = "";
 
@@ -3105,6 +3102,7 @@
                     { name: "nactInput_lung", value: "All" },
                     { name: "pathType_lung", value: "All" },
                     { name: "fh1_lung", value: "All" },
+                    { name: "HoS1_lung", value: "All" },
                     { name: "ajccInput_lung", value: "All" },
                     { name: "biobankIdInput_lung", value: "" },
                     // Esphagus Cancer
@@ -3215,6 +3213,7 @@
                             document.getElementById("nactInput_lung").value = sessionStorage.getItem("nactInput_lung") || "All";
                             document.getElementById("pathType_lung").value = sessionStorage.getItem("pathType_lung") || "All";
                             document.getElementById("fh1_lung").value = sessionStorage.getItem("fh1_lung") || "All";
+                            document.getElementById("HoS1_lung").value = sessionStorage.getItem("HoS1_lung") || "All";
                             document.getElementById("ajccInput_lung").value = sessionStorage.getItem("ajccInput_lung") || "All";
                             const tempbiobankIdInput = sessionStorage.getItem("biobankIdInput_lung") && sessionStorage.getItem("biobankIdInput_lung") !== "undefined" ? sessionStorage.getItem("biobankIdInput_lung") : "";
                             document.getElementById("biobankIdInput_lung").value = tempbiobankIdInput || "";
@@ -3951,6 +3950,7 @@
                 const pathTypeInput = document.getElementById("pathType_lung").value;
                 const metaInput = document.getElementById("metaInput_lung").value;
                 const FamilyHInput = document.getElementById("fh1_lung").value;
+                const HistoryOfSmokingInput = document.getElementById("HoS1_lung").value;
                 const ajccInput = document.getElementById("ajccInput_lung").value;
                 const tempBiobankIdInput = document.getElementById("biobankIdInput_lung").value ? document.getElementById("biobankIdInput_lung").value : "";
                 const biobankIdInput = tempBiobankIdInput && tempBiobankIdInput.length === 6 ? tempBiobankIdInput : "";
@@ -3960,6 +3960,7 @@
                 sessionStorage.setItem("pathType_lung", pathTypeInput);
                 sessionStorage.setItem("metaInput_lung", metaInput);
                 sessionStorage.setItem("fh1_lung", FamilyHInput);
+                sessionStorage.setItem("HoS1_lung", HistoryOfSmokingInput);
                 sessionStorage.setItem("ajccInput_lung", ajccInput);
                 sessionStorage.setItem("biobankIdInput_lung", biobankIdInput);
 
@@ -3974,6 +3975,7 @@
                                 pathTypeInput,
                                 metaInput,
                                 FamilyHInput,
+                                HistoryOfSmokingInput,
                                 ajccInput,
                                 biobankIdInput,
                             };
@@ -4021,7 +4023,10 @@
                                         const FamilyHInputMatch = criteria.FamilyHInput === "All" || !criteria.FamilyHInput || (criteria.FamilyHInput === "Yes" && patientmd.fhc === "true") || (criteria.FamilyHInput === "No" && patientmd.fhc === "false");
                                         if (!FamilyHInputMatch) continue;
 
-                                        if (cancerTypeMatch && nactMatch && pathTypeMatch && ajccInputMatch && metaInputMatch && FamilyHInputMatch && biobankIdMatch) {
+                                        const HistoryOfSmokingInputMatch = criteria.HistoryOfSmokingInput === "All" || !criteria.HistoryOfSmokingInput || criteria.HistoryOfSmokingInput === patientmd.hs;
+                                        if (!HistoryOfSmokingInputMatch) continue;
+
+                                        if (cancerTypeMatch && nactMatch && pathTypeMatch && ajccInputMatch && metaInputMatch && FamilyHInputMatch && HistoryOfSmokingInputMatch && biobankIdMatch) {
                                             if (!filteredPatientData[bioBankId][seqNumber]) {
                                                 filteredPatientData[bioBankId][seqNumber] = {};
                                             }
@@ -7269,6 +7274,7 @@
                             "Procedure Types": decodeProcedureType(row?.sefData?.ie?.tpr),
                             "Details of Procedure": row?.sefData?.ie?.dpr || "-",
                             "Surgeon Name": row?.sefData?.ie?.srn || "-",
+                            "Surgeon Name (Other)": row?.sefData?.ie?.srnOth || "-",
                             "Event Sample": decodeProcedureType(row?.sefData?.ie?.mts) || "-",
                             "Event Info": decodeProcedureType(row?.sefData?.ie?.es) || "-",
                             "Denovo Event": decodeProcedureType(row?.sefData?.ie?.dm) || "-",
@@ -7277,8 +7283,8 @@
                             // "Site (Other)": row?.sefData?.ie?.siteOth || "-",
                             "Relationship of Tumor to Esophagogastric Junction": decode_relT_esph(row?.sefData?.ie?.relT) || "-",
                             "Relationship of Tumor to Esophagogastric Junction (Other)": row?.sefData?.ie?.relTOth || "-",
-                            "Distance of Tumor Center from Esophagogastric Junction": decode_disT_esph(row?.sefData?.ie?.disT) || "-",
-                            "Distance of Tumor Center from Esophagogastric Junction (Other)": row?.sefData?.ie?.disTOth || "-",
+                            // "Distance of Tumor Center from Esophagogastric Junction": decode_disT_esph(row?.sefData?.ie?.disT) || "-",
+                            // "Distance of Tumor Center from Esophagogastric Junction (Other)": row?.sefData?.ie?.disTOth || "-",
                             "Tissue Sample": decodeProcedureType(row?.sefData?.ie?.ss) || "-",
                             "No of FT Tubes": row?.sefData?.ie?.nft ? (row?.sefData?.ie?.nft.toString() === "0" ? "None" : row?.sefData?.ie?.nft) : "-",
                             "FT Tissue Box Name": row?.ftgGrid && typeof row?.ftgGrid === "string" ? row?.ftgGrid.split("/")[0] : "-",
@@ -7358,6 +7364,7 @@
                             "Distance of Tumor Center from Esophagogastric Junction ": decode_disTCEJ_esph(row?.sefData?.md?.disTCEJ) || "-",
                             "Distance of Tumor Center from Esophagogastric Junction (Other) ": row?.sefData?.md?.disTCEJOth || "-",
                             "Histological Type": decode_pt_gast(row?.sefData?.md?.pt) || "-",
+                            "Histological Type (Other)": row?.sefData?.md?.ptOth || "-",
                             "Histological Subtype": decode_pst_gast(row?.sefData?.md?.pst) || "-",
                             Grade: decode_gd_esph(row?.sefData?.md?.gd) || "-",
                             "Grade (Other)": row?.sefData?.md?.gdOth || "-",
@@ -7403,7 +7410,7 @@
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             "Dosage & Fractions": row?.sefData?.md?.rdd1 || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
                             "Targeted Therapy": decodeProcedureType(row?.sefData?.md?.trt) || "-",
                             "Targeted Therapy Details": row?.sefData?.md?.trtD || "-",
@@ -7414,7 +7421,7 @@
                             "HER FISH": decodeProcedureType(row?.sefData?.gtf?.herF) || "-",
                             "PET CT SUV Max": row?.sefData?.gtf?.pcsm || "-",
                             "PET CT Volume": row?.sefData?.gtf?.pcvm || "-",
-                            "GT Specific form updated by": row?.sefData?.gtf?.gtfu || "-",
+                            "ST Specific form updated by": row?.sefData?.gtf?.gtfu || "-",
                             "follow Up Time": formatTimestamp(Math.floor(row?.fwData?.timestamp) / 1000) || "-",
                             "Last Followup status": decodeFollowUpType(row?.fwData?.fwlastTimestamp?.lfs) || "-",
                             "Other reason": row?.fwData?.fwlastTimestamp?.othrs || "-",
@@ -7450,6 +7457,7 @@
                             "Procedure Types": decodeProcedureType(row?.sefData?.ie?.tpr),
                             "Details of Procedure": row?.sefData?.ie?.dpr || "-",
                             "Surgeon Name": row?.sefData?.ie?.srn || "-",
+                            "Surgeon Name (Other)": row?.sefData?.ie?.srnOth || "-",
                             "Event Sample": decodeProcedureType(row?.sefData?.ie?.mts) || "-",
                             "Event Info": decodeProcedureType(row?.sefData?.ie?.es) || "-",
                             "Denovo Event": decodeProcedureType(row?.sefData?.ie?.dm) || "-",
@@ -7458,8 +7466,8 @@
                             // "Site (Other)": row?.sefData?.ie?.siteOth || "-",
                             "Relationship of Tumor to Esophagogastric Junction": decode_relT_esph(row?.sefData?.ie?.relT) || "-",
                             "Relationship of Tumor to Esophagogastric Junction (Other)": row?.sefData?.ie?.relTOth || "-",
-                            "Distance of Tumor Center from Esophagogastric Junction": decode_disT_esph(row?.sefData?.ie?.disT) || "-",
-                            "Distance of Tumor Center from Esophagogastric Junction (Other)": row?.sefData?.ie?.disTOth || "-",
+                            // "Distance of Tumor Center from Esophagogastric Junction": decode_disT_esph(row?.sefData?.ie?.disT) || "-",
+                            // "Distance of Tumor Center from Esophagogastric Junction (Other)": row?.sefData?.ie?.disTOth || "-",
                             "Tissue Sample": decodeProcedureType(row?.sefData?.ie?.ss) || "-",
                             "No of FT Tubes": row?.sefData?.ie?.nft ? (row?.sefData?.ie?.nft.toString() === "0" ? "None" : row?.sefData?.ie?.nft) : "-",
                             "FT Tissue Box Name": row?.ftgGrid && typeof row?.ftgGrid === "string" ? row?.ftgGrid.split("/")[0] : "-",
@@ -7584,7 +7592,7 @@
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             "Dosage & Fractions": row?.sefData?.md?.rdd1 || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
                             "Targeted Therapy": decodeProcedureType(row?.sefData?.md?.trt) || "-",
                             "Targeted Therapy Details": row?.sefData?.md?.trtD || "-",
@@ -7595,7 +7603,7 @@
                             "HER FISH": decodeProcedureType(row?.sefData?.etf?.herF) || "-",
                             "PET CT SUV Max": row?.sefData?.etf?.pcsm || "-",
                             "PET CT Volume": row?.sefData?.etf?.pcvm || "-",
-                            "ET Specific form updated by": row?.sefData?.etf?.etfu || "-",
+                            "EP Specific form updated by": row?.sefData?.etf?.etfu || "-",
                             "follow Up Time": formatTimestamp(Math.floor(row?.fwData?.timestamp) / 1000) || "-",
                             "Last Followup status": decodeFollowUpType(row?.fwData?.fwlastTimestamp?.lfs) || "-",
                             "Other reason": row?.fwData?.fwlastTimestamp?.othrs || "-",
@@ -7631,6 +7639,7 @@
                             "Procedure Types": decodeProcedureType(row?.sefData?.ie?.tpr),
                             "Details of Procedure": row?.sefData?.ie?.dpr || "-",
                             "Surgeon Name": row?.sefData?.ie?.srn || "-",
+                            "Surgeon Name (Other)": row?.sefData?.ie?.srnOth || "-",
                             "Event Sample": decodeProcedureType(row?.sefData?.ie?.mts) || "-",
                             "Event Info": decodeProcedureType(row?.sefData?.ie?.es) || "-",
                             "Denovo Event": decodeProcedureType(row?.sefData?.ie?.dm) || "-",
@@ -7772,7 +7781,7 @@
                             "Regional Lymph Node Status": rlnS_hene(row?.sefData?.md?.rlnsts) || "-",
                             "Number Of Nodes Tested": row?.sefData?.md?.nnt || "-",
                             "Number Of Positive Nodes": row?.sefData?.md?.npn || "-",
-                            "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
+                            Laterality: !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
 
                             "Tumor Deposits": decode_tDep_anal(row?.sefData?.md?.tDep) || "-",
@@ -7786,7 +7795,7 @@
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             "Dosage & Fractions": row?.sefData?.md?.rdd1 || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
                             "Targeted Therapy": decodeProcedureType(row?.sefData?.md?.trt) || "-",
                             "Targeted Therapy Details": row?.sefData?.md?.trtD || "-",
@@ -7797,6 +7806,8 @@
                             "Other markers": row?.sefData?.cof?.othM || "-",
                             "PET CT SUV Max": row?.sefData?.cof?.pcsm || "-",
                             "PET CT Volume": row?.sefData?.cof?.pcvm || "-",
+                            "Multiple Polyps": decodeProcedureType(row?.sefData?.cof?.mulP) || "-",
+                            "Multiple Polyps description": row?.sefData?.cof?.mulPD || "-",
                             "CO Specific form updated by": row?.sefData?.cof?.cofu || "-",
                             "follow Up Time": formatTimestamp(Math.floor(row?.fwData?.timestamp) / 1000) || "-",
                             "Last Followup status": decodeFollowUpType(row?.fwData?.fwlastTimestamp?.lfs) || "-",
@@ -7833,6 +7844,7 @@
                             "Procedure Types": decodeProcedureType(row?.sefData?.ie?.tpr),
                             "Details of Procedure": row?.sefData?.ie?.dpr || "-",
                             "Surgeon Name": row?.sefData?.ie?.srn || "-",
+                            "Surgeon Name (Other)": row?.sefData?.ie?.srnOth || "-",
                             "Event Sample": decodeProcedureType(row?.sefData?.ie?.mts) || "-",
                             "Event Info": decodeProcedureType(row?.sefData?.ie?.es) || "-",
                             "Denovo Event": decodeProcedureType(row?.sefData?.ie?.dm) || "-",
@@ -7987,7 +7999,7 @@
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             "Dosage & Fractions": row?.sefData?.md?.rdd1 || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
                             "Targeted Therapy": decodeProcedureType(row?.sefData?.md?.trt) || "-",
                             "Targeted Therapy Details": row?.sefData?.md?.trtD || "-",
@@ -8034,6 +8046,7 @@
                             "Procedure Types": decodeProcedureType(row?.sefData?.ie?.tpr),
                             "Details of Procedure": row?.sefData?.ie?.dpr || "-",
                             "Surgeon Name": row?.sefData?.ie?.srn || "-",
+                            "Surgeon Name (Other)": row?.sefData?.ie?.srnOth || "-",
                             "Event Sample": decodeProcedureType(row?.sefData?.ie?.mts) || "-",
                             "Event Info": decodeProcedureType(row?.sefData?.ie?.es) || "-",
                             "Denovo Event": decodeProcedureType(row?.sefData?.ie?.dm) || "-",
@@ -8125,7 +8138,7 @@
                             "AJCC Staging": row?.sefData?.md?.as || "-",
                             "Number Of Nodes Tested": row?.sefData?.md?.nnt || "-",
                             "Number Of Positive Nodes": row?.sefData?.md?.npn || "-",
-                            "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
+                            Laterality: !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
 
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
                             "RCB Score": row?.sefData?.md?.rcbs || "-",
@@ -8330,7 +8343,7 @@
                             "Size of Largest Nodal Metastatic Deposit (cm)": row?.sefData?.md?.sizeLNMD,
                             "Extranodal Extension (ENE)": ene_hene(row?.sefData?.md?.ene) || "-",
                             "DISTANT METASTASIS": row?.sefData?.md?.disM || "-",
-                            "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
+                            Laterality: !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
                             "Invasive Tumor Size": row?.sefData?.md?.invTS || "-",
                             "Total Tumor Size": row?.sefData?.md?.tTS || "-",
@@ -8341,7 +8354,7 @@
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             "Dosage & Fractions": row?.sefData?.md?.rdd1 || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
                             "Hormonal Therapy": decodeProcedureType(row?.sefData?.md?.hrt) || "-",
                             "Hormonal Therapy Details": row?.sefData?.md?.hrtD || "-",
@@ -8565,7 +8578,7 @@
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             "Dosage & Fractions": row?.sefData?.md?.rdd1 || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
                             "Targeted Therapy": decodeProcedureType(row?.sefData?.md?.trt) || "-",
                             "Targeted Therapy Details": row?.sefData?.md?.trtD || "-",
@@ -8610,6 +8623,7 @@
                             "Procedure Types": decodeProcedureType(row?.sefData?.ie?.tpr),
                             "Details of Procedure": row?.sefData?.ie?.dpr || "-",
                             "Surgeon Name": row?.sefData?.ie?.srn || "-",
+                            "Surgeon Name (Other)": row?.sefData?.ie?.srnOth || "-",
                             "Event Sample": decodeProcedureType(row?.sefData?.ie?.mts) || "-",
                             "Event Info": decodeProcedureType(row?.sefData?.ie?.es) || "-",
                             "Denovo Event": decodeProcedureType(row?.sefData?.ie?.dm) || "-",
@@ -8730,7 +8744,7 @@
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             "Dosage & Fractions ": row?.sefData?.md?.rdd1 || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
                             "Targeted Therapy": decodeProcedureType(row?.sefData?.md?.trt) || "-",
                             "Targeted Therapy Details": row?.sefData?.md?.trtD || "-",
@@ -8781,6 +8795,7 @@
                             "Procedure Types": decodeProcedureType(row?.sefData?.ie?.tpr),
                             "Details of Procedure": row?.sefData?.ie?.dpr || "-",
                             "Surgeon Name": row?.sefData?.ie?.srn || "-",
+                            "Surgeon Name (Other)": row?.sefData?.ie?.srnOth || "-",
                             "Event Sample": decodeProcedureType(row?.sefData?.ie?.mts) || "-",
                             "Event Info": decodeProcedureType(row?.sefData?.ie?.es) || "-",
                             "Denovo Event": decodeProcedureType(row?.sefData?.ie?.dm) || "-",
@@ -8881,14 +8896,12 @@
                             "Cervical Involvement (Cannot be determined)": row?.sefData?.md?.cerDetail || "-",
                             "Percentage of Cervical Wall Involved": row?.sefData?.md?.pcwi ? (row?.sefData?.md?.pcwi === "percentage" ? "Specify percentage" : row?.sefData?.md?.pcwi === "explain" ? "Cannot be determined" : "-") : "-",
                             "Percentage of Cervical Wall Involved (Other)": row?.sefData?.md?.pcwiOther || "-",
-                            "Other Tissue / Organ Involvement (select all that apply)": ot_endm(row?.sefData?.md?.ot) || "-",
-                            "Other Tissue / Organ Involvement (Other organs / tissue)": getData(row?.sefData?.md?.ot, "op14") || "-",
-                            "Other Tissue / Organ Involvement (Cannot be determined)": getData(row?.sefData?.md?.ot, "op15") || "-",
+                            "Other Tissue / Organ Involvement": row?.sefData?.md?.ot || "-",
                             "Peritoneal / Ascitic Fluid Involvement": pafi_endm(row?.sefData?.md?.pafi) || "-",
                             "Peritoneal / Ascitic Fluid Involvement (Other)": row?.sefData?.md?.pafiD || "-",
                             LVI: lvi_endm(row?.sefData?.md?.lvi) || "-",
                             "Specify Number of Foci": row?.sefData?.md?.numF || "-",
-                            "LVI ( cannot be determined)": row?.sefData?.md?.lvIOth || "-",
+                            "LVI (cannot be determined)": row?.sefData?.md?.lvIOth || "-",
                             "Margin Status for Invasive Carcinoma": msic_ms_ceix(row?.sefData?.md?.msic) || "-",
                             "Closest Margin(s) to Carcinoma (location)": row?.sefData?.md?.msicL || "-",
                             "Distance from Carcinoma to Closest Margin  mm": row?.sefData?.md?.msicD || "-",
@@ -8902,17 +8915,17 @@
                             "Number Of Positive Para-aortic Nodes": row?.sefData?.md?.ppan || "-",
                             "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
-
-                            // "RCB Score": row?.sefData?.md?.rcbs || "-",
-                            // "RCB Class": row?.sefData?.md?.rcbc || "-",
                             ACT: decodeProcedureType(row?.sefData?.md?.act) || "-",
                             "ACT Drug Cycles": row?.sefData?.md?.actdc || "-",
                             "ACT Date of last Cycle": row?.sefData?.md?.actdls || "-",
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             "Dosage & Fractions": row?.sefData?.md?.rdd1 || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
+                            Brachytherapy: decodeProcedureType(row?.sefData?.md?.bd) || "-",
+                            Dosage: row?.sefData?.md?.bdd1 || "-",
+                            "Brachytherapy Date of last Cycle": row?.sefData?.md?.btdls || "-",
                             "Hormonal Therapy": decodeProcedureType(row?.sefData?.md?.hrt) || "-",
                             "Hormonal Therapy Details": row?.sefData?.md?.hrtD || "-",
                             "Targeted Therapy": decodeProcedureType(row?.sefData?.md?.trt) || "-",
@@ -8926,7 +8939,6 @@
                             "Menopausal Status": row?.sefData?.emf?.ms || "-",
                             ER: decodeProcedureType(row?.sefData?.emf?.er) || "-",
                             PR: decodeProcedureType(row?.sefData?.emf?.pr) || "-",
-
                             POLE: row?.sefData?.emf?.pole || "-",
                             MMR: row?.sefData?.emf?.mmr || "-",
                             P53: row?.sefData?.emf?.p53 || "-",
@@ -8971,6 +8983,7 @@
                             "Procedure Types": decodeProcedureType(row?.sefData?.ie?.tpr),
                             "Details of Procedure": row?.sefData?.ie?.dpr || "-",
                             "Surgeon Name": row?.sefData?.ie?.srn || "-",
+                            "Surgeon Name (Other)": row?.sefData?.ie?.srnOth || "-",
                             "Event Sample": decodeProcedureType(row?.sefData?.ie?.mts) || "-",
                             "Event Info": decodeProcedureType(row?.sefData?.ie?.es) || "-",
                             "Denovo Event": decodeProcedureType(row?.sefData?.ie?.dm) || "-",
@@ -9108,7 +9121,7 @@
                             "Number Of Para-aortic Nodes Tested": row?.sefData?.md?.pant || "-",
                             "Number Of Positive Para-aortic Nodes": row?.sefData?.md?.ppan || "-",
                             "Size of the largest deposit": row?.sefData?.md?.sld || "-",
-                            "Tumor Size": !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
+                            Laterality: !row?.sefData?.md?.tsz || row?.sefData?.md?.tsz === "xx" ? "-" : row.sefData.md.tsz,
                             "sTILs Percent Scores": row?.sefData?.md?.sps || "-",
 
                             ACT: decodeProcedureType(row?.sefData?.md?.act) || "-",
@@ -9124,7 +9137,7 @@
                             "PCI Score": row?.sefData?.md?.pci || "-",
                             Radiotherapy: decodeProcedureType(row?.sefData?.md?.rd) || "-",
                             Technique: row?.sefData?.md?.rdd2 || "-",
-                            Quadrant: row?.sefData?.md?.rdd3 || "-",
+                            Site: row?.sefData?.md?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": row?.sefData?.md?.rtdls || "-",
                             "Hormonal Therapy": decodeProcedureType(row?.sefData?.md?.hrt) || "-",
                             "Hormonal Therapy Details": row?.sefData?.md?.hrtD || "-",

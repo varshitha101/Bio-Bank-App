@@ -82,8 +82,8 @@ function getMappedCancerTypeFromHome(activeCancerType) {
         HN: "hene",
         CO: "colo",
         AN: "anal",
-        ET: "esph",
-        GT: "gast",
+        EP: "esph",
+        ST: "gast",
     };
 
     return cancerTypeMap[activeCancerType] || "";
@@ -210,8 +210,8 @@ async function populateBBData(activeCancerType) {
         if (activeCancerType === "LU") document.getElementById("box_title_1").textContent = "CA Lung Blood";
         if (activeCancerType === "CO") document.getElementById("box_title_1").textContent = "CA Colorectal Blood";
         if (activeCancerType === "AN") document.getElementById("box_title_1").textContent = "CA Anal Blood";
-        if (activeCancerType === "ET") document.getElementById("box_title_1").textContent = "CA Esophagus Blood";
-        if (activeCancerType === "GT") document.getElementById("box_title_1").textContent = "CA Gastric Blood";
+        if (activeCancerType === "EP") document.getElementById("box_title_1").textContent = "CA Esophagus Blood";
+        if (activeCancerType === "ST") document.getElementById("box_title_1").textContent = "CA Gastric Blood";
 
         boxKeys = await getCancerTypeBoxKeys(activeCancerType, "bb");
         if (!boxKeys.length) {
@@ -740,8 +740,8 @@ async function populateSBData(activeCancerType) {
         if (activeCancerType === "LU") document.getElementById("box_title_2").textContent = "CA Lung Tissue";
         if (activeCancerType === "CO") document.getElementById("box_title_2").textContent = "CA Colorectal Tissue";
         if (activeCancerType === "AN") document.getElementById("box_title_2").textContent = "CA Anal Tissue";
-        if (activeCancerType === "ET") document.getElementById("box_title_2").textContent = "CA Esophagus Tissue";
-        if (activeCancerType === "GT") document.getElementById("box_title_2").textContent = "CA Gastric Tissue";
+        if (activeCancerType === "EP") document.getElementById("box_title_2").textContent = "CA Esophagus Tissue";
+        if (activeCancerType === "ST") document.getElementById("box_title_2").textContent = "CA Gastric Tissue";
 
         sBBoxKeys = await getCancerTypeBoxKeys(activeCancerType, "sb");
 
@@ -2658,7 +2658,8 @@ function validateForm1() {
                         sx: document.querySelector('input[name="customRadio"]:checked').value,
                         tpr: document.querySelector('input[name="customProcedure"]:checked').value,
                         dpr: document.getElementById("procedureDetail").value,
-                        srn: document.getElementById("surgeonName").value,
+                        srn: document.getElementById("surgeonName_brst").value,
+                        srnOth: document.getElementById("otherDr_brst").value || "",
                         mts: document.querySelector('input[name="MetastasisSample"]:checked').value,
                         es: document.getElementById("eventSelection").value,
                         mspt: proType,
@@ -2758,6 +2759,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_ovry"]:checked').value,
                         dpr: document.getElementById("procedureDetail_ovry").value,
                         srn: document.getElementById("surgeonName_ovry").value,
+                        srnOth: document.getElementById("otherDr_ovry").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_ovry"]:checked').value,
                         es: document.getElementById("eventSelection_ovry").value,
                         mspt: proType,
@@ -2856,6 +2858,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_ceix"]:checked').value,
                         dpr: document.getElementById("procedureDetail_ceix").value,
                         srn: document.getElementById("surgeonName_ceix").value,
+                        srnOth: document.getElementById("otherDr_ceix").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_ceix"]:checked').value,
                         es: document.getElementById("eventSelection_ceix").value,
                         mspt: proType,
@@ -2959,6 +2962,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_endm"]:checked').value,
                         dpr: document.getElementById("procedureDetail_endm").value,
                         srn: document.getElementById("surgeonName_endm").value,
+                        srnOth: document.getElementById("otherDr_endm").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_endm"]:checked').value,
                         es: document.getElementById("eventSelection_endm").value,
                         mspt: proType,
@@ -3057,7 +3061,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_hene"]:checked').value,
                         dpr: document.getElementById("procedureDetail_hene").value,
                         srn: document.getElementById("surgeonName_hene").value,
-                        srnOth: document.getElementById("otherDr_hene").value,
+                        srnOth: document.getElementById("otherDr_hene").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_hene"]:checked').value,
                         es: document.getElementById("eventSelection_hene").value,
                         mspt: proType,
@@ -3161,7 +3165,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_lung"]:checked').value,
                         dpr: document.getElementById("procedureDetail_lung").value,
                         srn: document.getElementById("surgeonName_lung").value,
-                        srnOth: document.getElementById("otherDr_lung").value,
+                        srnOth: document.getElementById("otherDr_lung").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_lung"]:checked').value,
                         es: document.getElementById("eventSelection_lung").value,
                         mspt: proType,
@@ -3271,6 +3275,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_anal"]:checked').value,
                         dpr: document.getElementById("procedureDetail_anal").value,
                         srn: document.getElementById("surgeonName_anal").value,
+                        srnOth: document.getElementById("otherDr_anal").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_anal"]:checked').value,
                         es: document.getElementById("eventSelection_anal").value,
                         mspt: proType,
@@ -3374,6 +3379,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_colo"]:checked').value,
                         dpr: document.getElementById("procedureDetail_colo").value,
                         srn: document.getElementById("surgeonName_colo").value,
+                        srnOth: document.getElementById("otherDr_colo").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_colo"]:checked').value,
                         es: document.getElementById("eventSelection_colo").value,
                         mspt: proType,
@@ -3448,14 +3454,14 @@ function validateForm1() {
             }
 
             return Promise.all([
-                gridData("PlasmagridNo_esph", "bn/ET/bb"),
-                gridData("SerumgridNo_esph", "bn/ET/bb"),
-                gridData("bufferCoatgridNo_esph", "bn/ET/bb"),
-                gridData("OSgridNo_esph", "bn/ET/bb"),
-                gridData("ftgrid_esph", "bn/ET/sb"),
-                gridData("fngrid_esph", "bn/ET/sb"),
-                gridData("rltSgridNo_esph", "bn/ET/rlt"),
-                gridData("pcSgridNo_esph", "bn/ET/pcb"),
+                gridData("PlasmagridNo_esph", "bn/EP/bb"),
+                gridData("SerumgridNo_esph", "bn/EP/bb"),
+                gridData("bufferCoatgridNo_esph", "bn/EP/bb"),
+                gridData("OSgridNo_esph", "bn/EP/bb"),
+                gridData("ftgrid_esph", "bn/EP/sb"),
+                gridData("fngrid_esph", "bn/EP/sb"),
+                gridData("rltSgridNo_esph", "bn/EP/rlt"),
+                gridData("pcSgridNo_esph", "bn/EP/pcb"),
                 getDateAndTime("sampleReceivedDate_esph", "sampleReceivedTime_esph"),
                 getDateAndTime("sampleProcessedDate_esph", "sampleProcessedTime_esph"),
                 getDateAndTime("bloodSampleReceivedDate_esph", "bloodSampleReceivedTime_esph"),
@@ -3478,6 +3484,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_esph"]:checked').value,
                         dpr: document.getElementById("procedureDetail_esph").value,
                         srn: document.getElementById("surgeonName_esph").value,
+                        srnOth: document.getElementById("otherDr_esph").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_esph"]:checked').value,
                         es: document.getElementById("eventSelection_esph").value,
                         mspt: proType,
@@ -3487,8 +3494,8 @@ function validateForm1() {
                         // siteOth: document.getElementById("mpt_site_Oth_esph").value || "",
                         relT: document.getElementById("relT_esph").value || "",
                         relTOth: document.getElementById("relT_Oth_esph").value || "",
-                        disT: document.getElementById("disT_esph").value || "",
-                        disTOth: document.getElementById("disT_Oth_esph").value || "",
+                        // disT: document.getElementById("disT_esph").value || "",
+                        // disTOth: document.getElementById("disT_Oth_esph").value || "",
                         ss: document.querySelector('input[name="specimenSample_esph"]:checked').value,
                         nft: document.getElementById("ft_tubes_esph").value,
                         ftg: ftSgrid,
@@ -3552,14 +3559,14 @@ function validateForm1() {
             }
 
             return Promise.all([
-                gridData("PlasmagridNo_gast", "bn/GT/bb"),
-                gridData("SerumgridNo_gast", "bn/GT/bb"),
-                gridData("bufferCoatgridNo_gast", "bn/GT/bb"),
-                gridData("OSgridNo_gast", "bn/GT/bb"),
-                gridData("ftgrid_gast", "bn/GT/sb"),
-                gridData("fngrid_gast", "bn/GT/sb"),
-                gridData("rltSgridNo_gast", "bn/GT/rlt"),
-                gridData("pcSgridNo_gast", "bn/GT/pcb"),
+                gridData("PlasmagridNo_gast", "bn/ST/bb"),
+                gridData("SerumgridNo_gast", "bn/ST/bb"),
+                gridData("bufferCoatgridNo_gast", "bn/ST/bb"),
+                gridData("OSgridNo_gast", "bn/ST/bb"),
+                gridData("ftgrid_gast", "bn/ST/sb"),
+                gridData("fngrid_gast", "bn/ST/sb"),
+                gridData("rltSgridNo_gast", "bn/ST/rlt"),
+                gridData("pcSgridNo_gast", "bn/ST/pcb"),
                 getDateAndTime("sampleReceivedDate_gast", "sampleReceivedTime_gast"),
                 getDateAndTime("sampleProcessedDate_gast", "sampleProcessedTime_gast"),
                 getDateAndTime("bloodSampleReceivedDate_gast", "bloodSampleReceivedTime_gast"),
@@ -3582,6 +3589,7 @@ function validateForm1() {
                         tpr: document.querySelector('input[name="customProcedure_gast"]:checked').value,
                         dpr: document.getElementById("procedureDetail_gast").value,
                         srn: document.getElementById("surgeonName_gast").value,
+                        srnOth: document.getElementById("otherDr_gast").value || "",
                         mts: document.querySelector('input[name="MetastasisSample_gast"]:checked').value,
                         es: document.getElementById("eventSelection_gast").value,
                         mspt: proType,
@@ -3591,8 +3599,8 @@ function validateForm1() {
                         // siteOth: document.getElementById("mpt_site_Oth_gast").value || "",
                         relT: document.getElementById("relT_gast").value || "",
                         relTOth: document.getElementById("relT_Oth_gast").value || "",
-                        disT: document.getElementById("disT_gast").value || "",
-                        disTOth: document.getElementById("disT_Oth_gast").value || "",
+                        // disT: document.getElementById("disT_gast").value || "",
+                        // disTOth: document.getElementById("disT_Oth_gast").value || "",
                         ss: document.querySelector('input[name="specimenSample_gast"]:checked').value,
                         nft: document.getElementById("ft_tubes_gast").value,
                         ftg: ftSgrid,
@@ -3751,41 +3759,6 @@ function validateForm2() {
             }
         }
         return medResults;
-    }
-
-    function getOtherTissue(cancer_type) {
-        function getOtherTissueName(ct) {
-            if (ct === "endm") return "ot_endm";
-        }
-
-        const name = getOtherTissueName(cancer_type);
-
-        // get all checked checkboxes
-        const checkboxes = document.querySelectorAll(`input[name="${name}"]:checked`);
-
-        const result = [];
-
-        checkboxes.forEach((cb) => {
-            const label = document.querySelector(`label[for="${cb.id}"]`);
-            let text = label ? label.innerText.trim() : "";
-
-            // check if it has extra input (Other / Cannot be determined)
-            const targetId = cb.getAttribute("data-toggle-target");
-
-            if (targetId) {
-                const input = document.getElementById(targetId);
-                if (input && input.value.trim()) {
-                    text = input.value.trim(); // override with typed value
-                }
-            }
-
-            result.push({
-                op: cb.value,
-                text: text,
-            });
-        });
-
-        return result;
     }
 
     function getOvrypst() {
@@ -4050,7 +4023,6 @@ function validateForm2() {
         const tumorSize = getTumorSize(cancer_type);
         const ajcc = getAJCC(cancer_type);
         const medResults = getCVSYM(cancer_type);
-        const otherTissue = getOtherTissue(cancer_type);
         const form2Data = {
             md: {
                 fhc: document.querySelector('input[name="RadioFHabit_endm"]:checked')?.value || "",
@@ -4103,7 +4075,7 @@ function validateForm2() {
                           ? document.getElementById("percentageDetails_endm")?.value || ""
                           : "",
 
-                ot: otherTissue,
+                ot: document.getElementById("ot_endm")?.value || "",
 
                 pafi: document.getElementById("pafi_endm")?.value || "",
                 pafiD: document.getElementById("pafiDetails_endm")?.value || "",
@@ -4132,6 +4104,9 @@ function validateForm2() {
                 rdd2: document.getElementById("rtDetails2_endm")?.value || "",
                 rdd3: document.getElementById("rtDetails3_endm")?.value || "",
                 rtdls: document.getElementById("radiotherapyLastCycleDate_endm")?.value || "",
+                bd: document.querySelector('input[name="brachyT_endm"]:checked')?.value || "",
+                bdd1: document.getElementById("btDetails1_endm")?.value || "",
+                btdls: document.getElementById("brachytherapyLastCycleDate_endm")?.value || "",
                 hrt: document.querySelector('input[name="horT_endm"]:checked')?.value || "",
                 hrtD: document.getElementById("hormone_Cycles_endm")?.value || "",
                 trt: document.querySelector('input[name="tarT_endm"]:checked')?.value || "",
@@ -4819,6 +4794,7 @@ function validateForm2() {
                 disTCEJ: document.getElementById("disTCEJ_gast")?.value || "",
                 disTCEJOth: document.getElementById("disTCEJ_Oth_gast")?.value || "",
                 pt: document.getElementById("pType_gast").value || "",
+                ptOth: document.getElementById("pType_Oth_gast").value || "",
                 pst: document.getElementById("subType_gast").value || "",
                 gd: document.getElementById("sampleGrade_gast")?.value || "",
                 gdOth: document.getElementById("sampleGrade_Oth_gast")?.value || "",
@@ -5475,6 +5451,8 @@ function validateForm3() {
                 othM: document.getElementById("othM_colo")?.value || "",
                 pcsm: document.getElementById("pcsm_colo")?.value || "",
                 pcvm: document.getElementById("pcvm_colo")?.value || "",
+                mulP: document.querySelector('input[name="mulPRadio_colo"]:checked')?.value || "",
+                mulPD: document.getElementById("mulP_desc_colo")?.value || "",
                 cofu: user,
             },
         };
@@ -6000,7 +5978,8 @@ async function fillIeForm(ieData) {
 
     document.getElementById("procedureDetail").value = ieData.dpr || "";
 
-    document.getElementById("surgeonName").value = ieData.srn;
+    document.getElementById("surgeonName_brst").value = ieData.srn;
+    document.getElementById("otherDr_brst").value = ieData.srnOth;
 
     if (ieData.mts) document.querySelector(`input[name="MetastasisSample"][value="${ieData.mts}"]`).checked = true || "";
     document.getElementById("eventSelection").value = ieData.es;
@@ -6125,7 +6104,7 @@ async function fillIeForm_gast(ieData) {
             if (gridVal) {
                 let parts = gridVal.split("/");
                 let boxID = parts[0];
-                db.ref(`bn/GT/${type}`)
+                db.ref(`bn/ST/${type}`)
                     .once("value")
                     .then((snapshot) => {
                         let boxIDs = snapshot.val();
@@ -6179,6 +6158,7 @@ async function fillIeForm_gast(ieData) {
     document.getElementById("procedureDetail_gast").value = ieData.dpr || "";
 
     document.getElementById("surgeonName_gast").value = ieData.srn;
+    document.getElementById("otherDr_gast").value = ieData.srnOth;
 
     if (ieData.mts) document.querySelector(`input[name="MetastasisSample_gast"][value="${ieData.mts}"]`).checked = true || "";
     document.getElementById("eventSelection_gast").value = ieData.es;
@@ -6188,8 +6168,8 @@ async function fillIeForm_gast(ieData) {
     // document.getElementById("mpt_site_Oth_gast").value = ieData.siteOth || "";
     document.getElementById("relT_gast").value = ieData.relT || "";
     document.getElementById("relT_Oth_gast").value = ieData.relTOth || "";
-    document.getElementById("disT_gast").value = ieData.disT || "";
-    document.getElementById("disT_Oth_gast").value = ieData.disTOth || "";
+    // document.getElementById("disT_gast").value = ieData.disT || "";
+    // document.getElementById("disT_Oth_gast").value = ieData.disTOth || "";
     if (ieData.ss) document.querySelector(`input[name="specimenSample_gast"][value="${ieData.ss}"]`).checked = true || "";
 
     const [ftGridNo, fnGridNo, plasmaGridNo, SerumGridNo, BuffyGridNo, otherGridNo, rltSgridNo, pcSgridNo, srt, spt, brt, bpt, sprt, sppt, osrt, ospt, rsrt, rspt, psrt, pspt] = await Promise.all([
@@ -6308,7 +6288,7 @@ async function fillIeForm_esph(ieData) {
             if (gridVal) {
                 let parts = gridVal.split("/");
                 let boxID = parts[0];
-                db.ref(`bn/ET/${type}`)
+                db.ref(`bn/EP/${type}`)
                     .once("value")
                     .then((snapshot) => {
                         let boxIDs = snapshot.val();
@@ -6362,6 +6342,7 @@ async function fillIeForm_esph(ieData) {
     document.getElementById("procedureDetail_esph").value = ieData.dpr || "";
 
     document.getElementById("surgeonName_esph").value = ieData.srn;
+    document.getElementById("otherDr_esph").value = ieData.srnOth;
 
     if (ieData.mts) document.querySelector(`input[name="MetastasisSample_esph"][value="${ieData.mts}"]`).checked = true || "";
     document.getElementById("eventSelection_esph").value = ieData.es;
@@ -6371,8 +6352,8 @@ async function fillIeForm_esph(ieData) {
     // document.getElementById("mpt_site_Oth_esph").value = ieData.siteOth || "";
     document.getElementById("relT_esph").value = ieData.relT || "";
     document.getElementById("relT_Oth_esph").value = ieData.relTOth || "";
-    document.getElementById("disT_esph").value = ieData.disT || "";
-    document.getElementById("disT_Oth_esph").value = ieData.disTOth || "";
+    // document.getElementById("disT_esph").value = ieData.disT || "";
+    // document.getElementById("disT_Oth_esph").value = ieData.disTOth || "";
 
     if (ieData.ss) document.querySelector(`input[name="specimenSample_esph"][value="${ieData.ss}"]`).checked = true || "";
 
@@ -6546,6 +6527,7 @@ async function fillIeForm_anal(ieData) {
     document.getElementById("procedureDetail_anal").value = ieData.dpr || "";
 
     document.getElementById("surgeonName_anal").value = ieData.srn;
+    document.getElementById("otherDr_anal").value = ieData.srnOth;
 
     if (ieData.mts) document.querySelector(`input[name="MetastasisSample_anal"][value="${ieData.mts}"]`).checked = true || "";
     document.getElementById("eventSelection_anal").value = ieData.es;
@@ -6730,6 +6712,7 @@ async function fillIeForm_colo(ieData) {
     document.getElementById("procedureDetail_colo").value = ieData.dpr || "";
 
     document.getElementById("surgeonName_colo").value = ieData.srn;
+    document.getElementById("otherDr_colo").value = ieData.srnOth;
 
     if (ieData.mts) document.querySelector(`input[name="MetastasisSample_colo"][value="${ieData.mts}"]`).checked = true || "";
     document.getElementById("eventSelection_colo").value = ieData.es;
@@ -7301,6 +7284,7 @@ async function fillIeForm_endm(ieData) {
         document.getElementById("procedureDetail_endm").value = ieData.dpr || "";
 
         document.getElementById("surgeonName_endm").value = ieData.srn;
+        document.getElementById("otherDr_endm").value = ieData.srnOth;
 
         if (ieData.mts) document.querySelector(`input[name="MetastasisSample_endm"][value="${ieData.mts}"]`).checked = true || "";
         document.getElementById("eventSelection_endm").value = ieData.es;
@@ -7482,6 +7466,7 @@ async function fillIeForm_ovry(ieData) {
         document.getElementById("procedureDetail_ovry").value = ieData.dpr || "";
 
         document.getElementById("surgeonName_ovry").value = ieData.srn;
+        document.getElementById("otherDr_ovry").value = ieData.srnOth;
 
         if (ieData.mts) document.querySelector(`input[name="MetastasisSample_ovry"][value="${ieData.mts}"]`).checked = true || "";
         document.getElementById("eventSelection_ovry").value = ieData.es;
@@ -7663,6 +7648,7 @@ async function fillIeForm_ceix(ieData) {
         document.getElementById("procedureDetail_ceix").value = ieData.dpr || "";
 
         document.getElementById("surgeonName_ceix").value = ieData.srn;
+        document.getElementById("otherDr_ceix").value = ieData.srnOth;
 
         if (ieData.mts) document.querySelector(`input[name="MetastasisSample_ceix"][value="${ieData.mts}"]`).checked = true || "";
         document.getElementById("eventSelection_ceix").value = ieData.es;
@@ -8322,6 +8308,7 @@ function fillMdForm_gast(mdData) {
 
         document.getElementById("pType_gast").value = mdData?.pt || "";
         document.getElementById("pType_gast").dispatchEvent(new Event("change"));
+        document.getElementById("pType_Oth_gast").value = mdData?.ptOth || "";
         document.getElementById("subType_gast").value = mdData?.pst || "";
         document.getElementById("sampleGrade_gast").value = mdData?.gd || "";
         document.getElementById("sampleGrade_Oth_gast").value = mdData?.gdOth || "";
@@ -10084,18 +10071,9 @@ function fillMdForm_endm(mdData) {
             document.getElementById("percentageDetails_endm").value = mdData.pcwiOther || "";
         }
 
-        if (mdData.ot) {
-            const ot = mdData.ot;
-            ot.forEach((item) => {
-                const selectedOption = document.querySelector(`input[name="ot_endm"][value="${item.op}"]`);
-                if (selectedOption) selectedOption.checked = true || "";
-                if (item.op === "op18") document.getElementById("otOp18Explain_endm").value = item.text || "";
-                if (item.op === "op19") document.getElementById("otOp19Explain_endm").value = item.text || "";
-            });
-        }
-
-        document.getElementById("pafi_endm").value = mdData.pafi || "";
-        document.getElementById("pafiDetails_endm").value = mdData.pafiD || "";
+        document.getElementById("ot_endm").value = mdData?.ot || "";
+        document.getElementById("pafi_endm").value = mdData?.pafi || "";
+        document.getElementById("pafiDetails_endm").value = mdData?.pafiD || "";
 
         if (mdData.lvi) document.querySelector(`input[name="LVI_endm"][value="${mdData.lvi}"]`).checked = true || "";
         if (mdData.lvi === "op3" || mdData.lvi === "op2") document.getElementById("numF_endm").value = mdData.numF || "";
@@ -10146,6 +10124,11 @@ function fillMdForm_endm(mdData) {
         document.getElementById("rtDetails2_endm").value = mdData.rdd2 || "";
         document.getElementById("rtDetails3_endm").value = mdData.rdd3 || "";
         document.getElementById("radiotherapyLastCycleDate_endm").value = mdData.rtdls || "";
+
+        if (mdData.bd) document.querySelector(`input[name="brachyT_endm"][value="${mdData.bd}"]`).checked = true || "";
+        BrachyTYes_endm();
+        document.getElementById("btDetails1_endm").value = mdData.bdd1 || "";
+        document.getElementById("brachytherapyLastCycleDate_endm").value = mdData.btdls || "";
 
         if (mdData.hrt) document.querySelector(`input[name="horT_endm"][value="${mdData.hrt}"]`).checked = true || "";
         document.getElementById("hormone_Cycles_endm").value = mdData.hrtD || "";
@@ -11169,6 +11152,8 @@ function fillBrfForm_colo(brfData) {
 
         document.getElementById("pcsm_colo").value = brfData.pcsm || "";
         document.getElementById("pcvm_colo").value = brfData.pcvm || "";
+        document.querySelector(`input[name='mulPRadio_colo'][value='${brfData?.mulP}']`).checked = true || "";
+        if (brfData.mulP) document.getElementById("mulP_desc_colo").value = brfData.mulPD || "";
         document.getElementById("brfdataEB_colo").value = brfData.cofu || "";
     } catch (e) {
         console.error("Error in filling brf radio buttons:", e);
@@ -17761,10 +17746,7 @@ function toggleNACTEff_colo() {
         $("#nactEff_Oth_colo").prop("disabled", true).val("");
     }
 }
-toggleNACTEff_colo();
-$("#nactEff_colo").change(function () {
-    toggleNACTEff_colo();
-});
+
 function toggleNACTEff_anal() {
     const option = $("#nactEff_anal").val();
     if (option === "op7") {
@@ -17773,7 +17755,15 @@ function toggleNACTEff_anal() {
         $("#nactEff_Oth_anal").prop("disabled", true).val("");
     }
 }
-toggleNACTEff_anal();
-$("#nactEff_anal").change(function () {
-    toggleNACTEff_anal();
-});
+
+function BrachyTYes_endm() {
+    if ($("#BTYes_endm").is(":checked")) {
+        $("#btDC1_endm").show();
+        $("#btDLC_endm").show();
+    } else {
+        $("#btDC1_endm").hide();
+        $("#btDLC_endm").hide();
+        $("#btDetails1_endm").val("");
+        $("#brachytherapyLastCycleDate_endm").val("");
+    }
+}
