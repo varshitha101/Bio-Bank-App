@@ -4628,6 +4628,7 @@ function validateForm2() {
                 cs: document.getElementById("clinicalStage_lung")?.value || "",
                 ihcm: document.querySelector('input[name="IHC_Status_lung"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_lung")?.value || "",
+                pdl1: document.getElementById("pdl1_lung")?.value || "",
                 gt: document.querySelector('input[name="GeneticT_lung"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_lung")?.value || "",
                 gtd: document.getElementById("GT_Description_lung")?.value || "",
@@ -4788,6 +4789,7 @@ function validateForm2() {
                 cs: document.getElementById("clinicalStage_gast")?.value || "",
                 ihcm: document.querySelector('input[name="IHC_gast"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_gast")?.value || "",
+                pdl1: document.getElementById("pdl1_gast")?.value || "",
                 gt: document.querySelector('input[name="GeneticT_gast"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_gast")?.value || "",
                 gtd: document.getElementById("GT_Description_gast")?.value || "",
@@ -4922,6 +4924,7 @@ function validateForm2() {
                 cs: document.getElementById("clinicalStage_colo")?.value || "",
                 ihcm: document.querySelector('input[name="IHC_colo"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_colo")?.value || "",
+                pdl1: document.getElementById("pdl1_colo")?.value || "",
                 gt: document.querySelector('input[name="GeneticT_colo"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_colo")?.value || "",
                 gtd: document.getElementById("GT_Description_colo")?.value || "",
@@ -5090,6 +5093,7 @@ function validateForm2() {
                 cs: document.getElementById("clinicalStage_anal")?.value || "",
                 ihcm: document.querySelector('input[name="IHC_anal"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_anal")?.value || "",
+                pdl1: document.getElementById("pdl1_anal")?.value || "",
                 gt: document.querySelector('input[name="GeneticT_anal"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_anal")?.value || "",
                 gtd: document.getElementById("GT_Description_anal")?.value || "",
@@ -5261,6 +5265,7 @@ function validateForm2() {
                 cs: document.getElementById("clinicalStage_esph")?.value || "",
                 ihcm: document.querySelector('input[name="IHC_esph"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_esph")?.value || "",
+                pdl1: document.getElementById("pdl1_esph")?.value || "",
                 gt: document.querySelector('input[name="GeneticT_esph"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_esph")?.value || "",
                 gtd: document.getElementById("GT_Description_esph")?.value || "",
@@ -8017,6 +8022,7 @@ function fillMdForm_esph(mdData) {
         if (mdData?.ihcm) document.querySelector(`input[name="IHC_esph"][value="${mdData.ihcm}"]`).checked = true || "";
         IHCMarker_esph();
         document.getElementById("IHC_Description_esph").value = mdData?.ihcd || "";
+        document.getElementById("pdl1_esph").value = mdData?.pdl1 || "";
 
         if (mdData?.gt) document.querySelector(`input[name="GeneticT_esph"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_esph();
@@ -8297,7 +8303,7 @@ function fillMdForm_gast(mdData) {
         if (mdData?.ihcm) document.querySelector(`input[name="IHC_gast"][value="${mdData.ihcm}"]`).checked = true || "";
         IHCMarker_gast();
         document.getElementById("IHC_Description_gast").value = mdData?.ihcd || "";
-
+        document.getElementById("pdl1_gast").value = mdData?.pdl1 || "";
         if (mdData?.gt) document.querySelector(`input[name="GeneticT_gast"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_gast();
         document.getElementById("gtr_gast").value = mdData?.gtr || "";
@@ -8575,6 +8581,7 @@ function fillMdForm_anal(mdData) {
         if (mdData.ihcm) document.querySelector(`input[name="IHC_anal"][value="${mdData.ihcm}"]`).checked = true || "";
         IHCMarker_anal();
         document.getElementById("IHC_Description_anal").value = mdData.ihcd || "";
+        document.getElementById("pdl1_anal").value = mdData.pdl1 || "";
 
         if (mdData.gt) document.querySelector(`input[name="GeneticT_anal"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_anal();
@@ -8882,6 +8889,7 @@ function fillMdForm_colo(mdData) {
         if (mdData.ihcm) document.querySelector(`input[name="IHC_colo"][value="${mdData.ihcm}"]`).checked = true || "";
         IHCMarker_colo();
         document.getElementById("IHC_Description_colo").value = mdData.ihcd || "";
+        document.getElementById("pdl1_colo").value = mdData.pdl1 || "";
 
         if (mdData.gt) document.querySelector(`input[name="GeneticT_colo"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_colo();
@@ -9222,6 +9230,7 @@ function fillMdForm_lung(mdData) {
         IHCMarker_lung();
 
         document.getElementById("IHC_Description_lung").value = mdData.ihcd || "";
+        document.getElementById("pdl1_lung").value = mdData.pdl1 || "";
         if (mdData.gt) document.querySelector(`input[name="GeneticT_lung"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_lung();
         document.getElementById("gtr_lung").value = mdData.gtr || "";
@@ -15912,9 +15921,12 @@ function ExistComorbidity_lung() {
 function IHCMarker_lung() {
     if ($("#IHC_yes_lung").is(":checked")) {
         $("#ihcDescr_lung").show();
+        $("#pdl1_container_lung").show();
     } else {
         $("#ihcDescr_lung").hide();
+        $("#pdl1_container_lung").hide();
         $("#IHC_Description_lung").val("");
+        $("#pdl1_lung").val("");
     }
 }
 
@@ -17521,9 +17533,12 @@ function familyHabitToggle_anal() {
 function IHCMarker_anal() {
     if ($("#IHC_yes_anal").is(":checked")) {
         $("#ihcDescr_anal").show();
+        $("#pdl1_container_anal").show();
     } else {
         $("#ihcDescr_anal").hide();
         $("#IHC_Description_anal").val("");
+        $("#pdl1_container_anal").hide();
+        $("#pdl1_anal").val("");
     }
 }
 function GeneticT_anal() {
@@ -17589,9 +17604,12 @@ function familyHabitToggle_colo() {
 function IHCMarker_colo() {
     if ($("#IHC_yes_colo").is(":checked")) {
         $("#ihcDescr_colo").show();
+        $("#pdl1_container_colo").show();
     } else {
         $("#ihcDescr_colo").hide();
         $("#IHC_Description_colo").val("");
+        $("#pdl1_container_colo").hide();
+        $("#pdl1_colo").val("");
     }
 }
 function GeneticT_colo() {
@@ -17647,9 +17665,12 @@ function ExistComorbidity_colo() {
 function IHCMarker_esph() {
     if ($("#IHC_yes_esph").is(":checked")) {
         $("#ihcDescr_esph").show();
+        $("#pdl1_container_esph").show();
     } else {
         $("#ihcDescr_esph").hide();
         $("#IHC_Description_esph").val("");
+        $("#pdl1_container_esph").hide();
+        $("#pdl1_esph").val("");
     }
 }
 function GeneticT_esph() {
@@ -17694,9 +17715,12 @@ function RadioTYes_esph() {
 function IHCMarker_gast() {
     if ($("#IHC_yes_gast").is(":checked")) {
         $("#ihcDescr_gast").show();
+        $("#pdl1_container_gast").show();
     } else {
         $("#ihcDescr_gast").hide();
+        $("#pdl1_container_gast").hide();
         $("#IHC_Description_gast").val("");
+        $("#pdl1_gast").val("");
     }
 }
 function GeneticT_gast() {

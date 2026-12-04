@@ -2079,7 +2079,7 @@
                                                 <option value="Dr. Sunil Kalmath">Dr. Sunil Kalmath</option>
                                                 <option value="Other">Other</option>
                                             </select>
-                                            <input type="text" class="form-control mt-2" id="otherDr_emdm" placeholder="" disabled />
+                                            <input type="text" class="form-control mt-2" id="otherDr_endm" placeholder="" disabled />
                                         </div>
                                     </div>
 
@@ -12867,7 +12867,7 @@
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
-                                        <label for="cStage_lung" class="col-sm-3 mb-1 col-form-label">Clinical Stage</label>
+                                        <label for="clinicalStage_lung" class="col-sm-3 mb-1 col-form-label">Clinical Stage</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="clinicalStage_lung" placeholder="" />
                                         </div>
@@ -12892,6 +12892,12 @@
                                         <label for="IHC_Description_lung" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_lung" placeholder="" />
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="pdl1_container_lung" style="display: none">
+                                        <label for="pdl1_lung" class="col-sm-3 mb-1 col-form-label">PDL-1</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" id="pdl1_lung" placeholder="" />
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
@@ -13676,6 +13682,12 @@
                                         <label for="IHC_Description_anal" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_anal" placeholder="" />
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="pdl1_container_anal" style="display: none">
+                                        <label for="pdl1_anal" class="col-sm-3 mb-1 col-form-label">PDL-1</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" id="pdl1_anal" placeholder="" />
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
@@ -14578,6 +14590,12 @@
                                             <input type="text" class="form-control" id="IHC_Description_colo" placeholder="" />
                                         </div>
                                     </div>
+                                    <div class="row ml-1 mb-3" id="pdl1_container_colo" style="display: none">
+                                        <label for="pdl1_colo" class="col-sm-3 mb-1 col-form-label">PDL-1</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" id="pdl1_colo" placeholder="" />
+                                        </div>
+                                    </div>
                                     <div class="row ml-1 mb-3">
                                         <label for="gTest_colo" class="col-sm-3 mb-1 col-form-label">Genetic Testing</label>
                                         <div class="col-sm-8">
@@ -15445,6 +15463,12 @@
                                         <label for="IHC_Description_esph" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_esph" placeholder="" />
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="pdl1_container_esph" style="display: none">
+                                        <label for="pdl1_esph" class="col-sm-3 mb-1 col-form-label">PDL-1</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" id="pdl1_esph" placeholder="" />
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
@@ -16359,6 +16383,12 @@
                                         <label for="IHC_Description_gast" class="col-sm-3 mb-1 col-form-label">Other Markers</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" id="IHC_Description_gast" placeholder="" />
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="pdl1_container_gast" style="display: none">
+                                        <label for="pdl1_gast" class="col-sm-3 mb-1 col-form-label">PDL-1</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" id="pdl1_gast" placeholder="" />
                                         </div>
                                     </div>
                                     <div class="row ml-1 mb-3">
@@ -25060,9 +25090,12 @@
                 function IHCMarker_lung() {
                     if ($("#IHC_yes_lung").is(":checked")) {
                         $("#ihcDescr_lung").show();
+                        $("#pdl1_container_lung").show();
                     } else {
                         $("#ihcDescr_lung").hide();
+                        $("#pdl1_container_lung").hide();
                         $("#IHC_Description_lung").val("");
+                        $("#pdl1_lung").val("");
                     }
                 }
                 IHCMarker_lung();
@@ -25763,9 +25796,12 @@
                 function IHCMarker_anal() {
                     if ($("#IHC_yes_anal").is(":checked")) {
                         $("#ihcDescr_anal").show();
+                        $("#pdl1_container_anal").show();
                     } else {
                         $("#ihcDescr_anal").hide();
                         $("#IHC_Description_anal").val("");
+                        $("#pdl1_container_anal").hide();
+                        $("#pdl1_anal").val("");
                     }
                 }
                 IHCMarker_anal();
@@ -26135,9 +26171,12 @@
                 function IHCMarker_colo() {
                     if ($("#IHC_yes_colo").is(":checked")) {
                         $("#ihcDescr_colo").show();
+                        $("#pdl1_container_colo").show();
                     } else {
                         $("#ihcDescr_colo").hide();
                         $("#IHC_Description_colo").val("");
+                        $("#pdl1_container_colo").hide();
+                        $("#pdl1_colo").val("");
                     }
                 }
                 IHCMarker_colo();
@@ -26147,9 +26186,12 @@
                 function IHCMarker_esph() {
                     if ($("#IHC_yes_esph").is(":checked")) {
                         $("#ihcDescr_esph").show();
+                        $("#pdl1_container_esph").show();
                     } else {
                         $("#ihcDescr_esph").hide();
                         $("#IHC_Description_esph").val("");
+                        $("#pdl1_container_esph").hide();
+                        $("#pdl1_esph").val("");
                     }
                 }
                 IHCMarker_esph();
@@ -26159,9 +26201,12 @@
                 function IHCMarker_gast() {
                     if ($("#IHC_yes_gast").is(":checked")) {
                         $("#ihcDescr_gast").show();
+                        $("#pdl1_container_gast").show();
                     } else {
                         $("#ihcDescr_gast").hide();
+                        $("#pdl1_container_gast").hide();
                         $("#IHC_Description_gast").val("");
+                        $("#pdl1_gast").val("");
                     }
                 }
                 IHCMarker_gast();
