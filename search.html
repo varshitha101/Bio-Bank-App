@@ -1349,7 +1349,7 @@
                     &copy; Copyright <strong><span></span></strong>. All Rights Reserved
                 </div>
                 <div class="credits"></div>
-                <div class="version" style="float: right; font-size: 12px; color: rgb(255, 255, 255)">Version 1.9.7</div>
+                <div class="version" style="float: right; font-size: 12px; color: rgb(255, 255, 255)">Version 1.9.8</div>
             </div>
         </footer>
         <script>
@@ -7263,6 +7263,25 @@
                 };
                 return mapping[option] || "-";
             }
+            function decode_mmrihcLoss_gast(data) {
+                console.log("Data", data);
+                if (!data || !Array.isArray(data)) return "-";
+                const result = [];
+                data.forEach((item) => {
+                    if (item === "op1") {
+                        result.push("MLH1 PMS2 loss");
+                    } else if (item === "op2") {
+                        result.push("PMS2 loss");
+                    } else if (item === "op3") {
+                        result.push("MSH2 MSH6 loss");
+                    } else if (item === "op4") {
+                        result.push("MSH6 loss");
+                    } else if (item === "op5") {
+                        result.push("Subclonal loss");
+                    }
+                });
+                return result && result.length > 0 ? result.join(", ") : "-";
+            }
             function getExcelData(rowsData) {
                 return rowsData.map((row) => {
                     const cancerType = row?.sefData?.ie?.ct;
@@ -7376,6 +7395,9 @@
                             "IHC Marker status": decodeProcedureType(mdData?.ihcm) || "-",
                             "Other Markers": mdData?.ihcd || "-",
                             "PDL-1": mdData?.pdl1 || "-",
+                            "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
+                            "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
@@ -7574,6 +7596,10 @@
                             "IHC Marker status": decodeProcedureType(mdData?.ihcm) || "-",
                             "Other Markers": mdData?.ihcd || "-",
                             "PDL-1": mdData?.pdl1 || "-",
+                            "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
+                            "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
@@ -7768,6 +7794,10 @@
                             "IHC Marker status": decodeProcedureType(mdData?.ihcm) || "-",
                             "Other Markers": mdData?.ihcd || "-",
                             "PDL-1": mdData?.pdl1 || "-",
+                            "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
+                            "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
@@ -7988,6 +8018,10 @@
                             "IHC Marker status": decodeProcedureType(mdData?.ihcm) || "-",
                             "Other Markers": mdData?.ihcd || "-",
                             "PDL-1": mdData?.pdl1 || "-",
+                            "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
+                            "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
@@ -8392,6 +8426,10 @@
                             "IHC Marker status": decodeProcedureType(mdData?.ihcm) || "-",
                             "Other Markers": mdData?.ihcd || "-",
                             "PDL-1": mdData?.pdl1 || "-",
+                            "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
+                            "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",

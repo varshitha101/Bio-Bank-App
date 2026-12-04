@@ -4609,6 +4609,11 @@ function validateForm2() {
         const tumorSize = getTumorSize(cancer_type);
         const ajcc = getAJCC(cancer_type);
         const medResults = getCVSYM(cancer_type);
+        const mmrihc = document.querySelector('input[name="MMRIHC_lung"]:checked')?.value || "";
+
+        const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_lung"]:checked')).map((el) => el.value) : [];
+
+        const mmrihcLOth = mmrihcL.includes("op1") ? document.getElementById("MMRIHCL_op1_desc_lung")?.value || "" : "";
 
         const form2Data = {
             md: {
@@ -4631,6 +4636,9 @@ function validateForm2() {
                 ihcm: document.querySelector('input[name="IHC_Status_lung"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_lung")?.value || "",
                 pdl1: document.getElementById("pdl1_lung")?.value || "",
+                mmrihc: mmrihc,
+                mmrihcL: mmrihcL,
+                mmrihcLOth: mmrihcLOth,
                 gt: document.querySelector('input[name="GeneticT_lung"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_lung")?.value || "",
                 gtd: document.getElementById("GT_Description_lung")?.value || "",
@@ -4770,7 +4778,11 @@ function validateForm2() {
         } else if (["op2"].includes(tst)) {
             tsub = document.getElementById("tumorSubSite_op2_gast").value || "";
         }
+        const mmrihc = document.querySelector('input[name="MMRIHC_gast"]:checked')?.value || "";
 
+        const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_gast"]:checked')).map((el) => el.value) : [];
+
+        const mmrihcLOth = mmrihcL.includes("op1") ? document.getElementById("MMRIHCL_op1_desc_gast")?.value || "" : "";
         const form2Data = {
             md: {
                 fhc: document.querySelector('input[name="RadioFHabit_gast"]:checked')?.value || "",
@@ -4792,6 +4804,9 @@ function validateForm2() {
                 ihcm: document.querySelector('input[name="IHC_gast"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_gast")?.value || "",
                 pdl1: document.getElementById("pdl1_gast")?.value || "",
+                mmrihc: mmrihc,
+                mmrihcL: mmrihcL,
+                mmrihcLOth: mmrihcLOth,
                 gt: document.querySelector('input[name="GeneticT_gast"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_gast")?.value || "",
                 gtd: document.getElementById("GT_Description_gast")?.value || "",
@@ -4906,6 +4921,11 @@ function validateForm2() {
         // if (sMIIT === "op6") sMIITOth = document.getElementById("sMIIT_op1_op6_text_colo")?.value || "";
         // if (sMIIT === "op7") sMIITOth = document.getElementById("sMIIT_op1_op7_text_colo")?.value || "";
         // if (sMIIT === "op8") sMIITOth = document.getElementById("sMIIT_op1_op8_text_colo")?.value || "";
+        const mmrihc = document.querySelector('input[name="MMRIHC_colo"]:checked')?.value || "";
+
+        const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_colo"]:checked')).map((el) => el.value) : [];
+
+        const mmrihcLOth = mmrihcL.includes("op1") ? document.getElementById("MMRIHCL_op1_desc_colo")?.value || "" : "";
         const form2Data = {
             md: {
                 fhc: document.querySelector('input[name="RadioFHabit_colo"]:checked')?.value || "",
@@ -4927,6 +4947,9 @@ function validateForm2() {
                 ihcm: document.querySelector('input[name="IHC_colo"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_colo")?.value || "",
                 pdl1: document.getElementById("pdl1_colo")?.value || "",
+                mmrihc: mmrihc,
+                mmrihcL: mmrihcL,
+                mmrihcLOth: mmrihcLOth,
                 gt: document.querySelector('input[name="GeneticT_colo"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_colo")?.value || "",
                 gtd: document.getElementById("GT_Description_colo")?.value || "",
@@ -5076,6 +5099,11 @@ function validateForm2() {
         if (sMIIT === "op6") sMIITOth = document.getElementById("sMIIT_op1_op6_text_anal")?.value || "";
         if (sMIIT === "op7") sMIITOth = document.getElementById("sMIIT_op1_op7_text_anal")?.value || "";
         if (sMIIT === "op8") sMIITOth = document.getElementById("sMIIT_op1_op8_text_anal")?.value || "";
+        const mmrihc = document.querySelector('input[name="MMRIHC_anal"]:checked')?.value || "";
+
+        const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_anal"]:checked')).map((el) => el.value) : [];
+
+        const mmrihcLOth = mmrihcL.includes("op1") ? document.getElementById("MMRIHCL_op1_desc_anal")?.value || "" : "";
         const form2Data = {
             md: {
                 fhc: document.querySelector('input[name="RadioFHabit_anal"]:checked')?.value || "",
@@ -5096,6 +5124,9 @@ function validateForm2() {
                 ihcm: document.querySelector('input[name="IHC_anal"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_anal")?.value || "",
                 pdl1: document.getElementById("pdl1_anal")?.value || "",
+                mmrihc: mmrihc,
+                mmrihcL: mmrihcL,
+                mmrihcLOth: mmrihcLOth,
                 gt: document.querySelector('input[name="GeneticT_anal"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_anal")?.value || "",
                 gtd: document.getElementById("GT_Description_anal")?.value || "",
@@ -5247,6 +5278,11 @@ function validateForm2() {
                 mststDIMAdd.push(item);
             });
         }
+        const mmrihc = document.querySelector('input[name="MMRIHC_esph"]:checked')?.value || "";
+
+        const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_esph"]:checked')).map((el) => el.value) : [];
+
+        const mmrihcLOth = mmrihcL.includes("op1") ? document.getElementById("MMRIHCL_op1_desc_esph")?.value || "" : "";
 
         const form2Data = {
             md: {
@@ -5268,6 +5304,9 @@ function validateForm2() {
                 ihcm: document.querySelector('input[name="IHC_esph"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_esph")?.value || "",
                 pdl1: document.getElementById("pdl1_esph")?.value || "",
+                mmrihc: mmrihc,
+                mmrihcL: mmrihcL,
+                mmrihcLOth: mmrihcLOth,
                 gt: document.querySelector('input[name="GeneticT_esph"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_esph")?.value || "",
                 gtd: document.getElementById("GT_Description_esph")?.value || "",
@@ -8025,7 +8064,26 @@ function fillMdForm_esph(mdData) {
         IHCMarker_esph();
         document.getElementById("IHC_Description_esph").value = mdData?.ihcd || "";
         document.getElementById("pdl1_esph").value = mdData?.pdl1 || "";
+        // Set MMR IHC radio button
+        if (mdData?.mmrihc) {
+            $(`input[name="MMRIHC_esph"][value="${mdData.mmrihc}"]`).prop("checked", true);
+        }
 
+        // Display/hide MMR IHC Loss container
+        ToggleMMRIHC_esph();
+
+        // Set MMR IHC Loss checkboxes
+        if (mdData?.mmrihc === "los" && Array.isArray(mdData.mmrihcL)) {
+            mdData.mmrihcL.forEach((value) => {
+                $(`input[name="MMRIHCL_esph"][value="${value}"]`).prop("checked", true);
+            });
+        }
+
+        // Set MLH1 PMS2 loss description
+        $("#MMRIHCL_op1_desc_esph").val(mdData?.mmrihcLOth || "");
+
+        // Update description field enabled/disabled state
+        ToggleMMRIHCL_esph();
         if (mdData?.gt) document.querySelector(`input[name="GeneticT_esph"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_esph();
         document.getElementById("gtr_esph").value = mdData?.gtr || "";
@@ -8306,6 +8364,26 @@ function fillMdForm_gast(mdData) {
         IHCMarker_gast();
         document.getElementById("IHC_Description_gast").value = mdData?.ihcd || "";
         document.getElementById("pdl1_gast").value = mdData?.pdl1 || "";
+        // Set MMR IHC radio button
+        if (mdData?.mmrihc) {
+            $(`input[name="MMRIHC_gast"][value="${mdData.mmrihc}"]`).prop("checked", true);
+        }
+
+        // Display/hide MMR IHC Loss container
+        ToggleMMRIHC_gast();
+
+        // Set MMR IHC Loss checkboxes
+        if (mdData?.mmrihc === "los" && Array.isArray(mdData.mmrihcL)) {
+            mdData.mmrihcL.forEach((value) => {
+                $(`input[name="MMRIHCL_gast"][value="${value}"]`).prop("checked", true);
+            });
+        }
+
+        // Set MLH1 PMS2 loss description
+        $("#MMRIHCL_op1_desc_gast").val(mdData?.mmrihcLOth || "");
+
+        // Update description field enabled/disabled state
+        ToggleMMRIHCL_gast();
         if (mdData?.gt) document.querySelector(`input[name="GeneticT_gast"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_gast();
         document.getElementById("gtr_gast").value = mdData?.gtr || "";
@@ -8584,7 +8662,26 @@ function fillMdForm_anal(mdData) {
         IHCMarker_anal();
         document.getElementById("IHC_Description_anal").value = mdData.ihcd || "";
         document.getElementById("pdl1_anal").value = mdData.pdl1 || "";
+        // Set MMR IHC radio button
+        if (mdData?.mmrihc) {
+            $(`input[name="MMRIHC_anal"][value="${mdData.mmrihc}"]`).prop("checked", true);
+        }
 
+        // Display/hide MMR IHC Loss container
+        ToggleMMRIHC_anal();
+
+        // Set MMR IHC Loss checkboxes
+        if (mdData?.mmrihc === "los" && Array.isArray(mdData.mmrihcL)) {
+            mdData.mmrihcL.forEach((value) => {
+                $(`input[name="MMRIHCL_anal"][value="${value}"]`).prop("checked", true);
+            });
+        }
+
+        // Set MLH1 PMS2 loss description
+        $("#MMRIHCL_op1_desc_anal").val(mdData?.mmrihcLOth || "");
+
+        // Update description field enabled/disabled state
+        ToggleMMRIHCL_anal();
         if (mdData.gt) document.querySelector(`input[name="GeneticT_anal"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_anal();
         document.getElementById("gtr_anal").value = mdData.gtr || "";
@@ -8892,7 +8989,26 @@ function fillMdForm_colo(mdData) {
         IHCMarker_colo();
         document.getElementById("IHC_Description_colo").value = mdData.ihcd || "";
         document.getElementById("pdl1_colo").value = mdData.pdl1 || "";
+        // Set MMR IHC radio button
+        if (mdData?.mmrihc) {
+            $(`input[name="MMRIHC_colo"][value="${mdData.mmrihc}"]`).prop("checked", true);
+        }
 
+        // Display/hide MMR IHC Loss container
+        ToggleMMRIHC_colo();
+
+        // Set MMR IHC Loss checkboxes
+        if (mdData?.mmrihc === "los" && Array.isArray(mdData.mmrihcL)) {
+            mdData.mmrihcL.forEach((value) => {
+                $(`input[name="MMRIHCL_colo"][value="${value}"]`).prop("checked", true);
+            });
+        }
+
+        // Set MLH1 PMS2 loss description
+        $("#MMRIHCL_op1_desc_colo").val(mdData?.mmrihcLOth || "");
+
+        // Update description field enabled/disabled state
+        ToggleMMRIHCL_colo();
         if (mdData.gt) document.querySelector(`input[name="GeneticT_colo"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_colo();
         document.getElementById("gtr_colo").value = mdData.gtr || "";
@@ -9233,6 +9349,26 @@ function fillMdForm_lung(mdData) {
 
         document.getElementById("IHC_Description_lung").value = mdData.ihcd || "";
         document.getElementById("pdl1_lung").value = mdData.pdl1 || "";
+        // Set MMR IHC radio button
+        if (mdData?.mmrihc) {
+            $(`input[name="MMRIHC_lung"][value="${mdData.mmrihc}"]`).prop("checked", true);
+        }
+
+        // Display/hide MMR IHC Loss container
+        ToggleMMRIHC_lung();
+
+        // Set MMR IHC Loss checkboxes
+        if (mdData?.mmrihc === "los" && Array.isArray(mdData.mmrihcL)) {
+            mdData.mmrihcL.forEach((value) => {
+                $(`input[name="MMRIHCL_lung"][value="${value}"]`).prop("checked", true);
+            });
+        }
+
+        // Set MLH1 PMS2 loss description
+        $("#MMRIHCL_op1_desc_lung").val(mdData?.mmrihcLOth || "");
+
+        // Update description field enabled/disabled state
+        ToggleMMRIHCL_lung();
         if (mdData.gt) document.querySelector(`input[name="GeneticT_lung"][value="${mdData.gt}"]`).checked = true || "";
         GeneticT_lung();
         document.getElementById("gtr_lung").value = mdData.gtr || "";
@@ -17792,5 +17928,95 @@ function BrachyTYes_endm() {
         $("#btDLC_endm").hide();
         $("#btDetails1_endm").val("");
         $("#brachytherapyLastCycleDate_endm").val("");
+    }
+}
+function ToggleMMRIHC_anal() {
+    if ($("#MMRIHC_los_anal").is(":checked")) {
+        $("#MMRIHCL_container_anal").show();
+        ToggleMMRIHCL_anal();
+    } else {
+        $("#MMRIHCL_container_anal").hide();
+        $('input[name="MMRIHCL_anal"]').prop("checked", false);
+        $("#MMRIHCL_op1_desc_anal").val("");
+        $("#MMRIHCL_op1_desc_anal").prop("disabled", true);
+    }
+}
+function ToggleMMRIHCL_anal() {
+    const mlh1Pms2Selected = $("#MMRIHCL_op1_anal").is(":checked");
+    $("#MMRIHCL_op1_desc_anal").prop("disabled", !mlh1Pms2Selected || isReadOnlyViewMode(mode));
+    if (!mlh1Pms2Selected) {
+        $("#MMRIHCL_op1_desc_anal").val("");
+    }
+}
+function ToggleMMRIHC_colo() {
+    if ($("#MMRIHC_los_colo").is(":checked")) {
+        $("#MMRIHCL_container_colo").show();
+        ToggleMMRIHCL_colo();
+    } else {
+        $("#MMRIHCL_container_colo").hide();
+        $('input[name="MMRIHCL_colo"]').prop("checked", false);
+        $("#MMRIHCL_op1_desc_colo").val("");
+        $("#MMRIHCL_op1_desc_colo").prop("disabled", true);
+    }
+}
+function ToggleMMRIHCL_colo() {
+    const mlh1Pms2Selected = $("#MMRIHCL_op1_colo").is(":checked");
+    $("#MMRIHCL_op1_desc_colo").prop("disabled", !mlh1Pms2Selected || isReadOnlyViewMode(mode));
+    if (!mlh1Pms2Selected) {
+        $("#MMRIHCL_op1_desc_colo").val("");
+    }
+}
+function ToggleMMRIHC_esph() {
+    if ($("#MMRIHC_los_esph").is(":checked")) {
+        $("#MMRIHCL_container_esph").show();
+        ToggleMMRIHCL_esph();
+    } else {
+        $("#MMRIHCL_container_esph").hide();
+        $('input[name="MMRIHCL_esph"]').prop("checked", false);
+        $("#MMRIHCL_op1_desc_esph").val("");
+        $("#MMRIHCL_op1_desc_esph").prop("disabled", true);
+    }
+}
+function ToggleMMRIHCL_esph() {
+    const mlh1Pms2Selected = $("#MMRIHCL_op1_esph").is(":checked");
+    $("#MMRIHCL_op1_desc_esph").prop("disabled", !mlh1Pms2Selected || isReadOnlyViewMode(mode));
+    if (!mlh1Pms2Selected) {
+        $("#MMRIHCL_op1_desc_esph").val("");
+    }
+}
+function ToggleMMRIHC_gast() {
+    if ($("#MMRIHC_los_gast").is(":checked")) {
+        $("#MMRIHCL_container_gast").show();
+        ToggleMMRIHCL_gast();
+    } else {
+        $("#MMRIHCL_container_gast").hide();
+        $('input[name="MMRIHCL_gast"]').prop("checked", false);
+        $("#MMRIHCL_op1_desc_gast").val("");
+        $("#MMRIHCL_op1_desc_gast").prop("disabled", true);
+    }
+}
+function ToggleMMRIHCL_gast() {
+    const mlh1Pms2Selected = $("#MMRIHCL_op1_gast").is(":checked");
+    $("#MMRIHCL_op1_desc_gast").prop("disabled", !mlh1Pms2Selected || isReadOnlyViewMode(mode));
+    if (!mlh1Pms2Selected) {
+        $("#MMRIHCL_op1_desc_gast").val("");
+    }
+}
+function ToggleMMRIHC_lung() {
+    if ($("#MMRIHC_los_lung").is(":checked")) {
+        $("#MMRIHCL_container_lung").show();
+        ToggleMMRIHCL_lung();
+    } else {
+        $("#MMRIHCL_container_lung").hide();
+        $('input[name="MMRIHCL_lung"]').prop("checked", false);
+        $("#MMRIHCL_op1_desc_lung").val("");
+        $("#MMRIHCL_op1_desc_lung").prop("disabled", true);
+    }
+}
+function ToggleMMRIHCL_lung() {
+    const mlh1Pms2Selected = $("#MMRIHCL_op1_lung").is(":checked");
+    $("#MMRIHCL_op1_desc_lung").prop("disabled", !mlh1Pms2Selected || isReadOnlyViewMode(mode));
+    if (!mlh1Pms2Selected) {
+        $("#MMRIHCL_op1_desc_lung").val("");
     }
 }
