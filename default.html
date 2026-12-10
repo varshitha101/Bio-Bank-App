@@ -4927,7 +4927,42 @@
                                         <div class="col-sm-10">
                                             <input type="date" class="form-control" id="NACT_cycle_D_rect" placeholder="Select Date" />
                                         </div>
-                                    </div>
+                                    </div><div class="row ml-1 mb-3">
+    <label for="NART_rect" class="col-sm-2 mb-1 col-form-label">NART</label>
+    <div class="col-sm-9">
+        <div class="custom-control custom-radio custom-control-inline">
+            <input type="radio" id="NARTYes_rect" name="NART_rect" class="custom-control-input" value="true" />
+            <label class="custom-control-label" for="NARTYes_rect">Yes</label>
+        </div>
+
+        <div class="custom-control custom-radio custom-control-inline">
+            <input type="radio" id="NARTNo_rect" name="NART_rect" class="custom-control-input" value="false" />
+            <label class="custom-control-label" for="NARTNo_rect">No</label>
+        </div>
+    </div>
+    <div class="col-sm-1 mt-2 erase-icon-container-NART-rect">
+        <!-- The icon will be dynamically inserted here -->
+    </div>
+</div>
+<div class="row ml-1 mb-3" id="nartDF_rect" style="display: none">
+    <label for="NART_cycle_D_rect" class="col-sm-2 mb-1 col-form-label">Dosage & Fractions</label>
+    <div class="col-sm-10">
+        <input type="text" class="form-control" id="NART_cycle_D_rect" placeholder="" />
+    </div>
+</div>
+<div class="row ml-1 mb-3" id="nartDT_rect" style="display: none">
+    <label for="NART_cycle_T_rect" class="col-sm-2 mb-1 col-form-label">Technique</label>
+    <div class="col-sm-10">
+        <input type="text" class="form-control" id="NART_cycle_T_rect" placeholder="" />
+    </div>
+</div>
+<div class="row ml-1 mb-3" id="nartDLC_rect" style="display: none">
+    <label for="NART_cycle_DC_rect" class="col-sm-2 mb-1 col-form-label">RT date of last cycle</label>
+    <div class="col-sm-10">
+        <input type="date" class="form-control" id="NART_cycle_DC_rect" placeholder="Select Date" />
+    </div>
+</div>
+
                                     <div class="row ml-1 mb-3">
                                         <label for="processedRadio_rect" class="col-sm-2 mb-1 col-form-label">All samples Received Together? <span style="color: red; font-weight: bold">*</span></label>
                                         <div class="col-sm-9 mt-2">
@@ -29186,6 +29221,28 @@
                 $('input[name="NART_ceix"]').change(function () {
                     NartYes_ceix();
                 });
+                                function NartYes_rect() {
+                    if ($("#NARTYes_rect").is(":checked")) {
+                        $("#nartDC_rect").show();
+                        $("#nartDF_rect").show();
+                        $("#nartDT_rect").show();
+                        $("#nartDLC_rect").show();
+                    } else {
+                        $("#nartDC_rect").hide();
+                        $("#nartDF_rect").hide();
+                        $("#nartDT_rect").hide();
+                        $("#nartDLC_rect").hide();
+
+                        $("#NART_cycle_D_rect").val("");
+                        $("#NART_cycle_T_rect").val("");
+                        // $("#NART_cycle_rect").val("");
+                        $("#NART_cycle_DC_rect").val("");
+                    }
+                }
+                NartYes_rect();
+                $('input[name="NART_rect"]').change(function () {
+                    NartYes_rect();
+                });
                 // Head and Neck Cancer
                 function NactYes_hene() {
                     if ($("#NACTYes_hene").is(":checked")) {
@@ -35964,7 +36021,7 @@
                         } else if (cancer_type === "rect") {
                             if (data.ie) fillIeForm_rect(data.ie);
                             if (data.md) fillMdForm_rect(data.md);
-                            if (data.cof) fillBrfForm_rect(data.cof);
+                            if (data.rcf) fillBrfForm_rect(data.rcf);
                             const bloodSampleInputs = document.querySelectorAll('input[name="bloodSample_rect"]');
                             const specimenSampleInputs = document.querySelectorAll('input[name="specimenSample_rect"]');
                             const otherSampleInputs = document.querySelectorAll('input[name="otherSample_rect"]');
@@ -37326,6 +37383,9 @@
                     {
                         groupName: "NACT_rect",
                         containerClass: "erase-icon-container-NACT-rect",
+                    },{
+                        groupName: "NART_rect",
+                        containerClass: "erase-icon-container-NART-rect",
                     },
                     {
                         groupName: "processedRadio_rect",

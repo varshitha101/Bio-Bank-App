@@ -361,6 +361,14 @@
                                     </select>
                                 </div>
                                 <div class="form-group col-xs-2 mr-2">
+                                    <label for="pdl1_lung">PDL-1</label>
+                                    <select id="pdl1_lung" class="form-control">
+                                        <option value="All" selected>All</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-2 mr-2">
                                     <label for="fh1_lung">Family History</label>
                                     <select id="fh1_lung" class="form-control">
                                         <option value="All" selected>All</option>
@@ -1436,7 +1444,7 @@
             </div>
         </footer>
         <script>
-            const allowedPrefixes = ["BR", "HN", "LU", "CV", "EM", "OV", "AN", "EP", "ST", "CO"];
+            const allowedPrefixes = ["BR", "HN", "LU", "CV", "EM", "OV", "AN", "EP", "RC", "ST", "CO"];
 
             function formatBioInput(input) {
                 let raw = (input.value || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
@@ -1573,6 +1581,8 @@
                 // Lung Cancer
                 if (document.getElementById("metaInput_lung")) document.getElementById("metaInput_lung").value = "All";
                 if (document.getElementById("nactInput_lung")) document.getElementById("nactInput_lung").value = "All";
+                if (document.getElementById("pdl1_lung")) document.getElementById("pdl1_lung").value = "All";
+
                 if (document.getElementById("pathType_lung")) document.getElementById("pathType_lung").value = "All";
                 if (document.getElementById("fh1_lung")) document.getElementById("fh1_lung").value = "All";
                 if (document.getElementById("HoS1_lung")) document.getElementById("HoS1_lung").value = "All";
@@ -3111,6 +3121,7 @@
                 // Lung Cancer
                 document.getElementById("metaInput_lung").value = "All";
                 document.getElementById("nactInput_lung").value = "All";
+                document.getElementById("pdl1_lung").value = "All";
                 document.getElementById("pathType_lung").value = "All";
                 document.getElementById("fh1_lung").value = "All";
                 document.getElementById("HoS1_lung").value = "All";
@@ -3146,6 +3157,7 @@
                 document.getElementById("metaInput_colo").value = "All";
                 document.getElementById("fh1_colo").value = "All";
                 document.getElementById("biobankIdInput_colo").value = "";
+                // Rectal Cancer
                 document.getElementById("gradeInput_rect").value = "All";
                 document.getElementById("nactInput_rect").value = "All";
                 document.getElementById("pathSubtype_rect").value = "All";
@@ -3198,6 +3210,7 @@
                     // Lung Cancer
                     { name: "metaInput_lung", value: "All" },
                     { name: "nactInput_lung", value: "All" },
+                    { name: "pdl1_lung", value: "All" },
                     { name: "pathType_lung", value: "All" },
                     { name: "fh1_lung", value: "All" },
                     { name: "HoS1_lung", value: "All" },
@@ -3316,6 +3329,7 @@
                         } else if (cancerTypeInput === "lung") {
                             document.getElementById("metaInput_lung").value = sessionStorage.getItem("metaInput_lung") || "All";
                             document.getElementById("nactInput_lung").value = sessionStorage.getItem("nactInput_lung") || "All";
+                            document.getElementById("pdl1_lung").value = sessionStorage.getItem("pdl1_lung") || "All";
                             document.getElementById("pathType_lung").value = sessionStorage.getItem("pathType_lung") || "All";
                             document.getElementById("fh1_lung").value = sessionStorage.getItem("fh1_lung") || "All";
                             document.getElementById("HoS1_lung").value = sessionStorage.getItem("HoS1_lung") || "All";
@@ -4173,6 +4187,7 @@
 
                 const cancerTypeInput = document.getElementById("cancerTypeInput").value;
                 const nactInput = document.getElementById("nactInput_lung").value;
+                const pdl1Input = document.getElementById("pdl1_lung").value;
                 const pathTypeInput = document.getElementById("pathType_lung").value;
                 const metaInput = document.getElementById("metaInput_lung").value;
                 const FamilyHInput = document.getElementById("fh1_lung").value;
@@ -4183,6 +4198,7 @@
 
                 sessionStorage.setItem("cancerTypeInput", cancerTypeInput);
                 sessionStorage.setItem("nactInput_lung", nactInput);
+                sessionStorage.setItem("pdl1_lung", pdl1Input);
                 sessionStorage.setItem("pathType_lung", pathTypeInput);
                 sessionStorage.setItem("metaInput_lung", metaInput);
                 sessionStorage.setItem("fh1_lung", FamilyHInput);
@@ -4198,6 +4214,7 @@
                             const criteria = {
                                 cancerTypeInput,
                                 nactInput,
+                                pdl1Input,
                                 pathTypeInput,
                                 metaInput,
                                 FamilyHInput,
@@ -4237,6 +4254,9 @@
 
                                         const nactMatch = criteria.nactInput === "All" || !criteria.nactInput || (criteria.nactInput === "Yes" && patientData.nact === "true") || (criteria.nactInput === "No" && patientData.nact === "false");
                                         if (!nactMatch) continue;
+
+                                        const pdl1Match = criteria.pdl1Input === "All" || !criteria.pdl1Input || (criteria.pdl1Input === "Yes" && patientmd.pdl1 !== "") || (criteria.pdl1Input === "No" && patientmd.pdl1 === "");
+                                        if (!pdl1Match) continue;
 
                                         const pathTypeMatch = criteria.pathTypeInput === "All" || !criteria.pathTypeInput || patientmd.pt === criteria.pathTypeInput;
                                         if (!pathTypeMatch) continue;
@@ -8203,6 +8223,11 @@
                             "Treatment effect (Other)": ieData?.nactEffOth || "-",
                             "NACT Drug Cycles": ieData?.nactdc || "-",
                             "NACT date of last cycle": ieData?.nactdlc || "-",
+                            NART: decodeProcedureType(ieData?.nart) || "-",
+                            // "NART Drug Cycle": ieData?.nartc || "-",
+                            "Dosage & Fractions ": ieData?.nartdc || "-",
+                            Techniquecycle: ieData?.narttc || "-",
+                            "RT date of last cycle": ieData?.nartdcc || "-",
                             "All sample Received together?": decodeProcedureType(ieData?.scpt) || "-",
                             "Processed By": ieData?.prb || "-",
                             "Received Time": formatTimestamp(ieData?.srt) || "-",

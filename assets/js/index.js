@@ -3538,6 +3538,11 @@ function validateForm1() {
                         nactdc: document.getElementById("NACT_cycle_rect").value || "",
 
                         nactdlc: document.getElementById("NACT_cycle_D_rect").value || "",
+                        nart: document.querySelector('input[name="NART_rect"]:checked')?.value || "",
+
+                        nartdc: document.getElementById("NART_cycle_D_rect").value || "",
+                        narttc: document.getElementById("NART_cycle_T_rect").value || "",
+                        nartdcc: document.getElementById("NART_cycle_DC_rect").value || "",
                         prb: document.getElementById("processedBy_rect").value,
                         scpt: document.querySelector('input[name="processedRadio_rect"]:checked')?.value || "",
                         srt: aRtimestamp, // These will now either be valid timestamps or null
@@ -7349,6 +7354,14 @@ async function fillIeForm_rect(ieData) {
     document.getElementById("nactEff_Oth_rect").value = ieData.nactEffOth || "";
     document.getElementById("NACT_cycle_rect").value = ieData.nactdc || "";
     document.getElementById("NACT_cycle_D_rect").value = ieData.nactdlc || "";
+
+    if (ieData.nart) document.querySelector(`input[name="NART_rect"][value="${ieData.nart}"]`).checked = true || "";
+    NartYes_rect();
+
+    document.getElementById("NART_cycle_D_rect").value = ieData.nartdc || "";
+    document.getElementById("NART_cycle_T_rect").value = ieData.narttc || "";
+    document.getElementById("NART_cycle_DC_rect").value = ieData.nartdcc || "";
+
     document.getElementById("processedBy_rect").value = ieData.prb || "";
 
     if (ieData.scpt) document.querySelector(`input[name="processedRadio_rect"][value="${ieData.scpt}"]`).checked = true || "";
@@ -19224,5 +19237,23 @@ function ToggleMMRIHCL_lung() {
     $("#MMRIHCL_op1_desc_lung").prop("disabled", !mlh1Pms2Selected || isReadOnlyViewMode(mode));
     if (!mlh1Pms2Selected) {
         $("#MMRIHCL_op1_desc_lung").val("");
+    }
+}
+function NartYes_rect() {
+    if ($("#NARTYes_rect").is(":checked")) {
+        $("#nartDC_rect").show();
+        $("#nartDF_rect").show();
+        $("#nartDT_rect").show();
+        $("#nartDLC_rect").show();
+    } else {
+        $("#nartDC_rect").hide();
+        $("#nartDF_rect").hide();
+        $("#nartDT_rect").hide();
+        $("#nartDLC_rect").hide();
+
+        $("#NART_cycle_D_rect").val("");
+        $("#NART_cycle_T_rect").val("");
+        // $("#NART_cycle_rect").val("");
+        $("#NART_cycle_DC_rect").val("");
     }
 }
