@@ -248,7 +248,7 @@ Following features and changes have been incorporates:
 - Issue related to entries being updated in the wrong sequence order is resolved.
 - Options for the question "Other Tissue / Organ Involvement" in Endometrium cancer have been updated.
 - Issues in the Sample search tab are resolved.
-      <hr>
+    <hr>
 
 ### Version 1.8.7
 
@@ -480,5 +480,6 @@ General Form Updates:
 ### Version 1.9.9
 
 - Added Rectum Cancer.
+- Added PDL-1 to search parameters for Lung Cancer.
 
 <hr>

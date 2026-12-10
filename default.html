@@ -38010,9 +38010,9 @@
 
                                 const lastSeq = data[lastSeqKey];
                                 const timestampKeys = Object.keys(lastSeq);
-                                let ieDataArr = [];
-                                let mdDataArr = [];
-                                let brfDataArr = [];
+                                let ieDataArr = null;
+                                let mdDataArr = null;
+                                let brfDataArr = null;
 
                                 if (timestampKeys.length > 0) {
                                     const lastTimestampKey = timestampKeys[timestampKeys.length - 1]; // Get the last timestamp key
@@ -38024,7 +38024,19 @@
                                     if (lastTimestampData.md) {
                                         mdDataArr = lastTimestampData.md;
                                     }
-                                    if (lastTimestampData.brf || lastTimestampData.cvf || lastTimestampData.emf || lastTimestampData.ovf || lastTimestampData.henef || lastTimestampData.luf || lastTimestampData.anf || lastTimestampData.gtf || lastTimestampData.etf || lastTimestampData.cof) {
+                                    if (
+                                        lastTimestampData.brf ||
+                                        lastTimestampData.cvf ||
+                                        lastTimestampData.emf ||
+                                        lastTimestampData.ovf ||
+                                        lastTimestampData.henef ||
+                                        lastTimestampData.luf ||
+                                        lastTimestampData.anf ||
+                                        lastTimestampData.gtf ||
+                                        lastTimestampData.etf ||
+                                        lastTimestampData.rcf ||
+                                        lastTimestampData.cof
+                                    ) {
                                         const formMap = {
                                             brst: lastTimestampData.brf,
                                             ceix: lastTimestampData.cvf,
@@ -39975,9 +39987,9 @@
 
                                 const lastSeq = data[lastSeqKey];
                                 const timestampKeys = Object.keys(lastSeq);
-                                let ieDataArr = [];
-                                let mdDataArr = [];
-                                let brfDataArr = [];
+                                let ieDataArr = null;
+                                let mdDataArr = null;
+                                let brfDataArr = null;
 
                                 if (timestampKeys.length > 0) {
                                     const lastTimestampKey = timestampKeys[timestampKeys.length - 1]; // Get the last timestamp key
@@ -39989,7 +40001,19 @@
                                     if (lastTimestampData.md) {
                                         mdDataArr = lastTimestampData.md;
                                     }
-                                    if (lastTimestampData.brf || lastTimestampData.cvf || lastTimestampData.emf || lastTimestampData.ovf || lastTimestampData.henef || lastTimestampData.luf || lastTimestampData.anf || lastTimestampData.gtf || lastTimestampData.etf || lastTimestampData.cof) {
+                                    if (
+                                        lastTimestampData.brf ||
+                                        lastTimestampData.cvf ||
+                                        lastTimestampData.emf ||
+                                        lastTimestampData.ovf ||
+                                        lastTimestampData.henef ||
+                                        lastTimestampData.luf ||
+                                        lastTimestampData.anf ||
+                                        lastTimestampData.gtf ||
+                                        lastTimestampData.etf ||
+                                        lastTimestampData.rcf ||
+                                        lastTimestampData.cof
+                                    ) {
                                         const formMap = {
                                             brst: lastTimestampData.brf,
                                             ceix: lastTimestampData.cvf,
