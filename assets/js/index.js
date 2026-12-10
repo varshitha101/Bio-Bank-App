@@ -81,6 +81,7 @@ function getMappedCancerTypeFromHome(activeCancerType) {
         LU: "lung",
         HN: "hene",
         CO: "colo",
+        RC: "rect",
         AN: "anal",
         EP: "esph",
         ST: "gast",
@@ -209,6 +210,7 @@ async function populateBBData(activeCancerType) {
         if (activeCancerType === "HN") document.getElementById("box_title_1").textContent = "CA Head and Neck Blood";
         if (activeCancerType === "LU") document.getElementById("box_title_1").textContent = "CA Lung Blood";
         if (activeCancerType === "CO") document.getElementById("box_title_1").textContent = "CA Colorectal Blood";
+        if (activeCancerType === "RC") document.getElementById("box_title_1").textContent = "CA Rectal Blood";
         if (activeCancerType === "AN") document.getElementById("box_title_1").textContent = "CA Anal Blood";
         if (activeCancerType === "EP") document.getElementById("box_title_1").textContent = "CA Esophagus Blood";
         if (activeCancerType === "ST") document.getElementById("box_title_1").textContent = "CA Gastric Blood";
@@ -739,6 +741,7 @@ async function populateSBData(activeCancerType) {
         if (activeCancerType === "HN") document.getElementById("box_title_2").textContent = "CA Head and Neck Tissue";
         if (activeCancerType === "LU") document.getElementById("box_title_2").textContent = "CA Lung Tissue";
         if (activeCancerType === "CO") document.getElementById("box_title_2").textContent = "CA Colorectal Tissue";
+        if (activeCancerType === "RC") document.getElementById("box_title_2").textContent = "CA Rectal Tissue";
         if (activeCancerType === "AN") document.getElementById("box_title_2").textContent = "CA Anal Tissue";
         if (activeCancerType === "EP") document.getElementById("box_title_2").textContent = "CA Esophagus Tissue";
         if (activeCancerType === "ST") document.getElementById("box_title_2").textContent = "CA Gastric Tissue";
