@@ -4927,41 +4927,42 @@
                                         <div class="col-sm-10">
                                             <input type="date" class="form-control" id="NACT_cycle_D_rect" placeholder="Select Date" />
                                         </div>
-                                    </div><div class="row ml-1 mb-3">
-    <label for="NART_rect" class="col-sm-2 mb-1 col-form-label">NART</label>
-    <div class="col-sm-9">
-        <div class="custom-control custom-radio custom-control-inline">
-            <input type="radio" id="NARTYes_rect" name="NART_rect" class="custom-control-input" value="true" />
-            <label class="custom-control-label" for="NARTYes_rect">Yes</label>
-        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3">
+                                        <label for="NART_rect" class="col-sm-2 mb-1 col-form-label">NART</label>
+                                        <div class="col-sm-9">
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="NARTYes_rect" name="NART_rect" class="custom-control-input" value="true" />
+                                                <label class="custom-control-label" for="NARTYes_rect">Yes</label>
+                                            </div>
 
-        <div class="custom-control custom-radio custom-control-inline">
-            <input type="radio" id="NARTNo_rect" name="NART_rect" class="custom-control-input" value="false" />
-            <label class="custom-control-label" for="NARTNo_rect">No</label>
-        </div>
-    </div>
-    <div class="col-sm-1 mt-2 erase-icon-container-NART-rect">
-        <!-- The icon will be dynamically inserted here -->
-    </div>
-</div>
-<div class="row ml-1 mb-3" id="nartDF_rect" style="display: none">
-    <label for="NART_cycle_D_rect" class="col-sm-2 mb-1 col-form-label">Dosage & Fractions</label>
-    <div class="col-sm-10">
-        <input type="text" class="form-control" id="NART_cycle_D_rect" placeholder="" />
-    </div>
-</div>
-<div class="row ml-1 mb-3" id="nartDT_rect" style="display: none">
-    <label for="NART_cycle_T_rect" class="col-sm-2 mb-1 col-form-label">Technique</label>
-    <div class="col-sm-10">
-        <input type="text" class="form-control" id="NART_cycle_T_rect" placeholder="" />
-    </div>
-</div>
-<div class="row ml-1 mb-3" id="nartDLC_rect" style="display: none">
-    <label for="NART_cycle_DC_rect" class="col-sm-2 mb-1 col-form-label">RT date of last cycle</label>
-    <div class="col-sm-10">
-        <input type="date" class="form-control" id="NART_cycle_DC_rect" placeholder="Select Date" />
-    </div>
-</div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="NARTNo_rect" name="NART_rect" class="custom-control-input" value="false" />
+                                                <label class="custom-control-label" for="NARTNo_rect">No</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1 mt-2 erase-icon-container-NART-rect">
+                                            <!-- The icon will be dynamically inserted here -->
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="nartDF_rect" style="display: none">
+                                        <label for="NART_cycle_D_rect" class="col-sm-2 mb-1 col-form-label">Dosage & Fractions</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="NART_cycle_D_rect" placeholder="" />
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="nartDT_rect" style="display: none">
+                                        <label for="NART_cycle_T_rect" class="col-sm-2 mb-1 col-form-label">Technique</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="NART_cycle_T_rect" placeholder="" />
+                                        </div>
+                                    </div>
+                                    <div class="row ml-1 mb-3" id="nartDLC_rect" style="display: none">
+                                        <label for="NART_cycle_DC_rect" class="col-sm-2 mb-1 col-form-label">RT date of last cycle</label>
+                                        <div class="col-sm-10">
+                                            <input type="date" class="form-control" id="NART_cycle_DC_rect" placeholder="Select Date" />
+                                        </div>
+                                    </div>
 
                                     <div class="row ml-1 mb-3">
                                         <label for="processedRadio_rect" class="col-sm-2 mb-1 col-form-label">All samples Received Together? <span style="color: red; font-weight: bold">*</span></label>
@@ -26115,7 +26116,7 @@
                 $("#sample_entry_lung").toggle(cancerType === "lung");
                 $("#sample_entry_anal").toggle(cancerType === "anal");
                 $("#sample_entry_colo").toggle(cancerType === "colo");
-                $("#sample_entry_recct").toggle(cancerType === "rect");
+                $("#sample_entry_rect").toggle(cancerType === "rect");
                 $("#sample_entry_esph").toggle(cancerType === "esph");
                 $("#sample_entry_gast").toggle(cancerType === "gast");
                 // metaData entry form
@@ -29221,7 +29222,7 @@
                 $('input[name="NART_ceix"]').change(function () {
                     NartYes_ceix();
                 });
-                                function NartYes_rect() {
+                function NartYes_rect() {
                     if ($("#NARTYes_rect").is(":checked")) {
                         $("#nartDC_rect").show();
                         $("#nartDF_rect").show();
@@ -37383,7 +37384,8 @@
                     {
                         groupName: "NACT_rect",
                         containerClass: "erase-icon-container-NACT-rect",
-                    },{
+                    },
+                    {
                         groupName: "NART_rect",
                         containerClass: "erase-icon-container-NART-rect",
                     },

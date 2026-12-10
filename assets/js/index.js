@@ -4416,7 +4416,6 @@ function validateForm2() {
                 bish: document.getElementById("biopsy_date_ovry")?.value || "",
                 surD: document.getElementById("surgery_date_ovry")?.value || "",
 
-                // mra: document.querySelector('input[name="mutation_report_available_ovry"]:checked')?.value || "",
                 bioS: document.getElementById("biopsy_site_ovry")?.value || "",
                 bioD: document.getElementById("biopsy_diagnosis_ovry")?.value || "",
                 as: ajcc || "",
@@ -4743,7 +4742,7 @@ function validateForm2() {
         const medResults = getCVSYM(cancer_type);
         const mmrihc = document.querySelector('input[name="MMRIHC_lung"]:checked')?.value || "";
 
-        const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_lung"]:checked')).map((el) => el.value) : [];
+        const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_lung"]:checked')).map((el) => el.value) || [] : [];
 
         const mmrihcLOth = mmrihcL.includes("op1") ? document.getElementById("MMRIHCL_op1_desc_lung")?.value || "" : "";
 
@@ -4949,8 +4948,7 @@ function validateForm2() {
                 pst: document.getElementById("subType_gast").value || "",
                 gd: document.getElementById("sampleGrade_gast")?.value || "",
                 gdOth: document.getElementById("sampleGrade_Oth_gast")?.value || "",
-                // tEESPH: document.getElementById("tEESPH_gast")?.value || "",
-                // tEESPHOth: document.getElementById("tEESPH_Oth_gast")?.value || "",
+
                 tEEGAS: document.getElementById("tEEGAS_gast")?.value || "",
                 tEEGASOth: document.getElementById("tEEGAS_Oth_gast")?.value || "",
 
@@ -5025,34 +5023,6 @@ function validateForm2() {
         if (sMSIT === "op7") sMSITOth = document.getElementById("sMSIT_op2_op7_text_colo")?.value || "";
         if (sMSIT === "op8") sMSITOth = document.getElementById("sMSIT_op2_op8_text_colo")?.value || "";
 
-        // const cMIC1 = document.querySelector('input[name="cMIC1_op1_colo"]:checked')?.value || "";
-        // let cMIC1Oth = "";
-        // if (cMIC1 === "op1") cMIC1Oth = document.getElementById("cMIC1_op1_op1_text_colo")?.value || "";
-        // if (cMIC1 === "op2") cMIC1Oth = document.getElementById("cMIC1_op1_op2_text_colo")?.value || "";
-        // if (cMIC1 === "op3") cMIC1Oth = document.getElementById("cMIC1_op1_op3_text_colo")?.value || "";
-        // if (cMIC1 === "op4") cMIC1Oth = document.getElementById("cMIC1_op1_op4_text_colo")?.value || "";
-        // if (cMIC1 === "op5") cMIC1Oth = document.getElementById("cMIC1_op1_op5_text_colo")?.value || "";
-
-        // const dITCSM1 = document.querySelector('input[name="dITCSM1_op1_colo"]:checked')?.value || "";
-        // let dITCSM1Oth = "";
-        // if (dITCSM1 === "op1") dITCSM1Oth = document.getElementById("dITCSM1_op1_op1_text_colo")?.value || "";
-        // if (dITCSM1 === "op2") dITCSM1Oth = document.getElementById("dITCSM1_op1_op2_text_colo")?.value || "";
-        // if (dITCSM1 === "op4") dITCSM1Oth = document.getElementById("dITCSM1_op1_op4_text_colo")?.value || "";
-        // if (dITCSM1 === "op5") dITCSM1Oth = document.getElementById("dITCSM1_op1_op5_text_colo")?.value || "";
-        // if (dITCSM1 === "op8") dITCSM1Oth = document.getElementById("dITCSM1_op1_op8_text_colo")?.value || "";
-        // if (dITCSM1 === "op9") dITCSM1Oth = document.getElementById("dITCSM1_op1_op9_text_colo")?.value || "";
-        // if (dITCSM1 === "op10") dITCSM1Oth = document.getElementById("dITCSM1_op1_op10_text_colo")?.value || "";
-
-        // const sMIIT = document.querySelector('input[name="sMIIT_op1_colo"]:checked')?.value || "";
-        // let sMIITOth = "";
-        // if (sMIIT === "op1") sMIITOth = document.getElementById("sMIIT_op1_op1_text_colo")?.value || "";
-        // if (sMIIT === "op2") sMIITOth = document.getElementById("sMIIT_op1_op2_text_colo")?.value || "";
-        // if (sMIIT === "op3") sMIITOth = document.getElementById("sMIIT_op1_op3_text_colo")?.value || "";
-        // if (sMIIT === "op4") sMIITOth = document.getElementById("sMIIT_op1_op4_text_colo")?.value || "";
-        // if (sMIIT === "op5") sMIITOth = document.getElementById("sMIIT_op1_op5_text_colo")?.value || "";
-        // if (sMIIT === "op6") sMIITOth = document.getElementById("sMIIT_op1_op6_text_colo")?.value || "";
-        // if (sMIIT === "op7") sMIITOth = document.getElementById("sMIIT_op1_op7_text_colo")?.value || "";
-        // if (sMIIT === "op8") sMIITOth = document.getElementById("sMIIT_op1_op8_text_colo")?.value || "";
         const mmrihc = document.querySelector('input[name="MMRIHC_colo"]:checked')?.value || "";
 
         const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_colo"]:checked')).map((el) => el.value) : [];
@@ -5089,8 +5059,7 @@ function validateForm2() {
                 memOth: document.getElementById("mem_Oth_colo")?.value || "",
                 tec: document.getElementById("tec_colo")?.value || "",
                 tecOth: document.getElementById("tec_Oth_colo")?.value || "",
-                // tea: document.getElementById("tea_colo")?.value || "",
-                // teaOth: document.getElementById("tea_Oth_colo")?.value || "",
+
                 submI: document.getElementById("submI_colo")?.value || "",
                 dSubI: document.getElementById("dSubI_colo")?.value || "",
                 eSubI: document.getElementById("eSubI_colo")?.value || "",
@@ -5100,8 +5069,7 @@ function validateForm2() {
                 pstOt: document.getElementById("pstOt_colo").value || "",
                 gd: document.getElementById("sampleGrade_colo")?.value || "",
                 gdOth: document.getElementById("sampleGrade_Oth_colo")?.value || "",
-                // tec1: document.getElementById("tec1_colo")?.value || "",
-                // tec1Oth: document.getElementById("tec1_Oth_colo")?.value || "",
+
                 submI1: document.getElementById("submI1_colo")?.value || "",
                 dSubMI: document.querySelector('input[name="dSubMI_colo"]:checked')?.value || "",
                 dSubMIOth: document.querySelector('input[name="dSubMI_colo"]:checked')?.value
@@ -5115,8 +5083,7 @@ function validateForm2() {
                 eSubMIEOth: document.getElementById("eSubMI_op4_text_colo")?.value || "",
                 lviColo: document.getElementById("lviColon_colo")?.value || "",
                 lviColoOth: document.getElementById("lviColon_Oth_colo")?.value || "",
-                // lvi: document.querySelector('input[name="LVI_colo"]:checked')?.value || "",
-                // lviOth: document.querySelector('input[name="LVI_colo"]:checked')?.value ? (document.querySelector('input[name="LVI_colo"]:checked')?.value === "op3" ? document.getElementById("lviCannot_Oth_colo")?.value || "" : "") : "",
+
                 pni: document.querySelector('input[name="PNI_colo"]:checked')?.value || "",
                 pniOth: document.querySelector('input[name="PNI_colo"]:checked')?.value ? (document.querySelector('input[name="PNI_colo"]:checked')?.value === "op3" ? document.getElementById("PNICannot_Oth_colo")?.value || "" : "") : "",
                 tBS: document.getElementById("tBS_colo")?.value || "",
@@ -5133,17 +5100,7 @@ function validateForm2() {
                 sMSITOth,
                 mststNIT: document.getElementById("mststNIT_colo")?.value || "",
                 mststNITOth: document.getElementById("mststNIT_Oth_colo")?.value || "",
-                // smstsN: document.getElementById("smstsN_colo")?.value || "",
-                // cMIC1,
-                // cMIC1Oth,
-                // dITCSM1,
-                // dITCSM1Oth,
-                // sMIIT,
-                // sMIITOth,
-                // mstsHGTN: document.getElementById("mstsHGTN_colo")?.value || "",
-                // mstsHGTNOth: document.getElementById("mstsHGTN_text_colo")?.value || "",
-                // hGINPM: document.getElementById("hGINPM_colo")?.value || "",
-                // hGINPMOth: document.getElementById("hGINPM_text_colo")?.value || "",
+
                 ptnm: document.getElementById("pTNM_colo")?.value || "",
                 rlnsts: document.querySelector('input[name="rlnsts_colo"]:checked')?.value || "",
                 nnt: document.getElementById("nodesTested_colo").value || "",
@@ -5203,34 +5160,6 @@ function validateForm2() {
         if (sMSIT === "op7") sMSITOth = document.getElementById("sMSIT_op2_op7_text_rect")?.value || "";
         if (sMSIT === "op8") sMSITOth = document.getElementById("sMSIT_op2_op8_text_rect")?.value || "";
 
-        // const cMIC1 = document.querySelector('input[name="cMIC1_op1_rect"]:checked')?.value || "";
-        // let cMIC1Oth = "";
-        // if (cMIC1 === "op1") cMIC1Oth = document.getElementById("cMIC1_op1_op1_text_rect")?.value || "";
-        // if (cMIC1 === "op2") cMIC1Oth = document.getElementById("cMIC1_op1_op2_text_rect")?.value || "";
-        // if (cMIC1 === "op3") cMIC1Oth = document.getElementById("cMIC1_op1_op3_text_rect")?.value || "";
-        // if (cMIC1 === "op4") cMIC1Oth = document.getElementById("cMIC1_op1_op4_text_rect")?.value || "";
-        // if (cMIC1 === "op5") cMIC1Oth = document.getElementById("cMIC1_op1_op5_text_rect")?.value || "";
-
-        // const dITCSM1 = document.querySelector('input[name="dITCSM1_op1_rect"]:checked')?.value || "";
-        // let dITCSM1Oth = "";
-        // if (dITCSM1 === "op1") dITCSM1Oth = document.getElementById("dITCSM1_op1_op1_text_rect")?.value || "";
-        // if (dITCSM1 === "op2") dITCSM1Oth = document.getElementById("dITCSM1_op1_op2_text_rect")?.value || "";
-        // if (dITCSM1 === "op4") dITCSM1Oth = document.getElementById("dITCSM1_op1_op4_text_rect")?.value || "";
-        // if (dITCSM1 === "op5") dITCSM1Oth = document.getElementById("dITCSM1_op1_op5_text_rect")?.value || "";
-        // if (dITCSM1 === "op8") dITCSM1Oth = document.getElementById("dITCSM1_op1_op8_text_rect")?.value || "";
-        // if (dITCSM1 === "op9") dITCSM1Oth = document.getElementById("dITCSM1_op1_op9_text_rect")?.value || "";
-        // if (dITCSM1 === "op10") dITCSM1Oth = document.getElementById("dITCSM1_op1_op10_text_rect")?.value || "";
-
-        // const sMIIT = document.querySelector('input[name="sMIIT_op1_rect"]:checked')?.value || "";
-        // let sMIITOth = "";
-        // if (sMIIT === "op1") sMIITOth = document.getElementById("sMIIT_op1_op1_text_rect")?.value || "";
-        // if (sMIIT === "op2") sMIITOth = document.getElementById("sMIIT_op1_op2_text_rect")?.value || "";
-        // if (sMIIT === "op3") sMIITOth = document.getElementById("sMIIT_op1_op3_text_rect")?.value || "";
-        // if (sMIIT === "op4") sMIITOth = document.getElementById("sMIIT_op1_op4_text_rect")?.value || "";
-        // if (sMIIT === "op5") sMIITOth = document.getElementById("sMIIT_op1_op5_text_rect")?.value || "";
-        // if (sMIIT === "op6") sMIITOth = document.getElementById("sMIIT_op1_op6_text_rect")?.value || "";
-        // if (sMIIT === "op7") sMIITOth = document.getElementById("sMIIT_op1_op7_text_rect")?.value || "";
-        // if (sMIIT === "op8") sMIITOth = document.getElementById("sMIIT_op1_op8_text_rect")?.value || "";
         const mmrihc = document.querySelector('input[name="MMRIHC_rect"]:checked')?.value || "";
 
         const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_rect"]:checked')).map((el) => el.value) : [];
@@ -5267,8 +5196,7 @@ function validateForm2() {
                 memOth: document.getElementById("mem_Oth_rect")?.value || "",
                 tec: document.getElementById("tec_rect")?.value || "",
                 tecOth: document.getElementById("tec_Oth_rect")?.value || "",
-                // tea: document.getElementById("tea_rect")?.value || "",
-                // teaOth: document.getElementById("tea_Oth_rect")?.value || "",
+
                 submI: document.getElementById("submI_rect")?.value || "",
                 dSubI: document.getElementById("dSubI_rect")?.value || "",
                 eSubI: document.getElementById("eSubI_rect")?.value || "",
@@ -5278,8 +5206,7 @@ function validateForm2() {
                 pstOt: document.getElementById("pstOt_rect").value || "",
                 gd: document.getElementById("sampleGrade_rect")?.value || "",
                 gdOth: document.getElementById("sampleGrade_Oth_rect")?.value || "",
-                // tec1: document.getElementById("tec1_rect")?.value || "",
-                // tec1Oth: document.getElementById("tec1_Oth_rect")?.value || "",
+
                 submI1: document.getElementById("submI1_rect")?.value || "",
                 dSubMI: document.querySelector('input[name="dSubMI_rect"]:checked')?.value || "",
                 dSubMIOth: document.querySelector('input[name="dSubMI_rect"]:checked')?.value
@@ -5293,8 +5220,7 @@ function validateForm2() {
                 eSubMIEOth: document.getElementById("eSubMI_op4_text_rect")?.value || "",
                 lviColo: document.getElementById("lviColon_rect")?.value || "",
                 lviColoOth: document.getElementById("lviColon_Oth_rect")?.value || "",
-                // lvi: document.querySelector('input[name="LVI_rect"]:checked')?.value || "",
-                // lviOth: document.querySelector('input[name="LVI_rect"]:checked')?.value ? (document.querySelector('input[name="LVI_rect"]:checked')?.value === "op3" ? document.getElementById("lviCannot_Oth_rect")?.value || "" : "") : "",
+
                 pni: document.querySelector('input[name="PNI_rect"]:checked')?.value || "",
                 pniOth: document.querySelector('input[name="PNI_rect"]:checked')?.value ? (document.querySelector('input[name="PNI_rect"]:checked')?.value === "op3" ? document.getElementById("PNICannot_Oth_rect")?.value || "" : "") : "",
                 tBS: document.getElementById("tBS_rect")?.value || "",
@@ -5311,17 +5237,7 @@ function validateForm2() {
                 sMSITOth,
                 mststNIT: document.getElementById("mststNIT_rect")?.value || "",
                 mststNITOth: document.getElementById("mststNIT_Oth_rect")?.value || "",
-                // smstsN: document.getElementById("smstsN_rect")?.value || "",
-                // cMIC1,
-                // cMIC1Oth,
-                // dITCSM1,
-                // dITCSM1Oth,
-                // sMIIT,
-                // sMIITOth,
-                // mstsHGTN: document.getElementById("mstsHGTN_rect")?.value || "",
-                // mstsHGTNOth: document.getElementById("mstsHGTN_text_rect")?.value || "",
-                // hGINPM: document.getElementById("hGINPM_rect")?.value || "",
-                // hGINPMOth: document.getElementById("hGINPM_text_rect")?.value || "",
+
                 ptnm: document.getElementById("pTNM_rect")?.value || "",
                 rlnsts: document.querySelector('input[name="rlnsts_rect"]:checked')?.value || "",
                 nnt: document.getElementById("nodesTested_rect").value || "",
@@ -5352,34 +5268,6 @@ function validateForm2() {
     } else if (cancer_type === "anal") {
         const tumorSize = getTumorSize(cancer_type);
         const medResults = getCVSYM(cancer_type);
-        // const cMIC = document.querySelector('input[name="cMIC_op1_anal"]:checked')?.value || "";
-        // let cmICOth = "";
-        // if (cMIC === "op1") cmICOth = document.getElementById("cMIC_op1_op1_text_anal")?.value || "";
-        // if (cMIC === "op2") cmICOth = document.getElementById("cMIC_op1_op2_text_anal")?.value || "";
-        // if (cMIC === "op3") cmICOth = document.getElementById("cMIC_op1_op3_text_anal")?.value || "";
-        // if (cMIC === "op4") cmICOth = document.getElementById("cMIC_op1_op4_text_anal")?.value || "";
-        // if (cMIC === "op5") cmICOth = document.getElementById("cMIC_op1_op5_text_anal")?.value || "";
-        // if (cMIC === "op6") cmICOth = document.getElementById("cMIC_op1_op6_text_anal")?.value || "";
-        // if (cMIC === "op7") cmICOth = document.getElementById("cMIC_op1_op7_text_anal")?.value || "";
-        // if (cMIC === "op8") cmICOth = document.getElementById("cMIC_op1_op8_text_anal")?.value || "";
-        // const dITCSM = document.querySelector('input[name="dITCSM_op1_anal"]:checked')?.value || "";
-        // let dITCSMOth = "";
-        // if (dITCSM === "op1") dITCSMOth = document.getElementById("dITCSM_op1_op1_text_anal")?.value || "";
-        // if (dITCSM === "op2") dITCSMOth = document.getElementById("dITCSM_op1_op2_text_anal")?.value || "";
-        // if (dITCSM === "op4") dITCSMOth = document.getElementById("dITCSM_op1_op4_text_anal")?.value || "";
-        // if (dITCSM === "op5") dITCSMOth = document.getElementById("dITCSM_op1_op5_text_anal")?.value || "";
-        // if (dITCSM === "op8") dITCSMOth = document.getElementById("dITCSM_op1_op8_text_anal")?.value || "";
-        // if (dITCSM === "op9") dITCSMOth = document.getElementById("dITCSM_op1_op9_text_anal")?.value || "";
-        // const sMSIT = document.querySelector('input[name="sMSIT_anal"]:checked')?.value || "";
-        // let sMSITOth = "";
-        // if (sMSIT === "op1") sMSITOth = document.getElementById("sMSIT_op2_op1_text_anal")?.value || "";
-        // if (sMSIT === "op2") sMSITOth = document.getElementById("sMSIT_op2_op2_text_anal")?.value || "";
-        // if (sMSIT === "op3") sMSITOth = document.getElementById("sMSIT_op2_op3_text_anal")?.value || "";
-        // if (sMSIT === "op4") sMSITOth = document.getElementById("sMSIT_op2_op4_text_anal")?.value || "";
-        // if (sMSIT === "op5") sMSITOth = document.getElementById("sMSIT_op2_op5_text_anal")?.value || "";
-        // if (sMSIT === "op6") sMSITOth = document.getElementById("sMSIT_op2_op6_text_anal")?.value || "";
-        // if (sMSIT === "op7") sMSITOth = document.getElementById("sMSIT_op2_op7_text_anal")?.value || "";
-        // if (sMSIT === "op8") sMSITOth = document.getElementById("sMSIT_op2_op8_text_anal")?.value || "";
 
         const cMIC1 = document.querySelector('input[name="cMIC1_op1_anal"]:checked')?.value || "";
         let cMIC1Oth = "";
@@ -5442,8 +5330,7 @@ function validateForm2() {
                 gtd: document.getElementById("GT_Description_anal")?.value || "",
                 mem: document.getElementById("mem_anal")?.value || "",
                 memOth: document.getElementById("mem_Oth_anal")?.value || "",
-                // tec: document.getElementById("tec_anal")?.value || "",
-                // tecOth: document.getElementById("tec_Oth_anal")?.value || "",
+
                 tea: document.getElementById("tea_anal")?.value || "",
                 teaOth: document.getElementById("tea_Oth_anal")?.value || "",
                 submI: document.getElementById("submI_anal")?.value || "",
@@ -5455,8 +5342,7 @@ function validateForm2() {
                 pstOt: document.getElementById("pstOt_anal").value || "",
                 gd: document.getElementById("sampleGrade_anal")?.value || "",
                 gdOth: document.getElementById("sampleGrade_Oth_anal")?.value || "",
-                // tec1: document.getElementById("tec1_anal")?.value || "",
-                // tec1Oth: document.getElementById("tec1_Oth_anal")?.value || "",
+
                 submI1: document.getElementById("submI1_anal")?.value || "",
                 dSubMI: document.querySelector('input[name="dSubMI_anal"]:checked')?.value || "",
                 dSubMIOth: document.querySelector('input[name="dSubMI_anal"]:checked')?.value
@@ -5468,8 +5354,7 @@ function validateForm2() {
                     : "",
                 eSubMIE: document.getElementById("eSubMIE_anal")?.value || "",
                 eSubMIEOth: document.getElementById("eSubMI_op4_text_anal")?.value || "",
-                // lviColo: document.getElementById("lviColon_anal")?.value || "",
-                // lviColoOth: document.getElementById("lviColon_Oth_anal")?.value || "",
+
                 lvi: document.querySelector('input[name="LVI_anal"]:checked')?.value || "",
                 lviOth: document.querySelector('input[name="LVI_anal"]:checked')?.value ? (document.querySelector('input[name="LVI_anal"]:checked')?.value === "op3" ? document.getElementById("lviCannot_Oth_anal")?.value || "" : "") : "",
                 pni: document.querySelector('input[name="PNI_anal"]:checked')?.value || "",
@@ -5480,15 +5365,7 @@ function validateForm2() {
                 typICAOth: document.getElementById("typICA_Oth_anal")?.value || "",
                 sMStsIT: document.getElementById("sMStsIT_anal")?.value || "",
                 sMStsITOth: document.getElementById("sMSIT_Oth_anal")?.value || "",
-                // cMIC,
-                // cmICOth,
-                // dITCSM,
-                // dITCSMOth,
-                // sMSIT,
-                // sMSITOth,
-                // mststNIT: document.getElementById("mststNIT_anal")?.value || "",
-                // mststNITOth: document.getElementById("mststNIT_Oth_anal")?.value || "",
-                // smstsN: document.getElementById("smstsN_anal")?.value || "",
+
                 cMIC1,
                 cMIC1Oth,
                 dITCSM1,
@@ -5628,8 +5505,6 @@ function validateForm2() {
                 gdOth: document.getElementById("sampleGrade_Oth_esph")?.value || "",
                 tEESPH: document.getElementById("tEESPH_esph")?.value || "",
                 tEESPHOth: document.getElementById("tEESPH_Oth_esph")?.value || "",
-                // tEEGAS: document.getElementById("tEEGAS_esph")?.value || "",
-                // tEEGASOth: document.getElementById("tEEGAS_Oth_esph")?.value || "",
 
                 lvi: document.querySelector('input[name="LVI_esph"]:checked')?.value || "",
                 lviOth: document.querySelector('input[name="LVI_esph"]:checked')?.value ? (document.querySelector('input[name="LVI_esph"]:checked')?.value === "op3" ? document.getElementById("lviCannot_Oth_esph")?.value || "" : "") : "",
@@ -5729,10 +5604,10 @@ function validateForm3() {
                 caP: document.getElementById("ca_125_P_ovry").value || "",
                 caFU: document.getElementById("ca_125_FU_ovry").value || "",
                 caO: document.getElementById("ca_125_O_ovry").value || "",
-                // ihc: document.getElementById("ihc_ovry").value || "",
+
                 pcsm: document.getElementById("pcsm_ovry").value || "",
                 pcvm: document.getElementById("pcvm_ovry").value || "",
-                // k67: document.getElementById("k67_ovry").value || "",
+
                 ovfu: user,
             },
         };
@@ -19253,7 +19128,7 @@ function NartYes_rect() {
 
         $("#NART_cycle_D_rect").val("");
         $("#NART_cycle_T_rect").val("");
-        // $("#NART_cycle_rect").val("");
+
         $("#NART_cycle_DC_rect").val("");
     }
 }

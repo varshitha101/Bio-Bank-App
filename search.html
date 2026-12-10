@@ -1623,48 +1623,6 @@
                 if (document.getElementById("metaInput_rect")) document.getElementById("metaInput_rect").value = "All";
                 if (document.getElementById("fh1_rect")) document.getElementById("fh1_rect").value = "All";
                 if (document.getElementById("biobankIdInput_rect")) document.getElementById("biobankIdInput_rect").value = "";
-                // const localStorageNames = [
-                //   { name: "cancerTypeInput", value: "" },
-                //   { name: "ageCriterion", value: "All" },
-                //   { name: "ageInput", value: "15" },
-                //   { name: "gradeInput", value: "All" },
-                //   { name: "nactInput", value: "All" },
-                //   { name: "pathSubtypeInput", value: "All" },
-                //   { name: "sampleTypeInput", value: "All" },
-                //   { name: "sampleAvailable", value: "All" },
-                //   { name: "clinicalSubInput", value: "All" },
-                //   { name: "metaInput", value: "All" },
-                //   { name: "FamilyHInput", value: "All" },
-                //   { name: "biobankIdInput", value: "" },
-                //   // Ovary
-                //   { name: "nactInput_ovry", value: "All" },
-                //   { name: "pathSubtypeInput_ovry", value: "All" },
-                //   { name: "FamilyHInput_ovry", value: "All" },
-                //   { name: "figoInput_ovry", value: "All" },
-                //   { name: "biobankIdInput_ovry", value: "" },
-                //   // Cervix
-                //   { name: "nactInput_ceix", value: "All" },
-                //   { name: "pathSubtypeInput_ceix", value: "All" },
-                //   { name: "FamilyHInput_ceix", value: "All" },
-                //   { name: "figoInput_ceix", value: "All" },
-                //   { name: "biobankIdInput_ceix", value: "" },
-                //   // Endm
-                //   { name: "nactInput_endm", value: "All" },
-                //   { name: "pathSubtypeInput_endm", value: "All" },
-                //   { name: "FamilyHInput_endm", value: "All" },
-                //   { name: "figoInput_endm", value: "All" },
-                //   { name: "biobankIdInput_endm", value: "" },
-                //   // Head and Neck Cancer
-                //   { name: "nactInput_hene", value: "All" },
-                //   { name: "pathType_hene", value: "All" },
-                //   { name: "FamilyHInput_hene", value: "All" },
-                //   { name: "tumorType_hene", value: "All" },
-                //   { name: "tumorSite_hene", value: "All" },
-                //   { name: "biobankIdInput_hene", value: "" },
-                // ];
-                // localStorageNames.forEach((item) => {
-                //   sessionStorage.setItem(item.name, item.value);
-                // });
             }
             function clearSampleSearchResults() {
                 const tbody = document.querySelector(".patientTableBody1");
@@ -3245,7 +3203,7 @@
                     { name: "metaInput_colo", value: "All" },
                     { name: "FamilyHInput_colo", value: "All" },
                     { name: "biobankIdInput_colo", value: "" },
-                    // Rectal
+                    // Rectal Cancer
                     { name: "gradeInput_rect", value: "All" },
                     { name: "nactInput_rect", value: "All" },
                     { name: "pathSubtypeInput_rect", value: "All" },
@@ -5972,9 +5930,6 @@
                     op35: "Glottic larynx",
                     op36: "Nasopharynx",
                     op37: "Nasal and paranasal sinuses",
-                    // op38: "Subglottic larynx",
-                    // op39: "Trachea",
-                    // op40: "Cervical esophagus",
                 };
                 if (tst === "op30" && typeof data === "string" && type === "data") return minor_mapping[data] || "-";
                 if (["op17", "op18", "op19", "op27", "op28", "op29"].includes(tst) && typeof data === "string" && type === "data") return data || "-";
@@ -7562,12 +7517,10 @@
                             "Event Info": decodeProcedureType(ieData?.es) || "-",
                             "Denovo Event": decodeProcedureType(ieData?.dm) || "-",
                             "Age at Event": ieData?.ag_ms || "-",
-                            // Site: decode_site_esph(ieData?.site) || "-",
-                            // "Site (Other)": ieData?.siteOth || "-",
+
                             "Relationship of Tumor to Esophagogastric Junction": decode_relT_esph(ieData?.relT) || "-",
                             "Relationship of Tumor to Esophagogastric Junction (Other)": ieData?.relTOth || "-",
-                            // "Distance of Tumor Center from Esophagogastric Junction": decode_disT_esph(ieData?.disT) || "-",
-                            // "Distance of Tumor Center from Esophagogastric Junction (Other)": ieData?.disTOth || "-",
+
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -7644,7 +7597,8 @@
                             "PDL-1": mdData?.pdl1 || "-",
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
-                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
@@ -7655,8 +7609,7 @@
                             "Histological Subtype": decode_pst_gast(mdData?.pst) || "-",
                             Grade: decode_gd_esph(mdData?.gd) || "-",
                             "Grade (Other)": mdData?.gdOth || "-",
-                            // "Tumor Extent Esophagus": decode_tEESPH_gast(mdData?.tEESPH) || "-",
-                            // "Tumor Extent Esophagus (Other)": mdData?.tEESPHOth || "-",
+
                             "Tumor Extent Gastric": decode_tEEGAS_esph(mdData?.tEEGAS) || "-",
                             "Tumor Extent Gastric (Other)": mdData?.tEEGASOth || "-",
                             LVI: decode_lvi_pni_anal(mdData?.lvi) || "-",
@@ -7764,12 +7717,10 @@
                             "Event Info": decodeProcedureType(ieData?.es) || "-",
                             "Denovo Event": decodeProcedureType(ieData?.dm) || "-",
                             "Age at Event": ieData?.ag_ms || "-",
-                            // Site: decode_site_esph(ieData?.site) || "-",
-                            // "Site (Other)": ieData?.siteOth || "-",
+
                             "Relationship of Tumor to Esophagogastric Junction": decode_relT_esph(ieData?.relT) || "-",
                             "Relationship of Tumor to Esophagogastric Junction (Other)": ieData?.relTOth || "-",
-                            // "Distance of Tumor Center from Esophagogastric Junction": decode_disT_esph(ieData?.disT) || "-",
-                            // "Distance of Tumor Center from Esophagogastric Junction (Other)": ieData?.disTOth || "-",
+
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -7845,7 +7796,7 @@
                             "PDL-1": mdData?.pdl1 || "-",
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
-                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
 
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
@@ -7858,8 +7809,7 @@
                             "Grade (Other)": mdData?.gdOth || "-",
                             "Tumor Extent Esophagus": decode_tEESPH_gast(mdData?.tEESPH) || "-",
                             "Tumor Extent Esophagus (Other)": mdData?.tEESPHOth || "-",
-                            // "Tumor Extent Gastric": decode_tEEGAS_esph(mdData?.tEEGAS) || "-",
-                            // "Tumor Extent Gastric (Other)": mdData?.tEEGASOth || "-",
+
                             LVI: decode_lvi_pni_anal(mdData?.lvi) || "-",
                             "LVI (Other)": mdData?.lviOth || "-",
                             PNI: decode_lvi_pni_anal(mdData?.pni) || "-",
@@ -7965,8 +7915,7 @@
                             "Age at Event": ieData?.ag_ms || "-",
                             "Multiple Primary Sites": decode_mps_gast(ieData?.mps) || "-",
                             "Multiple Primary Sites (Present)": ieData?.mpsOth || "-",
-                            // Site: decode_site_anal(ieData?.site) || "-",
-                            // "Site (Other)": ieData?.siteOth || "-",
+
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -8043,7 +7992,7 @@
                             "PDL-1": mdData?.pdl1 || "-",
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
-                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
 
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
@@ -8052,8 +8001,7 @@
                             "Macroscopic Evaluation of Mesorectum (Other)": mdData?.memOth || "-",
                             "Tumor Extent Colorectal": decode_tec_anal(mdData?.tec) || "-",
                             "Tumor Extent Colorectal (Other)": mdData?.tecOth || "-",
-                            // "Tumor Extent Anal": decode_tea_anal(mdData?.tea) || "-",
-                            // "Tumor Extent Anal (Other)": mdData?.teaOth || "-",
+
                             "Sub-mucosal Invasion": decode_submI_anal(mdData?.submI) || "-",
                             "Depth of Sub-mucosal Invasion": mdData?.dSubI || "-",
                             "Extent of Sub-mucosal Invasion": mdData?.eSubI || "-",
@@ -8063,8 +8011,7 @@
                             "Other Subtype": mdData?.pstOt || "-",
                             Grade: decodeGrade_anal(mdData?.gd) || "-",
                             "Grade (Other)": mdData?.gdOth || "-",
-                            // "Tumor Extent Colorectal ": decode_tec1_anal(mdData?.tec1) || "-",
-                            // "Tumor Extent Colorectal (Other) ": mdData?.tec1Oth || "-",
+
                             "Sub-mucosal Invasion ": decode_submI1_anal(mdData?.submI1) || "-",
                             "Depth of Sub-mucosal Invasion ": decode_dSubMI_anal(mdData?.dSubMI) || "-",
                             "Depth of Sub-mucosal Invasion (Other)": mdData?.dSubMIOth || "-",
@@ -8072,8 +8019,7 @@
                             "Extent of Sub-mucosal Invasion (Note E) (Other)": mdData?.eSubMIEOth || "-",
                             LVI: decode_lviColon(mdData?.lviColo) || "-",
                             "LVI (Other)": mdData?.lviColoOth || "-",
-                            // "LVI for anal": decode_lvi_pni_anal(mdData?.lvi) || "-",
-                            // "LVI for anal (Other)": mdData?.lviOth || "-",
+
                             PNI: decode_lvi_pni_anal(mdData?.pni) || "-",
                             "PNI (Other)": mdData?.pniOth || "-",
                             "Tumor Budding Score": decode_tBS_anal(mdData?.tBS) || "-",
@@ -8090,17 +8036,7 @@
                             "Specimen Margin(s) Involved by Invasive Tumor (Other)": mdData?.sMSITOth || "-",
                             "Margin Status for Non-Invasive Tumor": decode_mststNIT_anal(mdData?.mststNIT) || "-",
                             "Margin Status for Non-Invasive Tumor (Other)": mdData?.mststNITOth || "-",
-                            // "Specimen Margin Status for Invasive Tumor": decode_smstsN_anal(mdData?.smstsN) || "-",
-                            // "Closest Margin(s) to Invasive Carcinoma": decode_cMIC1_anal(mdData?.cMIC1) || "-",
-                            // "Closest Margin(s) to Invasive Carcinoma (Other)": mdData?.cMIC1Oth || "-",
-                            // "Distance from Invasive Tumor to Closest Specimen Margin": decode_dITCSM1_anal(row?.OthsefData?.md?.dITCSM1) || "-",
-                            // "Distance from Invasive Tumor to Closest Specimen Margin (Other)": row?.OthsefData?.md?.dITCSM1Oth || "-",
-                            // "Specimen Margin(s) Involved by Invasive Tumor": decode_sMIIT_anal(mdData?.sMIIT) || "-",
-                            // "Specimen Margin(s) Involved by Invasive Tumor (Other)": mdData?.sMIITOth || "-",
-                            // "Margin Status for High-Grade Intraepithelial Neoplasia": decode_mstsHGTN_anal(row?.OthsefData?.md?.mstsHGTN) || "-",
-                            // "Margin Status for High-Grade Intraepithelial Neoplasia (Other)": row?.OthsefData?.md?.mstsHGTNOth || "-",
-                            // "High-grade intraepithelial neoplasia present at margin": decode_hGINPM_anal(row?.OthsefData?.md?.hGINPM) || "-",
-                            // "High-grade intraepithelial neoplasia present at margin (Other)": row?.OthsefData?.md?.hGINPMOth || "-",
+
                             pTNM: mdData?.ptnm || "-",
                             "Regional Lymph Node Status": rlnS_hene(mdData?.rlnsts) || "-",
                             "Number Of Nodes Tested": mdData?.nnt || "-",
@@ -8190,8 +8126,7 @@
                             "Age at Event": ieData?.ag_ms || "-",
                             "Multiple Primary Sites": decode_mps_gast(ieData?.mps) || "-",
                             "Multiple Primary Sites (Present)": ieData?.mpsOth || "-",
-                            // Site: decode_site_anal(ieData?.site) || "-",
-                            // "Site (Other)": ieData?.siteOth || "-",
+
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -8224,7 +8159,7 @@
                             "NACT Drug Cycles": ieData?.nactdc || "-",
                             "NACT date of last cycle": ieData?.nactdlc || "-",
                             NART: decodeProcedureType(ieData?.nart) || "-",
-                            // "NART Drug Cycle": ieData?.nartc || "-",
+
                             "Dosage & Fractions ": ieData?.nartdc || "-",
                             Techniquecycle: ieData?.narttc || "-",
                             "RT date of last cycle": ieData?.nartdcc || "-",
@@ -8273,7 +8208,7 @@
                             "PDL-1": mdData?.pdl1 || "-",
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
-                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
 
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
@@ -8282,8 +8217,7 @@
                             "Macroscopic Evaluation of Mesorectum (Other)": mdData?.memOth || "-",
                             "Tumor Extent Colorectal": decode_tec_anal(mdData?.tec) || "-",
                             "Tumor Extent Colorectal (Other)": mdData?.tecOth || "-",
-                            // "Tumor Extent Anal": decode_tea_anal(mdData?.tea) || "-",
-                            // "Tumor Extent Anal (Other)": mdData?.teaOth || "-",
+
                             "Sub-mucosal Invasion": decode_submI_anal(mdData?.submI) || "-",
                             "Depth of Sub-mucosal Invasion": mdData?.dSubI || "-",
                             "Extent of Sub-mucosal Invasion": mdData?.eSubI || "-",
@@ -8293,8 +8227,7 @@
                             "Other Subtype": mdData?.pstOt || "-",
                             Grade: decodeGrade_anal(mdData?.gd) || "-",
                             "Grade (Other)": mdData?.gdOth || "-",
-                            // "Tumor Extent Colorectal ": decode_tec1_anal(mdData?.tec1) || "-",
-                            // "Tumor Extent Colorectal (Other) ": mdData?.tec1Oth || "-",
+
                             "Sub-mucosal Invasion ": decode_submI1_anal(mdData?.submI1) || "-",
                             "Depth of Sub-mucosal Invasion ": decode_dSubMI_anal(mdData?.dSubMI) || "-",
                             "Depth of Sub-mucosal Invasion (Other)": mdData?.dSubMIOth || "-",
@@ -8302,8 +8235,7 @@
                             "Extent of Sub-mucosal Invasion (Note E) (Other)": mdData?.eSubMIEOth || "-",
                             LVI: decode_lviColon(mdData?.lviColo) || "-",
                             "LVI (Other)": mdData?.lviColoOth || "-",
-                            // "LVI for anal": decode_lvi_pni_anal(mdData?.lvi) || "-",
-                            // "LVI for anal (Other)": mdData?.lviOth || "-",
+
                             PNI: decode_lvi_pni_anal(mdData?.pni) || "-",
                             "PNI (Other)": mdData?.pniOth || "-",
                             "Tumor Budding Score": decode_tBS_anal(mdData?.tBS) || "-",
@@ -8320,17 +8252,7 @@
                             "Specimen Margin(s) Involved by Invasive Tumor (Other)": mdData?.sMSITOth || "-",
                             "Margin Status for Non-Invasive Tumor": decode_mststNIT_anal(mdData?.mststNIT) || "-",
                             "Margin Status for Non-Invasive Tumor (Other)": mdData?.mststNITOth || "-",
-                            // "Specimen Margin Status for Invasive Tumor": decode_smstsN_anal(mdData?.smstsN) || "-",
-                            // "Closest Margin(s) to Invasive Carcinoma": decode_cMIC1_anal(mdData?.cMIC1) || "-",
-                            // "Closest Margin(s) to Invasive Carcinoma (Other)": mdData?.cMIC1Oth || "-",
-                            // "Distance from Invasive Tumor to Closest Specimen Margin": decode_dITCSM1_anal(row?.OthsefData?.md?.dITCSM1) || "-",
-                            // "Distance from Invasive Tumor to Closest Specimen Margin (Other)": row?.OthsefData?.md?.dITCSM1Oth || "-",
-                            // "Specimen Margin(s) Involved by Invasive Tumor": decode_sMIIT_anal(mdData?.sMIIT) || "-",
-                            // "Specimen Margin(s) Involved by Invasive Tumor (Other)": mdData?.sMIITOth || "-",
-                            // "Margin Status for High-Grade Intraepithelial Neoplasia": decode_mstsHGTN_anal(row?.OthsefData?.md?.mstsHGTN) || "-",
-                            // "Margin Status for High-Grade Intraepithelial Neoplasia (Other)": row?.OthsefData?.md?.mstsHGTNOth || "-",
-                            // "High-grade intraepithelial neoplasia present at margin": decode_hGINPM_anal(row?.OthsefData?.md?.hGINPM) || "-",
-                            // "High-grade intraepithelial neoplasia present at margin (Other)": row?.OthsefData?.md?.hGINPMOth || "-",
+
                             pTNM: mdData?.ptnm || "-",
                             "Regional Lymph Node Status": rlnS_hene(mdData?.rlnsts) || "-",
                             "Number Of Nodes Tested": mdData?.nnt || "-",
@@ -8420,8 +8342,7 @@
                             "Age at Event": ieData?.ag_ms || "-",
                             "Multiple Primary Sites": decode_mps_gast(ieData?.mps) || "-",
                             "Multiple Primary Sites (Present)": ieData?.mpsOth || "-",
-                            // Site: decode_site_anal(ieData?.site) || "-",
-                            // "Site (Other)": ieData?.siteOth || "-",
+
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -8497,15 +8418,14 @@
                             "PDL-1": mdData?.pdl1 || "-",
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
-                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
 
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
                             "Macroscopic Evaluation of Mesorectum": decode_mem_anal(mdData?.mem) || "-",
                             "Macroscopic Evaluation of Mesorectum (Other)": mdData?.memOth || "-",
-                            // "Tumor Extent Colorectal": decode_tec_anal(mdData?.tec) || "-",
-                            // "Tumor Extent Colorectal (Other)": mdData?.tecOth || "-",
+
                             "Tumor Extent Anal": decode_tea_anal(mdData?.tea) || "-",
                             "Tumor Extent Anal (Other)": mdData?.teaOth || "-",
                             "Sub-mucosal Invasion": decode_submI_anal(mdData?.submI) || "-",
@@ -8517,15 +8437,13 @@
                             "Other Subtype": mdData?.pstOt || "-",
                             Grade: decodeGrade_anal(mdData?.gd) || "-",
                             "Grade (Other)": mdData?.gdOth || "-",
-                            // "Tumor Extent Colorectal ": decode_tec1_anal(mdData?.tec1) || "-",
-                            // "Tumor Extent Colorectal (Other) ": mdData?.tec1Oth || "-",
+
                             "Sub-mucosal Invasion ": decode_submI1_anal(mdData?.submI1) || "-",
                             "Depth of Sub-mucosal Invasion ": decode_dSubMI_anal(mdData?.dSubMI) || "-",
                             "Depth of Sub-mucosal Invasion (Other)": mdData?.dSubMIOth || "-",
                             "Extent of Sub-mucosal Invasion (Note E)": decode_eSubI_anal(mdData?.eSubMIE) || "-",
                             "Extent of Sub-mucosal Invasion (Note E) (Other)": mdData?.eSubMIEOth || "-",
-                            // "LVI For colon only": decode_lviColon(mdData?.lviColo) || "-",
-                            // "LVI For colon only (Other)": mdData?.lviColoOth || "-",
+
                             LVI: decode_lvi_pni_anal(mdData?.lvi) || "-",
                             "LVI (Other)": mdData?.lviOth || "-",
                             PNI: decode_lvi_pni_anal(mdData?.pni) || "-",
@@ -8536,15 +8454,7 @@
                             "Type of Polyp in which Invasive Carcinoma Arose (Other)": mdData?.typICAOth || "-",
                             "Specimen Margin Status for Invasive Tumor": decode_sMStsIT_anal(mdData?.sMStsIT) || "-",
                             "Specimen Margin Status for Invasive Tumor (Other)": mdData?.sMStsITOth || "-",
-                            // "Closest Margin(s) to Invasive Carcinoma": decode_cMIC_anal(mdData?.cMIC) || "-",
-                            // "Closest Margin(s) to Invasive Carcinoma (Other)": mdData?.cMICOth || "-",
-                            // "Distance from Invasive Tumor to Closest Specimen Margin": decode_dITCSM_anal(row?.OthsefData?.md?.dITCSM) || "-",
-                            // "Distance from Invasive Tumor to Closest Specimen Margin (Other)": row?.OthsefData?.md?.dITCSMOth || "-",
-                            // "Specimen Margin(s) Involved by Invasive Tumor": decode_sMSIT_anal(mdData?.sMSIT) || "-",
-                            // "Specimen Margin(s) Involved by Invasive Tumor (Other)": mdData?.sMSITOth || "-",
-                            // "Margin Status for Non-Invasive Tumor": decode_mststNIT_anal(mdData?.mststNIT) || "-",
-                            // "Margin Status for Non-Invasive Tumor (Other)": mdData?.mststNITOth || "-",
-                            // "Specimen Margin Status for Invasive Tumor": decode_smstsN_anal(mdData?.smstsN) || "-",
+
                             "Closest Margin(s) to Invasive Carcinoma": decode_cMIC1_anal(mdData?.cMIC1) || "-",
                             "Closest Margin(s) to Invasive Carcinoma (Other)": mdData?.cMIC1Oth || "-",
                             "Distance from Invasive Tumor to Closest Specimen Margin": decode_dITCSM1_anal(mdData?.dITCSM1) || "-",
@@ -8905,7 +8815,7 @@
                             "PDL-1": mdData?.pdl1 || "-",
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
-                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
 
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
@@ -9064,7 +8974,7 @@
                             "NACT Drug Cycles": ieData?.nactdc || "-",
                             "NACT date of last cycle": ieData?.nactdlc || "-",
                             NART: decodeProcedureType(ieData?.nart) || "-",
-                            // "NART Drug Cycle": ieData?.nartc || "-",
+
                             "Dosage & Fractions ": ieData?.nartdc || "-",
                             Techniquecycle: ieData?.narttc || "-",
                             "RT date of last cycle": ieData?.nartdcc || "-",
@@ -9090,7 +9000,7 @@
                             "Data Entry By": ieData?.sef_ub || "-",
                             "Head & Neck location": ttyp_hene(mdData?.ttyp) || "-",
                             "Tumor Site": tst_hene(mdData?.tst) || "-",
-                            // "Tumor Site (Other)": mdData?.tstOth || "-",
+
                             "Tumor Subsite": tsub_hene(mdData?.tst, mdData?.tsub, "data") || "-",
                             "Tumor Subsite (Other)": tsub_hene(mdData?.tst, mdData?.tsub, "other") || "-",
                             "HPV status": hpv_hene(mdData?.hpv),
@@ -9299,7 +9209,7 @@
                             "NACT Drug Cycles": ieData?.nactdc || "-",
                             "NACT date of last cycle": ieData?.nactdlc || "-",
                             NART: decodeProcedureType(ieData?.nart) || "-",
-                            // "NART Drug Cycle": ieData?.nartc || "-",
+
                             "Dosage & Fractions": ieData?.nartdc || "-",
                             Techniquecycle: ieData?.narttc || "-",
                             "RT date of last cycle": ieData?.nartdcc || "-",
@@ -9658,7 +9568,7 @@
                             "Denovo Event": decodeProcedureType(ieData?.dm) || "-",
                             "Age at Event": ieData?.ag_ms || "-",
                             Site: ieData?.site || "-",
-                            // "Receptor status post event": ieData?.rcpt || "-",
+
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -9780,7 +9690,7 @@
                             "Surgery HPE number": mdData?.surHpe || "-",
                             Biopsy_date: mdData?.bish || "-",
                             Surgery_date: mdData?.surD || "-",
-                            // "Mutation report available Y/N": decodeProcedureType(mdData?.mra) || "-",
+
                             Biopsy_site: mdData?.bioS || "-",
                             Biopsy_diagnosis: mdData?.bioD || "-",
                             "FIGO stage 2021": mdData?.as || "-",
@@ -9829,8 +9739,7 @@
                             "CA 125 Levels U/Ml post NACT": ovfData?.caP || "-",
                             "CA 125 Levels U/Ml ON FOLLOW UP": ovfData?.caFU || "-",
                             "CA 125 Levels U/Ml Other": ovfData?.caO || "-",
-                            // IHC: ovfData?.ihc || "-",
-                            // Ki67: ovfData?.k67 || "-",
+
                             "PET CT SUV Max": ovfData?.pcsm || "-",
                             "PET CT Volume": ovfData?.pcvm || "-",
                             "OV Specific form updated by": ovfData?.ovfu || "-",
