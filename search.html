@@ -201,6 +201,7 @@
                                     <option value="ovry">Ovarian Cancer</option>
                                     <option value="lung">Lung Cancer</option>
                                     <option value="gast">Gastric Cancer</option>
+                                    <option value="rect">Rectal Cancer</option>
                                 </select>
                             </div>
                         </form>
@@ -5039,6 +5040,7 @@
                     hene: "Head and Neck Cancer",
                     lung: "Lung Cancer",
                     colo: "Colorectal Cancer",
+                    rect: "Rectal Cancer",
                     anal: "Anal Cancer",
                     esph: "Esophagus Cancer",
                     gast: "Gastric Cancer",
@@ -8139,7 +8141,7 @@
                     if (cancerType === "rect") {
                         const ieData = row?.sefData?.ie;
                         const mdData = row?.sefData?.md;
-                        const cofData = row?.sefData?.cof;
+                        const rcfData = row?.sefData?.rcf;
                         const ftgGrid = row?.ftgGrid;
                         const fngGrid = row?.fngGrid;
                         const rltGrid = row?.rltGrid;
@@ -8329,13 +8331,13 @@
                             "Is paraffin Block Available ": decodeProcedureType(mdData?.ipba) || "-",
                             "Paraffin Block Number": mdData?.ipbainfo || "-",
                             "Metadata updated by": mdData?.mdu || "-",
-                            "MSI IHC": cofData?.msiIHC || "-",
-                            "Other markers": cofData?.othM || "-",
-                            "PET CT SUV Max": cofData?.pcsm || "-",
-                            "PET CT Volume": cofData?.pcvm || "-",
-                            "Multiple Polyps": decodeProcedureType(cofData?.mulP) || "-",
-                            "Multiple Polyps description": cofData?.mulPD || "-",
-                            "RC Specific form updated by": cofData?.cofu || "-",
+                            "MSI IHC": rcfData?.msiIHC || "-",
+                            "Other markers": rcfData?.othM || "-",
+                            "PET CT SUV Max": rcfData?.pcsm || "-",
+                            "PET CT Volume": rcfData?.pcvm || "-",
+                            "Multiple Polyps": decodeProcedureType(rcfData?.mulP) || "-",
+                            "Multiple Polyps description": rcfData?.mulPD || "-",
+                            "RC Specific form updated by": rcfData?.rcfu || "-",
                             "follow Up Time": formatTimestamp(Math.floor(fwData?.timestamp) / 1000) || "-",
                             "Last Followup status": decodeFollowUpType(fwData_fwlastTimestamp?.lfs) || "-",
                             "Other reason": fwData_fwlastTimestamp?.othrs || "-",

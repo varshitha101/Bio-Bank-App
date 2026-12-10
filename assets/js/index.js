@@ -5824,7 +5824,7 @@ function validateForm3() {
                 pcvm: document.getElementById("pcvm_rect")?.value || "",
                 mulP: document.querySelector('input[name="mulPRadio_rect"]:checked')?.value || "",
                 mulPD: document.getElementById("mulP_desc_rect")?.value || "",
-                cofu: user,
+                rcfu: user,
             },
         };
         return form3Data;
@@ -6140,6 +6140,7 @@ function getFormattedData(data, cancer_type) {
         hene: "henef",
         lung: "luf",
         colo: "cof",
+        rect: "rcf",
         anal: "anf",
         gast: "gtf",
         esph: "etf",
@@ -12166,7 +12167,7 @@ function fillBrfForm_rect(brfData) {
         document.getElementById("pcvm_rect").value = brfData.pcvm || "";
         document.querySelector(`input[name='mulPRadio_rect'][value='${brfData?.mulP}']`).checked = true || "";
         if (brfData.mulP) document.getElementById("mulP_desc_rect").value = brfData.mulPD || "";
-        document.getElementById("brfdataEB_rect").value = brfData.cofu || "";
+        document.getElementById("brfdataEB_rect").value = brfData.rcfu || "";
     } catch (e) {
         console.error("Error in filling brf radio buttons:", e);
     }
@@ -13736,6 +13737,8 @@ function getCancerType(ct) {
             return "Lung Cancer";
         case "colo":
             return "Colorectal Cancer";
+        case "rect":
+            return "Rectal Cancer";
         case "esph":
             return "Esophageal Cancer";
         case "anal":
@@ -13794,7 +13797,7 @@ function fetchPendingEntries() {
                         const ct = patient.ct;
                         const differenceInMinutes = (currentTime - timestamp) / (60 * 1000);
                         const histResult =
-                            ct === "brst" || ct === "endm" || ct === "colo" || ct === "anal" || ct === "esph"
+                            ct === "brst" || ct === "endm" || ct === "colo" || ct === "rect" || ct === "anal" || ct === "esph"
                                 ? dataEntry?.md?.pst === ""
                                 : ct === "ceix" || ct === "ovry"
                                   ? !dataEntry?.md?.hasOwnProperty("pst")
@@ -13993,7 +13996,6 @@ function fetchPendingEntries() {
 }
 
 function viewPendingForm(cancer_type, bioBankId, seq, timestampKey) {
-    const bioId = bioBankId?.slice(0, 2);
     if (window.patientData[cancer_type]?.[bioBankId]) {
         handlePendingForm(cancer_type, bioBankId, seq, timestampKey);
     } else {

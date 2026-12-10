@@ -26423,6 +26423,8 @@
                     prefix = "AN"; // force AN for anal
                 } else if (ct === "colo") {
                     prefix = "CO"; // force CO for colon
+                } else if (ct === "rect") {
+                    prefix = "RC"; // force RC for rectum
                 } else if (ct === "esph") {
                     prefix = "EP"; // force EP for esophagus
                 } else if (ct === "gast") {
@@ -26637,7 +26639,7 @@
                     }
                 }
 
-                const surgeonTypes = ["brst", "ceix", "ovry", "endm", "hene", "lung", "colo", "anal", "gast", "esph"];
+                const surgeonTypes = ["brst", "ceix", "ovry", "endm", "hene", "lung", "colo", "rect", "anal", "gast", "esph"];
 
                 // Initialize all surgeon fields
                 surgeonTypes.forEach(doctor_surgeon);
@@ -37970,6 +37972,7 @@
                                             lung: lastTimestampData.luf,
                                             anal: lastTimestampData.anf,
                                             colo: lastTimestampData.cof,
+                                            rect: lastTimestampData.rcf,
                                             gast: lastTimestampData.gtf,
                                             esph: lastTimestampData.etf,
                                         };
@@ -39934,6 +39937,7 @@
                                             lung: lastTimestampData.luf,
                                             anal: lastTimestampData.anf,
                                             colo: lastTimestampData.cof,
+                                            rect: lastTimestampData.rcf,
                                             gast: lastTimestampData.gtf,
                                             esph: lastTimestampData.etf,
                                         };
