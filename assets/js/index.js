@@ -2165,6 +2165,7 @@ function dateValidation(cancer_type) {
             anal: "_anal",
             gast: "_gast",
             colo: "_colo",
+            rect: "_rect",
             esph: "_esph",
         };
 
@@ -2527,6 +2528,22 @@ function validateForm1() {
                 { field: document.querySelector('input[name="rltSample_colo"]:checked'), name: "RLT Sample" },
                 { field: document.querySelector('input[name="pcbSample_colo"]:checked'), name: "PC Sample" },
                 { field: document.querySelector('input[name="processedRadio_colo"]:checked'), name: "All samples Received Together?" },
+            ];
+        } else if (cancer_type === "rect") {
+            requiredFields = [
+                { field: document.getElementById("mrnNo"), name: "MRN Number" },
+                { field: document.getElementById("bioBankId"), name: "Bio Bank ID" },
+                { field: document.getElementById("cancer_type"), name: "Cancer Type" },
+                { field: document.getElementById("patAge_rect"), name: "Age" },
+                { field: document.querySelector('input[name="customRadio_rect"]:checked'), name: "Gender" },
+                { field: document.querySelector('input[name="customProcedure_rect"]:checked'), name: "Procedure Types" },
+                { field: document.querySelector('input[name="MetastasisSample_rect"]:checked'), name: "Metastasis Sample" },
+                { field: document.querySelector('input[name="bloodSample_rect"]:checked'), name: "Blood Sample" },
+                { field: document.querySelector('input[name="specimenSample_rect"]:checked'), name: "Specimen Sample" },
+                { field: document.querySelector('input[name="otherSample_rect"]:checked'), name: "Other Sample" },
+                { field: document.querySelector('input[name="rltSample_rect"]:checked'), name: "RLT Sample" },
+                { field: document.querySelector('input[name="pcbSample_rect"]:checked'), name: "PC Sample" },
+                { field: document.querySelector('input[name="processedRadio_rect"]:checked'), name: "All samples Received Together?" },
             ];
         } else if (cancer_type === "anal") {
             requiredFields = [
@@ -3438,6 +3455,111 @@ function validateForm1() {
 
                 return form1Data;
             });
+        } else if (cancer_type === "rect") {
+            let proType = "";
+            const procType = document.querySelector('input[name="customProcedure_rect"]:checked').value;
+            const metaType = document.querySelector('input[name="MetastasisSample_rect"]:checked').value;
+
+            if (procType === "b" && metaType === "false") {
+                proType = "Bx";
+            } else if (procType === "b" && metaType === "true") {
+                proType = "MBx";
+            } else if (procType === "r" && metaType === "false") {
+                proType = "Sx";
+            } else if (procType === "r" && metaType === "true") {
+                proType = "MSx";
+            }
+
+            return Promise.all([
+                gridData("PlasmagridNo_rect", "bn/RC/bb"),
+                gridData("SerumgridNo_rect", "bn/RC/bb"),
+                gridData("bufferCoatgridNo_rect", "bn/RC/bb"),
+                gridData("OSgridNo_rect", "bn/RC/bb"),
+                gridData("ftgrid_rect", "bn/RC/sb"),
+                gridData("fngrid_rect", "bn/RC/sb"),
+                gridData("rltSgridNo_rect", "bn/RC/rlt"),
+                gridData("pcSgridNo_rect", "bn/RC/pcb"),
+                getDateAndTime("sampleReceivedDate_rect", "sampleReceivedTime_rect"),
+                getDateAndTime("sampleProcessedDate_rect", "sampleProcessedTime_rect"),
+                getDateAndTime("bloodSampleReceivedDate_rect", "bloodSampleReceivedTime_rect"),
+                getDateAndTime("bloodSampleProcessedDate_rect", "bloodSampleProcessedTime_rect"),
+                getDateAndTime("SpecimenSampleReceivedDate_rect", "SpecimenSampleReceivedTime_rect"),
+                getDateAndTime("SpecimenSampleProcessedDate_rect", "SpecimenSampleProcessedTime_rect"),
+                getDateAndTime("OtherSampleReceivedDate_rect", "OtherSampleReceivedTime_rect"),
+                getDateAndTime("OtherSampleProcessedDate_rect", "OtherSampleProcessedTime_rect"),
+                getDateAndTime("RLTSampleReceivedDate_rect", "RLTSampleReceivedTime_rect"),
+                getDateAndTime("RLTSampleProcessedDate_rect", "RLTSampleProcessedTime_rect"),
+                getDateAndTime("PCSampleReceivedDate_rect", "PCSampleReceivedTime_rect"),
+                getDateAndTime("PCSampleProcessedDate_rect", "PCSampleProcessedTime_rect"),
+            ]).then(([plasmagrid, Serumgrid, buffyCoatgrid, otherSgrid, ftSgrid, fnSgrid, rltSgrid, pcSgrid, aRtimestamp, aPtimestamp, bRtimestamp, bPtimestamp, sRtimestamp, sPtimestamp, oRtimestamp, oPtimestamp, rRtimestamp, rPtimestamp, pRtimestamp, pPtimestamp]) => {
+                const form1Data = {
+                    ie: {
+                        cnst: document.querySelector('input[name="customConsent"]:checked')?.value || "",
+                        ct: document.getElementById("cancer_type").value,
+                        ag: document.getElementById("patAge_rect").value,
+                        sx: document.querySelector('input[name="customRadio_rect"]:checked').value,
+                        tpr: document.querySelector('input[name="customProcedure_rect"]:checked').value,
+                        dpr: document.getElementById("procedureDetail_rect").value,
+                        srn: document.getElementById("surgeonName_rect").value,
+                        srnOth: document.getElementById("otherDr_rect").value || "",
+                        mts: document.querySelector('input[name="MetastasisSample_rect"]:checked').value,
+                        es: document.getElementById("eventSelection_rect").value,
+                        mspt: proType,
+                        dm: document.querySelector('input[name="denovo_rect"]:checked')?.value || "",
+                        ag_ms: document.getElementById("mpt_age_rect").value || "",
+                        mps: document.querySelector('input[name="mps_rect"]:checked')?.value || "",
+                        mpsOth: document.getElementById("mps_op2_Oth_rect").value || "",
+                        // site: document.getElementById("mpt_site_rect").value || "",
+                        // siteOth: document.getElementById("mpt_site_Oth_rect").value || "",
+                        ss: document.querySelector('input[name="specimenSample_rect"]:checked').value,
+                        nft: document.getElementById("ft_tubes_rect").value,
+                        ftg: ftSgrid,
+                        nfn: document.getElementById("fn_tubes_rect").value,
+                        fng: fnSgrid,
+                        bs: document.querySelector('input[name="bloodSample_rect"]:checked').value,
+                        bpg: plasmagrid,
+                        bsg: Serumgrid,
+                        bbcg: buffyCoatgrid,
+                        osmp: document.querySelector('input[name="otherSample_rect"]:checked').value,
+                        osg: otherSgrid,
+                        osdsc: document.getElementById("otSampleDesc_rect").value,
+                        rltS: document.querySelector('input[name="rltSample_rect"]:checked').value,
+                        rlt: rltSgrid,
+                        pcS: document.querySelector('input[name="pcbSample_rect"]:checked').value,
+                        pssvl: document.querySelector('input[name="pcbV_rect"]:checked')?.value || "",
+                        pc: pcSgrid,
+                        iss: document.querySelector('input[name="IschemicRadio_rect"]:checked')?.value || "",
+                        nact: document.querySelector('input[name="NACT_rect"]:checked')?.value || "",
+                        nactEff: document.getElementById("nactEff_rect")?.value || "",
+                        nactEffOth: document.getElementById("nactEff_Oth_rect")?.value || "",
+                        nactdc: document.getElementById("NACT_cycle_rect").value || "",
+
+                        nactdlc: document.getElementById("NACT_cycle_D_rect").value || "",
+                        prb: document.getElementById("processedBy_rect").value,
+                        scpt: document.querySelector('input[name="processedRadio_rect"]:checked')?.value || "",
+                        srt: aRtimestamp, // These will now either be valid timestamps or null
+                        spt: aPtimestamp,
+                        brt: bRtimestamp,
+                        bpt: bPtimestamp,
+                        sprt: sRtimestamp,
+                        sppt: sPtimestamp,
+                        osrt: oRtimestamp,
+                        ospt: oPtimestamp,
+                        rsrt: rRtimestamp,
+                        rspt: rPtimestamp,
+                        psrt: pRtimestamp,
+                        pspt: pPtimestamp,
+                        bspb: document.getElementById("BprocessedBy_rect").value,
+                        sspb: document.getElementById("SprocessedBy_rect").value,
+                        ospb: document.getElementById("OprocessedBy_rect").value,
+                        rltpb: document.getElementById("RLTprocessedBy_rect").value,
+                        psspb: document.getElementById("PCprocessedBy_rect").value,
+                        sef_ub: user,
+                    },
+                };
+
+                return form1Data;
+            });
         } else if (cancer_type === "esph") {
             let proType = "";
             const procType = document.querySelector('input[name="customProcedure_esph"]:checked').value;
@@ -3665,6 +3787,7 @@ function validateForm2() {
             if (ct === "lung") return { p1: "tumorSizeL_lung", p2: "tumorSizeW_lung", p3: "tumorSizeH_lung" };
             if (ct === "anal") return { p1: "tumorSizeL_anal", p2: "tumorSizeW_anal", p3: "tumorSizeH_anal" };
             if (ct === "colo") return { p1: "tumorSizeL_colo", p2: "tumorSizeW_colo", p3: "tumorSizeH_colo" };
+            if (ct === "rect") return { p1: "tumorSizeL_rect", p2: "tumorSizeW_rect", p3: "tumorSizeH_rect" };
             if (ct === "gast") return { p1: "tumorSizeL_gast", p2: "tumorSizeW_gast", p3: "tumorSizeH_gast" };
             if (ct === "esph") return { p1: "tumorSizeL_esph", p2: "tumorSizeW_esph", p3: "tumorSizeH_esph" };
         }
@@ -3706,6 +3829,7 @@ function validateForm2() {
             if (ct === "hene") return { p1: "cvSym_hene", p2: "cmd_hene" };
             if (ct === "lung") return { p1: "cvSym_lung", p2: "cmd_lung" };
             if (ct === "colo") return { p1: "cvSym_colo", p2: "cmd_colo" };
+            if (ct === "rect") return { p1: "cvSym_rect", p2: "cmd_rect" };
             if (ct === "anal") return { p1: "cvSym_anal", p2: "cmd_anal" };
             if (ct === "gast") return { p1: "cvSym_gast", p2: "cmd_gast" };
             if (ct === "esph") return { p1: "cvSym_esph", p2: "cmd_esph" };
@@ -5039,6 +5163,184 @@ function validateForm2() {
             },
         };
         return form2Data;
+    } else if (cancer_type === "rect") {
+        const tumorSize = getTumorSize(cancer_type);
+        const medResults = getCVSYM(cancer_type);
+        const cMIC = document.querySelector('input[name="cMIC_op1_rect"]:checked')?.value || "";
+        let cmICOth = "";
+        if (cMIC === "op1") cmICOth = document.getElementById("cMIC_op1_op1_text_rect")?.value || "";
+        if (cMIC === "op2") cmICOth = document.getElementById("cMIC_op1_op2_text_rect")?.value || "";
+        if (cMIC === "op3") cmICOth = document.getElementById("cMIC_op1_op3_text_rect")?.value || "";
+        if (cMIC === "op4") cmICOth = document.getElementById("cMIC_op1_op4_text_rect")?.value || "";
+        if (cMIC === "op5") cmICOth = document.getElementById("cMIC_op1_op5_text_rect")?.value || "";
+        if (cMIC === "op6") cmICOth = document.getElementById("cMIC_op1_op6_text_rect")?.value || "";
+        if (cMIC === "op7") cmICOth = document.getElementById("cMIC_op1_op7_text_rect")?.value || "";
+        if (cMIC === "op8") cmICOth = document.getElementById("cMIC_op1_op8_text_rect")?.value || "";
+        const dITCSM = document.querySelector('input[name="dITCSM_op1_rect"]:checked')?.value || "";
+        let dITCSMOth = "";
+        if (dITCSM === "op1") dITCSMOth = document.getElementById("dITCSM_op1_op1_text_rect")?.value || "";
+        if (dITCSM === "op2") dITCSMOth = document.getElementById("dITCSM_op1_op2_text_rect")?.value || "";
+        if (dITCSM === "op4") dITCSMOth = document.getElementById("dITCSM_op1_op4_text_rect")?.value || "";
+        if (dITCSM === "op5") dITCSMOth = document.getElementById("dITCSM_op1_op5_text_rect")?.value || "";
+        if (dITCSM === "op8") dITCSMOth = document.getElementById("dITCSM_op1_op8_text_rect")?.value || "";
+        if (dITCSM === "op9") dITCSMOth = document.getElementById("dITCSM_op1_op9_text_rect")?.value || "";
+        const sMSIT = document.querySelector('input[name="sMSIT_rect"]:checked')?.value || "";
+        let sMSITOth = "";
+        if (sMSIT === "op1") sMSITOth = document.getElementById("sMSIT_op2_op1_text_rect")?.value || "";
+        if (sMSIT === "op2") sMSITOth = document.getElementById("sMSIT_op2_op2_text_rect")?.value || "";
+        if (sMSIT === "op3") sMSITOth = document.getElementById("sMSIT_op2_op3_text_rect")?.value || "";
+        if (sMSIT === "op4") sMSITOth = document.getElementById("sMSIT_op2_op4_text_rect")?.value || "";
+        if (sMSIT === "op5") sMSITOth = document.getElementById("sMSIT_op2_op5_text_rect")?.value || "";
+        if (sMSIT === "op6") sMSITOth = document.getElementById("sMSIT_op2_op6_text_rect")?.value || "";
+        if (sMSIT === "op7") sMSITOth = document.getElementById("sMSIT_op2_op7_text_rect")?.value || "";
+        if (sMSIT === "op8") sMSITOth = document.getElementById("sMSIT_op2_op8_text_rect")?.value || "";
+
+        // const cMIC1 = document.querySelector('input[name="cMIC1_op1_rect"]:checked')?.value || "";
+        // let cMIC1Oth = "";
+        // if (cMIC1 === "op1") cMIC1Oth = document.getElementById("cMIC1_op1_op1_text_rect")?.value || "";
+        // if (cMIC1 === "op2") cMIC1Oth = document.getElementById("cMIC1_op1_op2_text_rect")?.value || "";
+        // if (cMIC1 === "op3") cMIC1Oth = document.getElementById("cMIC1_op1_op3_text_rect")?.value || "";
+        // if (cMIC1 === "op4") cMIC1Oth = document.getElementById("cMIC1_op1_op4_text_rect")?.value || "";
+        // if (cMIC1 === "op5") cMIC1Oth = document.getElementById("cMIC1_op1_op5_text_rect")?.value || "";
+
+        // const dITCSM1 = document.querySelector('input[name="dITCSM1_op1_rect"]:checked')?.value || "";
+        // let dITCSM1Oth = "";
+        // if (dITCSM1 === "op1") dITCSM1Oth = document.getElementById("dITCSM1_op1_op1_text_rect")?.value || "";
+        // if (dITCSM1 === "op2") dITCSM1Oth = document.getElementById("dITCSM1_op1_op2_text_rect")?.value || "";
+        // if (dITCSM1 === "op4") dITCSM1Oth = document.getElementById("dITCSM1_op1_op4_text_rect")?.value || "";
+        // if (dITCSM1 === "op5") dITCSM1Oth = document.getElementById("dITCSM1_op1_op5_text_rect")?.value || "";
+        // if (dITCSM1 === "op8") dITCSM1Oth = document.getElementById("dITCSM1_op1_op8_text_rect")?.value || "";
+        // if (dITCSM1 === "op9") dITCSM1Oth = document.getElementById("dITCSM1_op1_op9_text_rect")?.value || "";
+        // if (dITCSM1 === "op10") dITCSM1Oth = document.getElementById("dITCSM1_op1_op10_text_rect")?.value || "";
+
+        // const sMIIT = document.querySelector('input[name="sMIIT_op1_rect"]:checked')?.value || "";
+        // let sMIITOth = "";
+        // if (sMIIT === "op1") sMIITOth = document.getElementById("sMIIT_op1_op1_text_rect")?.value || "";
+        // if (sMIIT === "op2") sMIITOth = document.getElementById("sMIIT_op1_op2_text_rect")?.value || "";
+        // if (sMIIT === "op3") sMIITOth = document.getElementById("sMIIT_op1_op3_text_rect")?.value || "";
+        // if (sMIIT === "op4") sMIITOth = document.getElementById("sMIIT_op1_op4_text_rect")?.value || "";
+        // if (sMIIT === "op5") sMIITOth = document.getElementById("sMIIT_op1_op5_text_rect")?.value || "";
+        // if (sMIIT === "op6") sMIITOth = document.getElementById("sMIIT_op1_op6_text_rect")?.value || "";
+        // if (sMIIT === "op7") sMIITOth = document.getElementById("sMIIT_op1_op7_text_rect")?.value || "";
+        // if (sMIIT === "op8") sMIITOth = document.getElementById("sMIIT_op1_op8_text_rect")?.value || "";
+        const mmrihc = document.querySelector('input[name="MMRIHC_rect"]:checked')?.value || "";
+
+        const mmrihcL = mmrihc === "los" ? Array.from(document.querySelectorAll('input[name="MMRIHCL_rect"]:checked')).map((el) => el.value) : [];
+
+        const mmrihcLOth = mmrihcL.includes("op1") ? document.getElementById("MMRIHCL_op1_desc_rect")?.value || "" : "";
+        const form2Data = {
+            md: {
+                fhc: document.querySelector('input[name="RadioFHabit_rect"]:checked')?.value || "",
+                fhcr: document.getElementById("familyRelation_rect").value || "",
+                fhct: document.getElementById("familyCancerType_rect").value || "",
+                fh: document.querySelector('input[name="RadioFdHabit_rect"]:checked')?.value || "",
+                hac: document.querySelector('input[name="RadioAlcoholHabit_rect"]:checked')?.value || "",
+                hs: document.querySelector('input[name="RadioSmokeHabit_rect"]:checked')?.value || "",
+                ec: document.querySelector('input[name="ECH_rect"]:checked')?.value || "",
+                cm: medResults,
+                ffqc: document.getElementById("ffQcComments_rect").value || "",
+                ftr: document.getElementById("ffTissueRemarks_rect").value || "",
+                tst: document.getElementById("tumor_rect")?.value || "",
+                tstOth: document.getElementById("tumor_Oth_rect")?.value || "",
+                tsub: document.getElementById("tumorSubSite_rect")?.value || "",
+                tp: document.getElementById("tumorPercentage_rect").value || "",
+                ad: document.getElementById("ageAtDiagnosis_rect").value || "",
+                cs: document.getElementById("clinicalStage_rect")?.value || "",
+                ihcm: document.querySelector('input[name="IHC_rect"]:checked')?.value || "",
+                ihcd: document.getElementById("IHC_Description_rect")?.value || "",
+                pdl1: document.getElementById("pdl1_rect")?.value || "",
+                mmrihc: mmrihc,
+                mmrihcL: mmrihcL,
+                mmrihcLOth: mmrihcLOth,
+                gt: document.querySelector('input[name="GeneticT_rect"]:checked')?.value || "",
+                gtr: document.getElementById("gtr_rect")?.value || "",
+                gtd: document.getElementById("GT_Description_rect")?.value || "",
+                mem: document.getElementById("mem_rect")?.value || "",
+                memOth: document.getElementById("mem_Oth_rect")?.value || "",
+                tec: document.getElementById("tec_rect")?.value || "",
+                tecOth: document.getElementById("tec_Oth_rect")?.value || "",
+                // tea: document.getElementById("tea_rect")?.value || "",
+                // teaOth: document.getElementById("tea_Oth_rect")?.value || "",
+                submI: document.getElementById("submI_rect")?.value || "",
+                dSubI: document.getElementById("dSubI_rect")?.value || "",
+                eSubI: document.getElementById("eSubI_rect")?.value || "",
+                mTP: document.getElementById("mTP_rect")?.value || "",
+                mTPOth: document.getElementById("mTP_Oth_rect")?.value || "",
+                pst: document.getElementById("subtype_rect").value || "",
+                pstOt: document.getElementById("pstOt_rect").value || "",
+                gd: document.getElementById("sampleGrade_rect")?.value || "",
+                gdOth: document.getElementById("sampleGrade_Oth_rect")?.value || "",
+                // tec1: document.getElementById("tec1_rect")?.value || "",
+                // tec1Oth: document.getElementById("tec1_Oth_rect")?.value || "",
+                submI1: document.getElementById("submI1_rect")?.value || "",
+                dSubMI: document.querySelector('input[name="dSubMI_rect"]:checked')?.value || "",
+                dSubMIOth: document.querySelector('input[name="dSubMI_rect"]:checked')?.value
+                    ? document.querySelector('input[name="dSubMI_rect"]:checked')?.value === "op4"
+                        ? document.getElementById("dSubMI_op4_text_rect")?.value
+                        : document.querySelector('input[name="dSubMI_rect"]:checked')?.value === "op5"
+                          ? document.getElementById("dSubMI_op5_text_rect")?.value
+                          : ""
+                    : "",
+                eSubMIE: document.getElementById("eSubMIE_rect")?.value || "",
+                eSubMIEOth: document.getElementById("eSubMI_op4_text_rect")?.value || "",
+                lviColo: document.getElementById("lviColon_rect")?.value || "",
+                lviColoOth: document.getElementById("lviColon_Oth_rect")?.value || "",
+                // lvi: document.querySelector('input[name="LVI_rect"]:checked')?.value || "",
+                // lviOth: document.querySelector('input[name="LVI_rect"]:checked')?.value ? (document.querySelector('input[name="LVI_rect"]:checked')?.value === "op3" ? document.getElementById("lviCannot_Oth_rect")?.value || "" : "") : "",
+                pni: document.querySelector('input[name="PNI_rect"]:checked')?.value || "",
+                pniOth: document.querySelector('input[name="PNI_rect"]:checked')?.value ? (document.querySelector('input[name="PNI_rect"]:checked')?.value === "op3" ? document.getElementById("PNICannot_Oth_rect")?.value || "" : "") : "",
+                tBS: document.getElementById("tBS_rect")?.value || "",
+                tBSOth: document.getElementById("tBS_Oth_rect")?.value || "",
+                typICA: document.getElementById("typICA_rect")?.value || "",
+                typICAOth: document.getElementById("typICA_Oth_rect")?.value || "",
+                sMStsIT: document.getElementById("sMStsIT_rect")?.value || "",
+                sMStsITOth: document.getElementById("sMSIT_Oth_rect")?.value || "",
+                cMIC,
+                cmICOth,
+                dITCSM,
+                dITCSMOth,
+                sMSIT,
+                sMSITOth,
+                mststNIT: document.getElementById("mststNIT_rect")?.value || "",
+                mststNITOth: document.getElementById("mststNIT_Oth_rect")?.value || "",
+                // smstsN: document.getElementById("smstsN_rect")?.value || "",
+                // cMIC1,
+                // cMIC1Oth,
+                // dITCSM1,
+                // dITCSM1Oth,
+                // sMIIT,
+                // sMIITOth,
+                // mstsHGTN: document.getElementById("mstsHGTN_rect")?.value || "",
+                // mstsHGTNOth: document.getElementById("mstsHGTN_text_rect")?.value || "",
+                // hGINPM: document.getElementById("hGINPM_rect")?.value || "",
+                // hGINPMOth: document.getElementById("hGINPM_text_rect")?.value || "",
+                ptnm: document.getElementById("pTNM_rect")?.value || "",
+                rlnsts: document.querySelector('input[name="rlnsts_rect"]:checked')?.value || "",
+                nnt: document.getElementById("nodesTested_rect").value || "",
+                npn: document.getElementById("positiveNodes_rect").value || "",
+                tsz: tumorSize,
+                sps: document.getElementById("sps_rect").value || "",
+                tDep: document.getElementById("tDep_rect").value || "",
+                tDepOth: document.getElementById("tDep_text_rect").value || "",
+                tDepP: document.getElementById("tDepP_rect").value || "",
+                tDepPOth: document.getElementById("tDepP_text_rect").value || "",
+                af: document.getElementById("af_rect").value || "",
+                act: document.querySelector('input[name="ACT_rect"]:checked')?.value || "",
+                actdc: document.getElementById("actDrugCycles_rect").value || "",
+                actdls: document.getElementById("actDateLastCycle_rect").value || "",
+                rd: document.querySelector('input[name="RadioT_rect"]:checked')?.value || "",
+                rdd1: document.getElementById("rtDetails1_rect").value || "",
+                rdd2: document.getElementById("rtDetails2_rect").value || "",
+                rdd3: document.getElementById("rtDetails3_rect").value || "",
+                rtdls: document.getElementById("rtDateOfLastCycle_rect").value || "",
+                trt: document.querySelector('input[name="tarT_rect"]:checked')?.value || "",
+                trtD: document.getElementById("tarTDetails_rect").value || "",
+                mdu: user,
+                ipba: document.querySelector('input[name="pbT_rect"]:checked')?.value || "",
+                ipbainfo: document.getElementById("PBInput_rect")?.value || "",
+            },
+        };
+        return form2Data;
     } else if (cancer_type === "anal") {
         const tumorSize = getTumorSize(cancer_type);
         const medResults = getCVSYM(cancer_type);
@@ -5503,6 +5805,26 @@ function validateForm3() {
             },
         };
         return form3Data;
+    } else if (cancer_type === "rect") {
+        const res = [];
+        document.querySelectorAll('input[name="msiIHC_rect"]').forEach((cb) => {
+            if (cb.checked) {
+                res.push(cb.value);
+            }
+        });
+        const msiIHC = res.length > 0 ? res.join("; ") : "";
+        const form3Data = {
+            brf: {
+                msiIHC,
+                othM: document.getElementById("othM_rect")?.value || "",
+                pcsm: document.getElementById("pcsm_rect")?.value || "",
+                pcvm: document.getElementById("pcvm_rect")?.value || "",
+                mulP: document.querySelector('input[name="mulPRadio_rect"]:checked')?.value || "",
+                mulPD: document.getElementById("mulP_desc_rect")?.value || "",
+                cofu: user,
+            },
+        };
+        return form3Data;
     } else if (cancer_type === "anal") {
         const res = [];
         document.querySelectorAll('input[name="msiIHC_anal"]').forEach((cb) => {
@@ -5620,6 +5942,18 @@ function validatePatients() {
                 customRadio: "customRadio_colo",
                 sampleGrade: "sampleGrade_colo",
                 customProcedure: "customProcedure_colo",
+            };
+        } else if (ct === "rect") {
+            return {
+                bloodSampleY: "bloodSampleY_rect",
+                specimenSampleY: "specimenSampleY_rect",
+                otherSampleY: "otherSampleY_rect",
+                rltSampleY: "rltSampleY_rect",
+                pcbSampleY: "pcbSampleY_rect",
+                patAge: "patAge_rect",
+                customRadio: "customRadio_rect",
+                sampleGrade: "sampleGrade_rect",
+                customProcedure: "customProcedure_rect",
             };
         } else if (ct === "anal") {
             return {
@@ -6878,7 +7212,188 @@ async function fillIeForm_colo(ieData) {
     document.getElementById("PCSampleProcessedDate_colo").value = pspt.date;
     document.getElementById("PCSampleProcessedTime_colo").value = pspt.time;
 }
+async function fillIeForm_rect(ieData) {
+    // Helper Function
+    const gridData = (gridValue, type) => {
+        return new Promise((resolve) => {
+            const gridVal = gridValue;
+            if (gridVal) {
+                let parts = gridVal.split("/");
+                let boxID = parts[0];
+                db.ref(`bn/RC/${type}`)
+                    .once("value")
+                    .then((snapshot) => {
+                        let boxIDs = snapshot.val();
+                        const boxEntry = Object.entries(boxIDs).find(([id, name]) => id === boxID);
+                        if (boxEntry) {
+                            const [id, name] = boxEntry;
+                            parts[0] = name;
+                            const updatedgridNo = parts.join("/");
 
+                            resolve(updatedgridNo);
+                        } else {
+                            resolve(gridVal); // If no match found, resolve with original value
+                        }
+                    });
+            } else {
+                resolve(null); // If invalid or empty, resolve with null
+            }
+        });
+    };
+    // Helper Function
+    const formatTimestamp = (timestamp) => {
+        if (!timestamp) return { date: "", time: "" };
+
+        const dateObj = new Date(timestamp * 1000);
+
+        const date = dateObj.toISOString().split("T")[0];
+        const time = dateObj.toTimeString().split(" ")[0];
+        return { date, time };
+    };
+
+    const bioid = localStorage.getItem("bioid");
+    const bioidParts = bioid.match(/^([A-Za-z]+)(\d+)$/);
+    if (bioidParts) {
+        const prefix = bioidParts[1];
+        let number = bioidParts[2];
+        const paddedNumber = number.padStart(4, "0");
+        document.getElementById("bioBankId").value = `${prefix}${paddedNumber}`;
+    }
+
+    if (ieData.cnst) document.querySelector(`input[name="customConsent"][value="${ieData.cnst}"]`).checked = true || "";
+
+    document.getElementById("cancer_type").value = ieData.ct || "";
+    toggleCancerSampleEntry(ieData.ct);
+
+    document.getElementById("patAge_rect").value = ieData.ag || "";
+
+    if (ieData.sx) document.querySelector(`input[name="customRadio_rect"][value="${ieData.sx}"]`).checked = true || "";
+
+    if (ieData.tpr) document.querySelector(`input[name="customProcedure_rect"][value="${ieData.tpr}"]`).checked = true || "";
+
+    document.getElementById("procedureDetail_rect").value = ieData.dpr || "";
+
+    document.getElementById("surgeonName_rect").value = ieData.srn;
+    document.getElementById("otherDr_rect").value = ieData.srnOth;
+
+    if (ieData.mts) document.querySelector(`input[name="MetastasisSample_rect"][value="${ieData.mts}"]`).checked = true || "";
+    document.getElementById("eventSelection_rect").value = ieData.es;
+    if (ieData.dm) document.querySelector(`input[name="denovo_rect"][value="${ieData.dm}"]`).checked = true || "";
+    document.getElementById("mpt_age_rect").value = ieData.ag_ms || "";
+    // document.getElementById("mpt_site_rect").value = ieData.site || "";
+    // document.getElementById("mpt_site_Oth_rect").value = ieData.siteOth || "";
+    if (ieData.mps) document.querySelector(`input[name="mps_rect"][value="${ieData.mps}"]`).checked = true || "";
+    document.getElementById("mps_op2_Oth_rect").value = ieData.mpsOth || "";
+
+    if (ieData.ss) document.querySelector(`input[name="specimenSample_rect"][value="${ieData.ss}"]`).checked = true || "";
+
+    const [ftGridNo, fnGridNo, plasmaGridNo, SerumGridNo, BuffyGridNo, otherGridNo, rltSgridNo, pcSgridNo, srt, spt, brt, bpt, sprt, sppt, osrt, ospt, rsrt, rspt, psrt, pspt] = await Promise.all([
+        gridData(ieData.ftg, "sb"),
+        gridData(ieData.fng, "sb"),
+        gridData(ieData.bpg, "bb"),
+        gridData(ieData.bsg, "bb"),
+        gridData(ieData.bbcg, "bb"),
+        gridData(ieData.osg, "bb"),
+        gridData(ieData.rlt, "rlt"),
+        gridData(ieData.pc, "pcb"),
+        formatTimestamp(ieData.srt),
+        formatTimestamp(ieData.spt),
+        formatTimestamp(ieData.brt),
+        formatTimestamp(ieData.bpt),
+        formatTimestamp(ieData.sprt),
+        formatTimestamp(ieData.sppt),
+        formatTimestamp(ieData.osrt),
+        formatTimestamp(ieData.ospt),
+        formatTimestamp(ieData.rsrt),
+        formatTimestamp(ieData.rspt),
+        formatTimestamp(ieData.psrt),
+        formatTimestamp(ieData.pspt),
+    ]);
+    specimenSample_rect();
+    document.getElementById("ft_tubes_rect").value = ieData.nft || "";
+    document.getElementById("ftgrid_rect").value = ftGridNo || "";
+    document.getElementById("fn_tubes_rect").value = ieData.nfn || "";
+    document.getElementById("fngrid_rect").value = fnGridNo || "";
+
+    if (ieData.bs) document.querySelector(`input[name="bloodSample_rect"][value="${ieData.bs}"]`).checked = true || "";
+    bloodSample_rect();
+    document.getElementById("PlasmagridNo_rect").value = plasmaGridNo || ""; // Set the resolved value
+    document.getElementById("SerumgridNo_rect").value = SerumGridNo || "";
+    document.getElementById("bufferCoatgridNo_rect").value = BuffyGridNo || "";
+
+    if (ieData.osmp) document.querySelector(`input[name="otherSample_rect"][value="${ieData.osmp}"]`).checked = true || "";
+    otherSample_rect();
+
+    document.getElementById("OSgridNo_rect").value = otherGridNo || "";
+    document.getElementById("otSampleDesc_rect").value = ieData.osdsc || "";
+
+    if (ieData.rltS) document.querySelector(`input[name="rltSample_rect"][value="${ieData.rltS}"]`).checked = true || "";
+    rltSample_rect();
+    document.getElementById("rltSgridNo_rect").value = rltSgridNo || "";
+
+    if (ieData.pcS) document.querySelector(`input[name="pcbSample_rect"][value="${ieData.pcS}"]`).checked = true || "";
+    if (ieData.pssvl !== undefined && ieData.pssvl !== "") document.querySelector(`input[name="pcbV_rect"][value="${ieData.pssvl}"]`).checked = true || "";
+    pcbSample_rect();
+    document.getElementById("pcSgridNo_rect").value = pcSgridNo || "";
+
+    if (ieData.iss) document.querySelector(`input[name="IschemicRadio_rect"][value="${ieData.iss}"]`).checked = true || "";
+
+    if (ieData.nact) document.querySelector(`input[name="NACT_rect"][value="${ieData.nact}"]`).checked = true || "";
+    NactYes_rect();
+    document.getElementById("nactEff_rect").value = ieData.nactEff || "";
+    toggleNACTEff_rect();
+    document.getElementById("nactEff_Oth_rect").value = ieData.nactEffOth || "";
+    document.getElementById("NACT_cycle_rect").value = ieData.nactdc || "";
+    document.getElementById("NACT_cycle_D_rect").value = ieData.nactdlc || "";
+    document.getElementById("processedBy_rect").value = ieData.prb || "";
+
+    if (ieData.scpt) document.querySelector(`input[name="processedRadio_rect"][value="${ieData.scpt}"]`).checked = true || "";
+
+    sampleReceive_rect();
+    document.getElementById("BprocessedBy_rect").value = ieData.bspb || "";
+    document.getElementById("SprocessedBy_rect").value = ieData.sspb || "";
+    document.getElementById("OprocessedBy_rect").value = ieData.ospb || "";
+    document.getElementById("RLTprocessedBy_rect").value = ieData.rltpb || "";
+    document.getElementById("PCprocessedBy_rect").value = ieData.psspb || "";
+
+    document.getElementById("sefdataEB_rect").value = ieData.sef_ub || "";
+
+    document.getElementById("sampleReceivedDate_rect").value = srt.date;
+    document.getElementById("sampleReceivedTime_rect").value = srt.time;
+
+    document.getElementById("sampleProcessedDate_rect").value = spt.date;
+    document.getElementById("sampleProcessedTime_rect").value = spt.time;
+
+    document.getElementById("bloodSampleReceivedDate_rect").value = brt.date;
+    document.getElementById("bloodSampleReceivedTime_rect").value = brt.time;
+
+    document.getElementById("bloodSampleProcessedDate_rect").value = bpt.date;
+    document.getElementById("bloodSampleProcessedTime_rect").value = bpt.time;
+
+    document.getElementById("SpecimenSampleReceivedDate_rect").value = sprt.date;
+    document.getElementById("SpecimenSampleReceivedTime_rect").value = sprt.time;
+
+    document.getElementById("SpecimenSampleProcessedDate_rect").value = sppt.date;
+    document.getElementById("SpecimenSampleProcessedTime_rect").value = sppt.time;
+
+    document.getElementById("OtherSampleReceivedDate_rect").value = osrt.date;
+    document.getElementById("OtherSampleReceivedTime_rect").value = osrt.time;
+
+    document.getElementById("OtherSampleProcessedDate_rect").value = ospt.date;
+    document.getElementById("OtherSampleProcessedTime_rect").value = ospt.time;
+
+    document.getElementById("RLTSampleReceivedDate_rect").value = rsrt.date;
+    document.getElementById("RLTSampleReceivedTime_rect").value = rsrt.time;
+
+    document.getElementById("RLTSampleProcessedDate_rect").value = rspt.date;
+    document.getElementById("RLTSampleProcessedTime_rect").value = rspt.time;
+
+    document.getElementById("PCSampleReceivedDate_rect").value = psrt.date;
+    document.getElementById("PCSampleReceivedTime_rect").value = psrt.time;
+
+    document.getElementById("PCSampleProcessedDate_rect").value = pspt.date;
+    document.getElementById("PCSampleProcessedTime_rect").value = pspt.time;
+}
 // Lung Cancer
 async function fillIeForm_lung(ieData) {
     // Helper Function
@@ -9287,6 +9802,332 @@ function fillMdForm_colo(mdData) {
         console.error("Error in filling radio buttons:", e);
     }
 }
+function fillMdForm_rect(mdData) {
+    const formElements = [...document.querySelectorAll("input, select, textarea")];
+    let mode = localStorage.getItem("mode");
+
+    try {
+        if (mdData.fhc) document.querySelector(`input[name="RadioFHabit_rect"][value="${mdData.fhc}"]`).checked = true || "";
+        familyHabitToggle_rect();
+        document.getElementById("familyRelation_rect").value = mdData.fhcr || "";
+        document.getElementById("familyCancerType_rect").value = mdData.fhct || "";
+
+        if (mdData.fh) document.querySelector(`input[name="RadioFdHabit_rect"][value="${mdData.fh}"]`).checked = true || "";
+        if (mdData.hac) document.querySelector(`input[name="RadioAlcoholHabit_rect"][value="${mdData.hac}"]`).checked = true || "";
+        if (mdData.hs) document.querySelector(`input[name="RadioSmokeHabit_rect"][value="${mdData.hs}"]`).checked = true || "";
+        if (mdData.ec) document.querySelector(`input[name="ECH_rect"][value="${mdData.ec}"]`).checked = true || "";
+
+        document.getElementById("ffQcComments_rect").value = mdData.ffqc || "";
+        document.getElementById("ffTissueRemarks_rect").value = mdData.ftr || "";
+        document.getElementById(`tumor_rect`).value = mdData.tst || "";
+        document.getElementById(`tumor_Oth_rect`).value = mdData.tstOth || "";
+        document.getElementById(`tumorSubSite_rect`).value = mdData.tsub || "";
+        document.getElementById("tumorPercentage_rect").value = mdData.tp || "";
+        document.getElementById("ageAtDiagnosis_rect").value = mdData.ad || "";
+        document.getElementById("clinicalStage_rect").value = mdData.cs || "";
+
+        if (mdData.ihcm) document.querySelector(`input[name="IHC_rect"][value="${mdData.ihcm}"]`).checked = true || "";
+        IHCMarker_rect();
+        document.getElementById("IHC_Description_rect").value = mdData.ihcd || "";
+        document.getElementById("pdl1_rect").value = mdData.pdl1 || "";
+        // Set MMR IHC radio button
+        if (mdData?.mmrihc) {
+            $(`input[name="MMRIHC_rect"][value="${mdData.mmrihc}"]`).prop("checked", true);
+        }
+
+        // Display/hide MMR IHC Loss container
+        ToggleMMRIHC_rect();
+
+        // Set MMR IHC Loss checkboxes
+        if (mdData?.mmrihc === "los" && Array.isArray(mdData.mmrihcL)) {
+            mdData.mmrihcL.forEach((value) => {
+                $(`input[name="MMRIHCL_rect"][value="${value}"]`).prop("checked", true);
+            });
+        }
+
+        // Set MLH1 PMS2 loss description
+        $("#MMRIHCL_op1_desc_rect").val(mdData?.mmrihcLOth || "");
+
+        // Update description field enabled/disabled state
+        ToggleMMRIHCL_rect();
+        if (mdData.gt) document.querySelector(`input[name="GeneticT_rect"][value="${mdData.gt}"]`).checked = true || "";
+        GeneticT_rect();
+        document.getElementById("gtr_rect").value = mdData.gtr || "";
+        document.getElementById("GT_Description_rect").value = mdData.gtd || "";
+        document.getElementById("mem_rect").value = mdData?.mem || "";
+        document.getElementById("mem_Oth_rect").value = mdData?.memOth || "";
+        document.getElementById("tec_rect").value = mdData?.tec || "";
+        document.getElementById("tec_Oth_rect").value = mdData?.tecOth || "";
+        // document.getElementById("tea_rect").value = mdData?.tea || "";
+        // document.getElementById("tea_Oth_rect").value = mdData?.teaOth || "";
+        document.getElementById("submI_rect").value = mdData?.submI || "";
+        document.getElementById("dSubI_rect").value = mdData?.dSubI || "";
+        document.getElementById("eSubI_rect").value = mdData?.eSubI || "";
+        document.getElementById("mTP_rect").value = mdData?.mTP || "";
+        document.getElementById("mTP_Oth_rect").value = mdData?.mTPOth || "";
+
+        document.getElementById("subtype_rect").value = mdData.pst || "";
+        document.getElementById("subtype_rect").dispatchEvent(new Event("change")); // Trigger change event to update dependent fields
+        document.getElementById("pstOt_rect").value = mdData.pstOt || "";
+        document.getElementById("sampleGrade_rect").value = mdData.gd || "";
+        document.getElementById("sampleGrade_Oth_rect").value = mdData.gdOth || "";
+        // document.getElementById("tec1_rect").value = mdData?.tec1 || "";
+        // document.getElementById("tec1_Oth_rect").value = mdData?.tec1Oth || "";
+        document.getElementById("submI1_rect").value = mdData?.submI1 || "";
+        if (mdData.dSubMI) {
+            document.querySelector(`input[name="dSubMI_rect"][value="${mdData.dSubMI}"]`).checked = true || "";
+            document.getElementById("dSubMI_op4_text_rect").value = mdData.dSubMI === "op4" ? mdData.dSubMIOth || "" : "";
+            document.getElementById("dSubMI_op5_text_rect").value = mdData.dSubMI === "op5" ? mdData.dSubMIOth || "" : "";
+        }
+        document.getElementById("eSubMIE_rect").value = mdData?.eSubMIE || "";
+        document.getElementById("eSubMI_op4_text_rect").value = mdData?.eSubMIEOth || "";
+        document.getElementById("lviColon_rect").value = mdData?.lviColo || "";
+        document.getElementById("lviColon_Oth_rect").value = mdData?.lviColoOth || "";
+        // if (mdData.lvi) document.querySelector(`input[name="LVI_rect"][value="${mdData.lvi}"]`).checked = true || "";
+        // if (mdData.lvi === "op3") document.getElementById("lviCannot_Oth_rect").value = mdData.lviOth || "";
+        if (mdData.pni) document.querySelector(`input[name="PNI_rect"][value="${mdData.pni}"]`).checked = true || "";
+        if (mdData.pni === "op3") document.getElementById("PNICannot_Oth_rect").value = mdData.pniOth || "";
+        document.getElementById("tBS_rect").value = mdData?.tBS || "";
+        document.getElementById("tBS_Oth_rect").value = mdData?.tBSOth || "";
+        document.getElementById("typICA_rect").value = mdData?.typICA || "";
+        document.getElementById("typICA_Oth_rect").value = mdData?.typICAOth || "";
+        document.getElementById("sMStsIT_rect").value = mdData?.sMStsIT || "";
+        document.getElementById("sMSIT_Oth_rect").value = mdData?.sMStsITOth || "";
+        document.getElementById("mststNIT_rect").value = mdData?.mststNIT || "";
+        document.getElementById("mststNIT_Oth_rect").value = mdData?.mststNITOth || "";
+        // document.getElementById("smstsN_rect").value = mdData?.smstsN || "";
+
+        // document.getElementById("mstsHGTN_rect").value = mdData?.mstsHGTN || "";
+        // document.getElementById("mstsHGTN_text_rect").value = mdData?.mstsHGTNOth || "";
+        // document.getElementById("hGINPM_rect").value = mdData?.hGINPM || "";
+        // document.getElementById("hGINPM_text_rect").value = mdData?.hGINPMOth || "";
+
+        if (mdData?.cMIC) {
+            document.querySelector(`input[name="cMIC_op1_rect"][value="${mdData?.cMIC}"]`).checked = true || "";
+            if (mdData?.cMIC === "op1") document.getElementById("cMIC_op1_op1_text_rect").value = mdData?.cmICOth || "";
+            if (mdData?.cMIC === "op2") document.getElementById("cMIC_op1_op2_text_rect").value = mdData?.cmICOth || "";
+            if (mdData?.cMIC === "op3") document.getElementById("cMIC_op1_op3_text_rect").value = mdData?.cmICOth || "";
+            if (mdData?.cMIC === "op4") document.getElementById("cMIC_op1_op4_text_rect").value = mdData?.cmICOth || "";
+            if (mdData?.cMIC === "op5") document.getElementById("cMIC_op1_op5_text_rect").value = mdData?.cmICOth || "";
+            if (mdData?.cMIC === "op6") document.getElementById("cMIC_op1_op6_text_rect").value = mdData?.cmICOth || "";
+            if (mdData?.cMIC === "op7") document.getElementById("cMIC_op1_op7_text_rect").value = mdData?.cmICOth || "";
+            if (mdData?.cMIC === "op8") document.getElementById("cMIC_op1_op8_text_rect").value = mdData?.cmICOth || "";
+        }
+        if (mdData?.dITCSM) {
+            document.querySelector(`input[name="dITCSM_op1_rect"][value="${mdData?.dITCSM}"]`).checked = true || "";
+            if (mdData?.dITCSM === "op1") document.getElementById("dITCSM_op1_op1_text_rect").value = mdData?.dITCSMOth || "";
+            if (mdData?.dITCSM === "op2") document.getElementById("dITCSM_op1_op2_text_rect").value = mdData?.dITCSMOth || "";
+            if (mdData?.dITCSM === "op4") document.getElementById("dITCSM_op1_op4_text_rect").value = mdData?.dITCSMOth || "";
+            if (mdData?.dITCSM === "op5") document.getElementById("dITCSM_op1_op5_text_rect").value = mdData?.dITCSMOth || "";
+            if (mdData?.dITCSM === "op8") document.getElementById("dITCSM_op1_op8_text_rect").value = mdData?.dITCSMOth || "";
+            if (mdData?.dITCSM === "op9") document.getElementById("dITCSM_op1_op9_text_rect").value = mdData?.dITCSMOth || "";
+        }
+        if (mdData?.sMSIT) {
+            document.querySelector(`input[name="sMSIT_rect"][value="${mdData?.sMSIT}"]`).checked = true || "";
+            if (mdData?.sMSIT === "op1") document.getElementById("sMSIT_op2_op1_text_rect").value = mdData?.sMSITOth || "";
+            if (mdData?.sMSIT === "op2") document.getElementById("sMSIT_op2_op2_text_rect").value = mdData?.sMSITOth || "";
+            if (mdData?.sMSIT === "op3") document.getElementById("sMSIT_op2_op3_text_rect").value = mdData?.sMSITOth || "";
+            if (mdData?.sMSIT === "op4") document.getElementById("sMSIT_op2_op4_text_rect").value = mdData?.sMSITOth || "";
+            if (mdData?.sMSIT === "op5") document.getElementById("sMSIT_op2_op5_text_rect").value = mdData?.sMSITOth || "";
+            if (mdData?.sMSIT === "op6") document.getElementById("sMSIT_op2_op6_text_rect").value = mdData?.sMSITOth || "";
+            if (mdData?.sMSIT === "op7") document.getElementById("sMSIT_op2_op7_text_rect").value = mdData?.sMSITOth || "";
+            if (mdData?.sMSIT === "op8") document.getElementById("sMSIT_op2_op8_text_rect").value = mdData?.sMSITOth || "";
+        }
+        // if (mdData?.cMIC1) {
+        //   document.querySelector(`input[name="cMIC1_op1_rect"][value="${mdData?.cMIC1}"]`).checked = true || "";
+        //   if (mdData?.cMIC1 === "op1") document.getElementById("cMIC1_op1_op1_text_rect").value = mdData?.cMIC1Oth || "";
+        //   if (mdData?.cMIC1 === "op2") document.getElementById("cMIC1_op1_op2_text_rect").value = mdData?.cMIC1Oth || "";
+        //   if (mdData?.cMIC1 === "op3") document.getElementById("cMIC1_op1_op3_text_rect").value = mdData?.cMIC1Oth || "";
+        //   if (mdData?.cMIC1 === "op4") document.getElementById("cMIC1_op1_op4_text_rect").value = mdData?.cMIC1Oth || "";
+        //   if (mdData?.cMIC1 === "op5") document.getElementById("cMIC1_op1_op5_text_rect").value = mdData?.cMIC1Oth || "";
+        // }
+
+        // if (mdData?.dITCSM1) {
+        //   document.querySelector(`input[name="dITCSM1_op1_rect"][value="${mdData?.dITCSM1}"]`).checked = true || "";
+        //   if (mdData?.dITCSM1 === "op1") document.getElementById("dITCSM1_op1_op1_text_rect").value = mdData?.dITCSM1Oth || "";
+        //   if (mdData?.dITCSM1 === "op2") document.getElementById("dITCSM1_op1_op2_text_rect").value = mdData?.dITCSM1Oth || "";
+        //   if (mdData?.dITCSM1 === "op4") document.getElementById("dITCSM1_op1_op4_text_rect").value = mdData?.dITCSM1Oth || "";
+        //   if (mdData?.dITCSM1 === "op5") document.getElementById("dITCSM1_op1_op5_text_rect").value = mdData?.dITCSM1Oth || "";
+        //   if (mdData?.dITCSM1 === "op8") document.getElementById("dITCSM1_op1_op8_text_rect").value = mdData?.dITCSM1Oth || "";
+        //   if (mdData?.dITCSM1 === "op9") document.getElementById("dITCSM1_op1_op9_text_rect").value = mdData?.dITCSM1Oth || "";
+        //   if (mdData?.dITCSM1 === "op10") document.getElementById("dITCSM1_op1_op10_text_rect").value = mdData?.dITCSM1Oth || "";
+        // }
+        // if (mdData.sMIIT) {
+        //   document.querySelector(`input[name="sMIIT_op1_rect"][value="${mdData.sMIIT}"]`).checked = true || "";
+        //   if (mdData.sMIIT === "op1") document.getElementById("sMIIT_op1_op1_text_rect").value = mdData?.sMIITOth || "";
+        //   if (mdData.sMIIT === "op2") document.getElementById("sMIIT_op1_op2_text_rect").value = mdData?.sMIITOth || "";
+        //   if (mdData.sMIIT === "op3") document.getElementById("sMIIT_op1_op3_text_rect").value = mdData?.sMIITOth || "";
+        //   if (mdData.sMIIT === "op4") document.getElementById("sMIIT_op1_op4_text_rect").value = mdData?.sMIITOth || "";
+        //   if (mdData.sMIIT === "op5") document.getElementById("sMIIT_op1_op5_text_rect").value = mdData?.sMIITOth || "";
+        //   if (mdData.sMIIT === "op6") document.getElementById("sMIIT_op1_op6_text_rect").value = mdData?.sMIITOth || "";
+        //   if (mdData.sMIIT === "op7") document.getElementById("sMIIT_op1_op7_text_rect").value = mdData?.sMIITOth || "";
+        //   if (mdData.sMIIT === "op8") document.getElementById("sMIIT_op1_op8_text_rect").value = mdData?.sMIITOth || "";
+        // }
+
+        document.getElementById("pTNM_rect").value = mdData.ptnm || "";
+        if (mdData.rlnsts) document.querySelector(`input[name="rlnsts_rect"][value="${mdData.rlnsts}"]`).checked = true || "";
+
+        document.getElementById("nodesTested_rect").value = mdData.nnt || "";
+        document.getElementById("positiveNodes_rect").value = mdData.npn || "";
+        if (mdData.tsz) {
+            const [tL, tW, tH] = mdData.tsz.split(/[xX]/);
+
+            document.getElementById("tumorSizeL_rect").value = tL !== undefined ? tL : "";
+            document.getElementById("tumorSizeW_rect").value = tW !== undefined ? tW : "";
+            document.getElementById("tumorSizeH_rect").value = tH !== undefined ? tH : "";
+        }
+        document.getElementById("sps_rect").value = mdData?.sps || "";
+
+        document.getElementById("tDep_rect").value = mdData?.tDep || "";
+        document.getElementById("tDep_text_rect").value = mdData?.tDepOth || "";
+        document.getElementById("tDepP_rect").value = mdData?.tDepP || "";
+        document.getElementById("tDepP_text_rect").value = mdData?.tDepPOth || "";
+        document.getElementById("af_rect").value = mdData?.af || "";
+        if (mdData.act) document.querySelector(`input[name="ACT_rect"][value="${mdData.act}"]`).checked = true || "";
+        actYes_rect();
+        document.getElementById("actDrugCycles_rect").value = mdData.actdc || "";
+        document.getElementById("actDateLastCycle_rect").value = mdData.actdls || "";
+        if (mdData.rd) document.querySelector(`input[name="RadioT_rect"][value="${mdData.rd}"]`).checked = true || "";
+        RadioTYes_rect();
+        document.getElementById("rtDetails1_rect").value = mdData.rdd1 || "";
+        document.getElementById("rtDetails2_rect").value = mdData.rdd2 || "";
+        document.getElementById("rtDetails3_rect").value = mdData.rdd3 || "";
+        document.getElementById("rtDateOfLastCycle_rect").value = mdData.rtdls || "";
+        if (mdData.trt) document.querySelector(`input[name="tarT_rect"][value="${mdData.trt}"]`).checked = true || "";
+        document.getElementById("tarTDetails_rect").value = mdData.trtD || "";
+        if (mdData.ipba) document.querySelector(`input[name="pbT_rect"][value="${mdData.ipba}"]`).checked = true || "";
+        document.getElementById("PBInput_rect").value = mdData.ipbainfo || "";
+        document.getElementById("mddataEB_rect").value = mdData.mdu || "";
+
+        if (mdData.cm) {
+            let comMed = mdData.cm;
+            const dropdownContainer = document.getElementById("cvSym_rect");
+
+            Object.keys(comMed).forEach((info) => {
+                const data = comMed[info];
+
+                const newDiv = document.createElement("div");
+                const newDiv1 = document.createElement("div");
+                const newDiv2 = document.createElement("div");
+
+                newDiv.classList.add("col-sm-3", "mt-2", "cmd_rect");
+                newDiv1.classList.add("col-sm-8", "mt-2", "cmd_rect");
+                newDiv2.classList.add("col-sm-1", "mt-2", "pr-4", "cmd_rect");
+                const newSelect = document.createElement("select");
+                const inputWrapper = document.createElement("div"); // This holds one or two inputs
+                inputWrapper.classList.add("form-row");
+
+                newSelect.classList.add("form-control");
+
+                const options = [
+                    { value: "", text: "" },
+                    { value: "Diabetic", text: "Type 2 Diabetic Mellitus" },
+                    { value: "Cardiac", text: "Cardiac" },
+                    { value: "Hypertension", text: "Hypertension" },
+                    { value: "Other", text: "Other" },
+                ];
+
+                options.forEach((optionData) => {
+                    const option = document.createElement("option");
+                    option.value = optionData.value;
+                    option.textContent = optionData.text;
+                    if (optionData.value === data.selectedOption) {
+                        option.selected = true;
+                    }
+                    newSelect.appendChild(option);
+                });
+                if (data.selectedOption === "Other") {
+                    const otherInput1 = document.createElement("input");
+                    const otherInput2 = document.createElement("input");
+
+                    otherInput1.classList.add("form-control", "col-sm-6");
+                    otherInput2.classList.add("form-control", "col-sm-6");
+
+                    otherInput1.type = "text";
+                    otherInput2.type = "text";
+
+                    otherInput1.placeholder = "Comorbidity";
+                    otherInput2.placeholder = "Medicines";
+
+                    otherInput1.value = data.textValue.input1 || "";
+                    otherInput2.value = data.textValue.input2 || "";
+
+                    inputWrapper.appendChild(otherInput1);
+                    inputWrapper.appendChild(otherInput2);
+                } else {
+                    const defaultInput = document.createElement("input");
+                    defaultInput.classList.add("form-control");
+                    defaultInput.type = "text";
+                    defaultInput.placeholder = "Medicines";
+                    defaultInput.value = data.textValue || "";
+                    inputWrapper.appendChild(defaultInput);
+                }
+
+                newDiv2.style.display = "flex";
+                newDiv2.style.flexDirection = "row-reverse";
+                const imgGroup = document.createElement("div");
+                imgGroup.classList.add("input-group-append");
+
+                const img1 = document.createElement("img");
+                img1.src = "assets/images/delete-2.svg";
+                img1.id = "cvSymRemBtn";
+                img1.style.height = "36px";
+                img1.style.width = "36px";
+                img1.style.marginTop = "-2px";
+                img1.style.cursor = "pointer";
+                img1.addEventListener("click", function () {
+                    dropdownContainer.removeChild(newDiv);
+                    dropdownContainer.removeChild(newDiv1);
+                    dropdownContainer.removeChild(newDiv2);
+                });
+
+                imgGroup.appendChild(img1);
+
+                newDiv.appendChild(newSelect);
+                newDiv1.appendChild(inputWrapper);
+                newDiv2.appendChild(imgGroup);
+
+                dropdownContainer.appendChild(newDiv);
+                dropdownContainer.appendChild(newDiv1);
+
+                if (mode === "SearchView" || mode === "PendingView" || mode === "EditFollowUps") {
+                    const inputs = dropdownContainer.querySelectorAll("input, select");
+                    inputs.forEach((input) => (input.disabled = true));
+                }
+
+                if (mode !== "SearchView" && mode !== "PendingView") {
+                    dropdownContainer.appendChild(newDiv2);
+                }
+                newSelect.addEventListener("change", function () {
+                    inputWrapper.innerHTML = "";
+
+                    if (this.value === "Other") {
+                        const otherInput1 = document.createElement("input");
+                        const otherInput2 = document.createElement("input");
+
+                        otherInput1.classList.add("form-control", "col-sm-6");
+                        otherInput2.classList.add("form-control", "col-sm-6");
+
+                        otherInput1.value = data.input1 || "";
+                        otherInput2.value = data.input2 || "";
+
+                        inputWrapper.appendChild(otherInput1);
+                        inputWrapper.appendChild(otherInput2);
+                    } else {
+                        const defaultInput = document.createElement("input");
+                        defaultInput.classList.add("form-control");
+                        defaultInput.type = "text";
+                        defaultInput.placeholder = "Medicines";
+                        inputWrapper.appendChild(defaultInput);
+                    }
+                });
+            });
+        }
+        ExistComorbidity_rect();
+    } catch (e) {
+        console.error("Error in filling radio buttons:", e);
+    }
+}
 // Lung Cancer
 function fillMdForm_lung(mdData) {
     const formElements = [...document.querySelectorAll("input, select, textarea")];
@@ -11303,6 +12144,26 @@ function fillBrfForm_colo(brfData) {
         document.querySelector(`input[name='mulPRadio_colo'][value='${brfData?.mulP}']`).checked = true || "";
         if (brfData.mulP) document.getElementById("mulP_desc_colo").value = brfData.mulPD || "";
         document.getElementById("brfdataEB_colo").value = brfData.cofu || "";
+    } catch (e) {
+        console.error("Error in filling brf radio buttons:", e);
+    }
+}
+function fillBrfForm_rect(brfData) {
+    try {
+        if (brfData?.msiIHC) {
+            const data = brfData.msiIHC.split(";");
+            data.forEach((value) => {
+                value = value.trim();
+                document.querySelector(`input[name="msiIHC_rect"][value="${value}"]`).checked = true || "";
+            });
+        }
+        document.getElementById("othM_rect").value = brfData.othM || "";
+
+        document.getElementById("pcsm_rect").value = brfData.pcsm || "";
+        document.getElementById("pcvm_rect").value = brfData.pcvm || "";
+        document.querySelector(`input[name='mulPRadio_rect'][value='${brfData?.mulP}']`).checked = true || "";
+        if (brfData.mulP) document.getElementById("mulP_desc_rect").value = brfData.mulPD || "";
+        document.getElementById("brfdataEB_rect").value = brfData.cofu || "";
     } catch (e) {
         console.error("Error in filling brf radio buttons:", e);
     }
@@ -16923,7 +17784,251 @@ function sampleReceive_colo() {
         $("#PCSamplesProcess_colo").hide();
     }
 }
+function specimenSample_rect() {
+    if ($("#specimenSampleY_rect").is(":checked")) {
+        $("#countFttubes_rect").show();
+        $("#fttubes_rect").show();
+        $("#countFntubes_rect").show();
+        $("#fntubes_rect").show();
+    } else if ($("#specimenSampleN_rect").is(":checked")) {
+        $("#countFttubes_rect").hide();
+        $("#fttubes_rect").hide();
+        $("#countFntubes_rect").hide();
+        $("#fntubes_rect").hide();
+        const spgrid = [];
+        localStorage.removeItem("selectedSGrid");
+        localStorage.removeItem("LocalFN");
+        localStorage.removeItem("LocalFT");
+        $("#ftgrid_rect").val("");
+        $("#fngrid_rect").val("");
+        $("#ft_tubes_rect").val("0");
+        $("#fn_tubes_rect").val("0");
+    }
+}
+function bloodSample_rect() {
+    if ($("#bloodSampleY_rect").is(":checked")) {
+        $("#plasmatubes_rect").show();
+        $("#serumtubes_rect").show();
+        $("#bufferCoatTubes_rect").show();
+    } else if ($("#bloodSampleN_rect").is(":checked")) {
+        $("#plasmatubes_rect").hide();
+        $("#serumtubes_rect").hide();
+        $("#bufferCoatTubes_rect").hide();
+        $("#PlasmagridNo_rect").val("");
+        $("#SerumgridNo_rect").val("");
+        $("#bufferCoatgridNo_rect").val("");
+        let pGrids = localStorage.getItem("LocalPlasma");
+        let sGrids = localStorage.getItem("LocalSerum");
+        let bcGrids = localStorage.getItem("LocalBuffy");
 
+        if (pGrids !== null) {
+            let mainGrids = localStorage.getItem("selectedGrid");
+
+            let mainGridsArray = mainGrids.split(",");
+            let pGridsArray = pGrids.split(",");
+
+            mainGridsArray = mainGridsArray.filter((grid) => !pGridsArray.includes(grid));
+
+            localStorage.setItem("selectedGrid", mainGridsArray.join(","));
+            localStorage.removeItem("LocalPlasma");
+        }
+        if (sGrids !== null) {
+            let mainGrids = localStorage.getItem("selectedGrid");
+
+            let mainGridsArray = mainGrids.split(",");
+            let sGridsArray = sGrids.split(",");
+
+            mainGridsArray = mainGridsArray.filter((grid) => !sGridsArray.includes(grid));
+
+            localStorage.setItem("selectedGrid", mainGridsArray.join(","));
+            localStorage.removeItem("LocalSerum");
+        }
+        if (bcGrids !== null) {
+            let mainGrids = localStorage.getItem("selectedGrid");
+
+            let mainGridsArray = mainGrids.split(",");
+            let bcGridsArray = bcGrids.split(",");
+
+            mainGridsArray = mainGridsArray.filter((grid) => !bcGridsArray.includes(grid));
+
+            localStorage.setItem("selectedGrid", mainGridsArray.join(","));
+            localStorage.removeItem("LocalBuffy");
+        }
+    }
+}
+function otherSample_rect() {
+    if ($("#otherSampleY_rect").is(":checked")) {
+        $("#oSampleTubes_rect").show();
+        $("#oSampleDesc_rect").show();
+    } else if ($("#otherSampleN_rect").is(":checked")) {
+        $("#oSampleTubes_rect").hide();
+        $("#oSampleDesc_rect").hide();
+        $("#OSgridNo_rect").val("");
+        $("#otSampleDesc_rect").val("");
+
+        let osGrids = localStorage.getItem("LocalOther");
+
+        if (osGrids !== null) {
+            let mainGrids = localStorage.getItem("selectedGrid");
+            let mainGridsArray = mainGrids.split(",");
+            let osGridsArray = osGrids.split(",");
+
+            mainGridsArray = mainGridsArray.filter((grid) => !osGridsArray.includes(grid));
+
+            localStorage.setItem("selectedGrid", mainGridsArray.join(","));
+            localStorage.removeItem("LocalOther");
+        }
+    }
+}
+function rltSample_rect() {
+    if ($("#rltSampleY_rect").is(":checked")) {
+        $("#rltSampleTubes_rect").show();
+    } else if ($("#rltSampleN_rect").is(":checked")) {
+        localStorage.removeItem("LocalRltGrid");
+        localStorage.removeItem("rltSelectedGrid");
+        $("#rltSampleTubes_rect").hide();
+        $("#rltSgridNo_rect").val("");
+    }
+}
+function pcbSample_rect() {
+    if ($("#pcbSampleY_rect").is(":checked")) {
+        $("#pcbViable_rect").show();
+        if ($("#pcbVY_rect").is(":checked")) {
+            $("#pcbSampleTubes_rect").show();
+        }
+    } else if ($("#pcbSampleN_rect").is(":checked")) {
+        $("#pcbSampleTubes_rect").hide();
+        $('input[name="pcbV_rect"]').prop("checked", false);
+        $("#pcbViable_rect").hide();
+        $("#pcbSgridNo_rect").val("");
+        localStorage.removeItem("LocalPC");
+        localStorage.removeItem("pcSelectedGrid");
+    }
+}
+function NactYes_rect() {
+    if ($("#NACTYes_rect").is(":checked")) {
+        $("#nactDC_rect").show();
+        $("#nactDLC_rect").show();
+        $("#nactTE_rect").show();
+    } else {
+        $("#nactDC_rect").hide();
+        $("#nactDLC_rect").hide();
+        $("#nactTE_rect").hide();
+        $("#NACT_cycle_rect").val("");
+        $("#NACT_cycle_D_rect").val("");
+        $("#nactEff_rect").val("").trigger("change");
+    }
+}
+function sampleReceive_rect() {
+    if ($("#radioprocessed1_rect").is(":checked")) {
+        $("#receiveAllSample_rect").show();
+        $("#processAllSample_rect").show();
+        $("#AllSamplesProcess_rect").show();
+        $("#BprocessedBy_rect").val("");
+        $("#bloodSampleReceivedDate_rect").val("");
+        $("#bloodSampleReceivedTime_rect").val("");
+        $("#bloodSampleProcessedDate_rect").val("");
+        $("#bloodSampleProcessedTime_rect").val("");
+        $("#SprocessedBy_rect").val("");
+        $("#SpecimenSampleReceivedDate_rect").val("");
+        $("#SpecimenSampleReceivedTime_rect").val("");
+        $("#SpecimenSampleProcessedDate_rect").val("");
+        $("#SpecimenSampleProcessedTime_rect").val("");
+        $("#OprocessedBy_rect").val("");
+        $("#OtherSampleReceivedDate_rect").val("");
+        $("#OtherSampleReceivedTime_rect").val("");
+        $("#OtherSampleProcessedDate_rect").val("");
+        $("#OtherSampleProcessedTime_rect").val("");
+        $("#RLTprocessedBy_rect").val("");
+        $("#RLTSampleReceivedDate_rect").val("");
+        $("#RLTSampleReceivedTime_rect").val("");
+        $("#RLTSampleProcessedDate_rect").val("");
+        $("#RLTSampleProcessedTime_rect").val("");
+        $("#PCprocessedBy_rect").val("");
+        $("#PCSampleReceivedDate_rect").val("");
+        $("#PCSampleReceivedTime_rect").val("");
+        $("#PCSampleProcessedDate_rect").val("");
+        $("#PCSampleProcessedTime_rect").val("");
+    } else if ($("#radioprocessed2_rect").is(":checked")) {
+        $("#receiveAllSample_rect").hide();
+        $("#processAllSample_rect").hide();
+        $("#AllSamplesProcess_rect").hide();
+        $("#processedBy_rect").val("");
+        $("#sampleReceivedDate_rect").val("");
+        $("#sampleReceivedTime_rect").val("");
+        $("#sampleProcessedDate_rect").val("");
+        $("#sampleProcessedTime_rect").val("");
+    } else if (!$("#radioprocessed1_rect").is(":checked") && !$("#radioprocessed2_rect").is(":checked")) {
+        $("#receiveAllSample_rect").hide();
+        $("#processAllSample_rect").hide();
+        $("#AllSamplesProcess_rect").hide();
+        $("#processedBy_rect").val("");
+        $("#sampleReceivedDate_rect").val("");
+        $("#sampleReceivedTime_rect").val("");
+        $("#sampleProcessedDate_rect").val("");
+        $("#sampleProcessedTime_rect").val("");
+        $("#BprocessedBy_rect").val("");
+        $("#bloodSampleReceivedDate_rect").val("");
+        $("#bloodSampleReceivedTime_rect").val("");
+        $("#bloodSampleProcessedDate_rect").val("");
+        $("#bloodSampleProcessedTime_rect").val("");
+        $("#SprocessedBy_rect").val("");
+        $("#SpecimenSampleReceivedDate_rect").val("");
+        $("#SpecimenSampleReceivedTime_rect").val("");
+        $("#SpecimenSampleProcessedDate_rect").val("");
+        $("#SpecimenSampleProcessedTime_rect").val("");
+        $("#OprocessedBy_rect").val("");
+        $("#OtherSampleReceivedDate_rect").val("");
+        $("#OtherSampleReceivedTime_rect").val("");
+        $("#OtherSampleProcessedDate_rect").val("");
+        $("#OtherSampleProcessedTime_rect").val("");
+    }
+    if ($("#radioprocessed2_rect").is(":checked") && $("#bloodSampleY_rect").is(":checked")) {
+        $("#receiveBloodSample_rect").show();
+        $("#processBloodSample_rect").show();
+        $("#BloodSamplesProcess_rect").show();
+    } else {
+        $("#receiveBloodSample_rect").hide();
+        $("#processBloodSample_rect").hide();
+        $("#BloodSamplesProcess_rect").hide();
+    }
+    if ($("#radioprocessed2_rect").is(":checked") && $("#specimenSampleY_rect").is(":checked")) {
+        $("#receiveSpecimenSample_rect").show();
+        $("#processSpecimenSample_rect").show();
+        $("#SpecimenSamplesProcess_rect").show();
+    } else {
+        $("#receiveSpecimenSample_rect").hide();
+        $("#processSpecimenSample_rect").hide();
+        $("#SpecimenSamplesProcess_rect").hide();
+    }
+    if ($("#radioprocessed2_rect").is(":checked") && $("#otherSampleY_rect").is(":checked")) {
+        $("#receiveOtherSample_rect").show();
+        $("#processOtherSample_rect").show();
+        $("#OtherSamplesProcess_rect").show();
+    } else {
+        $("#receiveOtherSample_rect").hide();
+        $("#processOtherSample_rect").hide();
+        $("#OtherSamplesProcess_rect").hide();
+    }
+    if ($("#radioprocessed2_rect").is(":checked") && $("#rltSampleY_rect").is(":checked")) {
+        $("#receiveRLTSample_rect").show();
+        $("#processRLTSample_rect").show();
+        $("#RLTSamplesProcess_rect").show();
+    } else {
+        $("#receiveRLTSample_rect").hide();
+        $("#processRLTSample_rect").hide();
+        $("#RLTSamplesProcess_rect").hide();
+    }
+    if ($("#radioprocessed2_rect").is(":checked") && $("#pcbSampleY_rect").is(":checked")) {
+        $("#receivePCSample_rect").show();
+        $("#processPCSample_rect").show();
+        $("#PCSamplesProcess_rect").show();
+    } else {
+        $("#receivePCSample_rect").hide();
+        $("#processPCSample_rect").hide();
+        $("#PCSamplesProcess_rect").hide();
+    }
+}
 function specimenSample_anal() {
     if ($("#specimenSampleY_anal").is(":checked")) {
         $("#countFttubes_anal").show();
@@ -17801,6 +18906,77 @@ function ExistComorbidity_colo() {
         });
     }
 }
+function familyHabitToggle_rect() {
+    if ($("#familyHistoryCancer1_rect").is(":checked")) {
+        $("#relation_Cancer_rect").show();
+    } else {
+        $("#relation_Cancer_rect").hide();
+        $("#familyRelation_rect").val("");
+        $("#familyCancerType_rect").val("");
+    }
+}
+
+function IHCMarker_rect() {
+    if ($("#IHC_yes_rect").is(":checked")) {
+        $("#ihcDescr_rect").show();
+        $("#pdl1_container_rect").show();
+    } else {
+        $("#ihcDescr_rect").hide();
+        $("#IHC_Description_rect").val("");
+        $("#pdl1_container_rect").hide();
+        $("#pdl1_rect").val("");
+    }
+}
+function GeneticT_rect() {
+    if ($("#gt_yes_rect").is(":checked")) {
+        $("#dt_Desc_rect").show();
+        $("#gtrs_rect").show();
+    } else {
+        $("#dt_Desc_rect").hide();
+        $("#gtrs_rect").hide();
+        $("#gtr_rect").val("");
+        $("#GT_Description_rect").val("");
+    }
+}
+function actYes_rect() {
+    if ($("#ACTYes_rect").is(":checked")) {
+        $("#actDC_rect").show();
+        $("#actDLC_rect").show();
+    } else {
+        $("#actDC_rect").hide();
+        $("#actDLC_rect").hide();
+        $("#actDrugCycles_rect").val("");
+        $("#actDateLastCycle_rect").val("");
+    }
+}
+function RadioTYes_rect() {
+    if ($("#RTYes_rect").is(":checked")) {
+        $("#rtDC1_rect").show();
+        $("#rtDC2_rect").show();
+        $("#rtDC3_rect").show();
+        $("#rtDLC_rect").show();
+    } else {
+        $("#rtDC1_rect").hide();
+        $("#rtDC2_rect").hide();
+        $("#rtDC3_rect").hide();
+        $("#rtDLC_rect").hide();
+        $("#rtDetails1_rect").val("");
+        $("#rtDetails2_rect").val("");
+        $("#rtDetails3_rect").val("");
+        $("#rtDateOfLastCycle_rect").val("");
+    }
+}
+function ExistComorbidity_rect() {
+    if ($("#ECH1_rect").is(":checked")) {
+        $("#cvSym_rect").show();
+    } else {
+        $("#cvSym_rect").hide();
+        const dropdownContainer = document.getElementsByClassName("cmd_rect");
+        Array.from(dropdownContainer).forEach((container) => {
+            container.innerHTML = "";
+        });
+    }
+}
 function IHCMarker_esph() {
     if ($("#IHC_yes_esph").is(":checked")) {
         $("#ihcDescr_esph").show();
@@ -17909,7 +19085,14 @@ function toggleNACTEff_colo() {
         $("#nactEff_Oth_colo").prop("disabled", true).val("");
     }
 }
-
+function toggleNACTEff_rect() {
+    const option = $("#nactEff_rect").val();
+    if (option === "op7") {
+        $("#nactEff_Oth_rect").prop("disabled", isReadOnlyViewMode(localStorage.getItem("mode")));
+    } else {
+        $("#nactEff_Oth_rect").prop("disabled", true).val("");
+    }
+}
 function toggleNACTEff_anal() {
     const option = $("#nactEff_anal").val();
     if (option === "op7") {
@@ -17964,6 +19147,24 @@ function ToggleMMRIHCL_colo() {
     $("#MMRIHCL_op1_desc_colo").prop("disabled", !mlh1Pms2Selected || isReadOnlyViewMode(mode));
     if (!mlh1Pms2Selected) {
         $("#MMRIHCL_op1_desc_colo").val("");
+    }
+}
+function ToggleMMRIHC_rect() {
+    if ($("#MMRIHC_los_rect").is(":checked")) {
+        $("#MMRIHCL_container_rect").show();
+        ToggleMMRIHCL_rect();
+    } else {
+        $("#MMRIHCL_container_rect").hide();
+        $('input[name="MMRIHCL_rect"]').prop("checked", false);
+        $("#MMRIHCL_op1_desc_rect").val("");
+        $("#MMRIHCL_op1_desc_rect").prop("disabled", true);
+    }
+}
+function ToggleMMRIHCL_rect() {
+    const mlh1Pms2Selected = $("#MMRIHCL_op1_rect").is(":checked");
+    $("#MMRIHCL_op1_desc_rect").prop("disabled", !mlh1Pms2Selected || isReadOnlyViewMode(mode));
+    if (!mlh1Pms2Selected) {
+        $("#MMRIHCL_op1_desc_rect").val("");
     }
 }
 function ToggleMMRIHC_esph() {

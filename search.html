@@ -1029,6 +1029,88 @@
                                 </div>
                             </div>
                         </form>
+                        <form id="sampleSearchForm_rect">
+                            <div class="row" style="justify-content: space-evenly">
+                                <div class="form-group col-xs-2 mr-2">
+                                    <label for="metaInput_rect">Event</label>
+                                    <select id="metaInput_rect" class="form-control">
+                                        <option value="All" selected>All</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-2 mr-2">
+                                    <label for="nactInput_rect">NACT</label>
+                                    <select id="nactInput_rect" class="form-control">
+                                        <option value="All" selected>All</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group col-xs-2 mr-2">
+                                    <label for="pathSubtype_rect">Histological Subtype</label>
+                                    <select id="pathSubtype_rect" class="form-control">
+                                        <option value="All" selected>All</option>
+                                        <option value="op1">Adenocarcinoma</option>
+                                        <option value="op2">Mucinous adenocarcinoma</option>
+                                        <option value="op3">Poorly cohesive carcinoma</option>
+                                        <option value="op4">Signet-ring cell carcinoma</option>
+                                        <option value="op5">Medullary carcinoma</option>
+                                        <option value="op6">Serrated adenocarcinoma</option>
+                                        <option value="op7">Micropapillary adenocarcinoma</option>
+                                        <option value="op8">Adenoma-like adenocarcinoma</option>
+                                        <option value="op9">Adenosquamous carcinoma</option>
+                                        <option value="op10">Undifferentiated carcinoma, NOS</option>
+                                        <option value="op11">Carcinoma with sarcomatoid component</option>
+                                        <option value="op12">Large cell neuroendocrine carcinoma</option>
+                                        <option value="op13">Small cell neuroendocrine carcinoma</option>
+                                        <option value="op14">Mixed neuroendocrine-non-neuroendocrine neoplasm (MiNEN)</option>
+                                        <option value="op15">Other histologic type not listed</option>
+                                        <option value="op16">Carcinoma, type cannot be determined</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-xs-2 mr-2">
+                                    <label for="gradeInput_rect">Grade</label>
+                                    <select id="gradeInput_rect" class="form-control">
+                                        <option value="All" selected>All</option>
+                                        <option value="grd1">G1, well-differentiated</option>
+                                        <option value="grd2">G2, moderately differentiated</option>
+                                        <option value="grd3">G3, poorly differentiated</option>
+                                        <option value="grd4">G4, undifferentiated</option>
+                                        <option value="grd5">Other</option>
+                                        <option value="grd6">GX, cannot be assessed</option>
+                                        <option value="grd7">Not applicable</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group col-xs-2 mr-2">
+                                    <label for="fh1_rect">Family History</label>
+                                    <select id="fh1_rect" class="form-control">
+                                        <option value="All" selected>All</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group col-xs-2 mr-2">
+                                    <label for="biobankIdInput">Bio Bank ID </label>
+                                    <input type="text" id="biobankIdInput_rect" class="form-control" placeholder="Enter Bio Bank ID" onblur="validateBioId(this)" oninput="formatBioInput(this)" />
+                                </div>
+                            </div>
+                            <div class="row mb-1" style="justify-content: space-around">
+                                <div class="row">
+                                    <div style="justify-content: space-around">
+                                        <button type="submit" class="btn btn-primary" id="sampleSubmit" onclick="searchSample_rect(event)">Submit</button>
+                                    </div>
+                                    &emsp; &emsp;
+                                    <div style="justify-content: space-around">
+                                        <button type="reset" class="btn btn-warning" id="sampleReset" onclick="resetSample()">Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
                         <!-- Esphogeal Cancer -->
                         <form id="sampleSearchForm_esph">
                             <div class="row" style="justify-content: space-evenly">
@@ -1426,6 +1508,7 @@
                     $("#sampleSearchForm_hene").toggle(cancerType === "hene");
                     $("#sampleSearchForm_gast").toggle(cancerType === "gast");
                     $("#sampleSearchForm_colo").toggle(cancerType === "colo");
+                    $("#sampleSearchForm_rect").toggle(cancerType === "rect");
                     $("#sampleSearchForm_anal").toggle(cancerType === "anal");
                     $("#sampleSearchForm_esph").toggle(cancerType === "esph");
 
@@ -1523,6 +1606,12 @@
                 if (document.getElementById("metaInput_colo")) document.getElementById("metaInput_colo").value = "All";
                 if (document.getElementById("fh1_colo")) document.getElementById("fh1_colo").value = "All";
                 if (document.getElementById("biobankIdInput_colo")) document.getElementById("biobankIdInput_colo").value = "";
+                if (document.getElementById("gradeInput_rect")) document.getElementById("gradeInput_rect").value = "All";
+                if (document.getElementById("nactInput_rect")) document.getElementById("nactInput_rect").value = "All";
+                if (document.getElementById("pathSubtype_rect")) document.getElementById("pathSubtype_rect").value = "All";
+                if (document.getElementById("metaInput_rect")) document.getElementById("metaInput_rect").value = "All";
+                if (document.getElementById("fh1_rect")) document.getElementById("fh1_rect").value = "All";
+                if (document.getElementById("biobankIdInput_rect")) document.getElementById("biobankIdInput_rect").value = "";
                 // const localStorageNames = [
                 //   { name: "cancerTypeInput", value: "" },
                 //   { name: "ageCriterion", value: "All" },
@@ -3054,6 +3143,12 @@
                 document.getElementById("metaInput_colo").value = "All";
                 document.getElementById("fh1_colo").value = "All";
                 document.getElementById("biobankIdInput_colo").value = "";
+                document.getElementById("gradeInput_rect").value = "All";
+                document.getElementById("nactInput_rect").value = "All";
+                document.getElementById("pathSubtype_rect").value = "All";
+                document.getElementById("metaInput_rect").value = "All";
+                document.getElementById("fh1_rect").value = "All";
+                document.getElementById("biobankIdInput_rect").value = "";
                 const localStorageNames = [
                     { name: "cancerTypeInput", value: "" },
                     { name: "ageCriterion", value: "All" },
@@ -3134,6 +3229,13 @@
                     { name: "metaInput_colo", value: "All" },
                     { name: "FamilyHInput_colo", value: "All" },
                     { name: "biobankIdInput_colo", value: "" },
+                    // Rectal
+                    { name: "gradeInput_rect", value: "All" },
+                    { name: "nactInput_rect", value: "All" },
+                    { name: "pathSubtypeInput_rect", value: "All" },
+                    { name: "metaInput_rect", value: "All" },
+                    { name: "FamilyHInput_rect", value: "All" },
+                    { name: "biobankIdInput_rect", value: "" },
                 ];
                 localStorageNames.forEach((item) => {
                     sessionStorage.setItem(item.name, item.value);
@@ -3229,6 +3331,16 @@
                             document.getElementById("biobankIdInput_colo").value = tempbiobankIdInput || "";
 
                             searchSample_colo();
+                        } else if (cancerTypeInput === "rect") {
+                            document.getElementById("gradeInput_rect").value = sessionStorage.getItem("gradeInput_rect") || "All";
+                            document.getElementById("nactInput_rect").value = sessionStorage.getItem("nactInput_rect") || "All";
+                            document.getElementById("pathSubtype_rect").value = sessionStorage.getItem("pathSubtypeInput_rect") || "All";
+                            document.getElementById("metaInput_rect").value = sessionStorage.getItem("metaInput_rect") || "All";
+                            document.getElementById("fh1_rect").value = sessionStorage.getItem("FamilyHInput_rect") || "All";
+                            const tempbiobankIdInput = sessionStorage.getItem("biobankIdInput_rect") && sessionStorage.getItem("biobankIdInput_rect") !== "undefined" ? sessionStorage.getItem("biobankIdInput_rect") : "";
+                            document.getElementById("biobankIdInput_rect").value = tempbiobankIdInput || "";
+
+                            searchSample_rect();
                         } else if (cancerTypeInput === "anal") {
                             document.getElementById("gradeInput_anal").value = sessionStorage.getItem("gradeInput_anal") || "All";
                             document.getElementById("nactInput_anal").value = sessionStorage.getItem("nactInput_anal") || "All";
@@ -3612,6 +3724,117 @@
                 sessionStorage.setItem("metaInput_colo", metaInput);
                 sessionStorage.setItem("FamilyHInput_colo", FamilyHInput);
                 sessionStorage.setItem("biobankIdInput_colo", biobankIdInput);
+
+                db.ref(`sef/${cancerTypeInput}`)
+                    .once("value")
+                    .then((snapshot) => {
+                        // Handle the snapshot data here
+                        if (snapshot && snapshot.exists()) {
+                            const criteria = {
+                                cancerTypeInput,
+                                gradeInput,
+                                nactInput,
+                                pathSubtypeInput,
+                                metaInput,
+                                FamilyHInput,
+                                biobankIdInput,
+                            };
+
+                            const filteredPatientData = {};
+                            const patientData = snapshot.val();
+                            window.sefData = patientData;
+                            for (const bioBankId of Object.keys(patientData)) {
+                                const patientEntries = patientData[bioBankId];
+                                const seqNumbers = Object.keys(patientEntries);
+
+                                if (seqNumbers.length === 0) continue;
+
+                                filteredPatientData[bioBankId] = {};
+                                let countDownData = 0;
+
+                                for (const seqNumber of seqNumbers) {
+                                    const entryData = patientEntries[seqNumber];
+                                    const nestedKeys = Object.keys(entryData);
+                                    const maxTimestamp = nestedKeys && nestedKeys.length > 0 ? Math.max(...nestedKeys.map((key) => parseInt(key))) : null;
+                                    if (maxTimestamp) {
+                                        const patientData = entryData[maxTimestamp]?.ie;
+                                        const patientmd = entryData[maxTimestamp]?.md;
+
+                                        if (!patientData) continue;
+
+                                        const biobankIdMatch = !criteria.biobankIdInput || bioBankId === criteria.biobankIdInput;
+                                        if (!biobankIdMatch) continue;
+
+                                        const cancerTypeMatch = patientData.ct === criteria.cancerTypeInput.toLowerCase();
+                                        if (!cancerTypeMatch) continue;
+
+                                        const gradeMatch = criteria.gradeInput === "All" || !criteria.gradeInput || patientmd.gd.toLowerCase() === criteria.gradeInput.toLowerCase();
+                                        if (!gradeMatch) continue;
+
+                                        const nactMatch = criteria.nactInput === "All" || !criteria.nactInput || (criteria.nactInput === "Yes" && patientData.nact === "true") || (criteria.nactInput === "No" && patientData.nact === "false");
+                                        if (!nactMatch) continue;
+
+                                        const pathSubtypeMatch = criteria.pathSubtypeInput === "All" || !criteria.pathSubtypeInput || patientmd.pst === criteria.pathSubtypeInput.toLowerCase();
+                                        if (!pathSubtypeMatch) continue;
+
+                                        const metaInputMatch = criteria.metaInput === "All" || !criteria.metaInput || (criteria.metaInput === "Yes" && patientData.mts === "true") || (criteria.metaInput === "No" && patientData.mts === "false");
+                                        if (!metaInputMatch) continue;
+
+                                        const FamilyHInputMatch = criteria.FamilyHInput === "All" || !criteria.FamilyHInput || (criteria.FamilyHInput === "Yes" && patientmd.fhc === "true") || (criteria.FamilyHInput === "No" && patientmd.fhc === "false");
+                                        if (!FamilyHInputMatch) continue;
+
+                                        if (cancerTypeMatch && gradeMatch && nactMatch && pathSubtypeMatch && metaInputMatch && FamilyHInputMatch && biobankIdMatch) {
+                                            if (!filteredPatientData[bioBankId][seqNumber]) {
+                                                filteredPatientData[bioBankId][seqNumber] = {};
+                                            }
+                                            function capitalizeFirstLetter(string) {
+                                                if (!string) return string;
+                                                return string.charAt(0).toUpperCase() + string.slice(1);
+                                            }
+                                            filteredPatientData[bioBankId][seqNumber][maxTimestamp] = { ...patientData };
+                                        }
+                                    }
+                                }
+
+                                if (Object.keys(filteredPatientData[bioBankId]).length === 0) {
+                                    delete filteredPatientData[bioBankId];
+                                }
+                            }
+
+                            selectedSerialNumbers = [];
+
+                            currentPage = 1;
+
+                            if (filteredPatientData && Object.keys(filteredPatientData).length > 0) {
+                                searchLoadingModal();
+                            }
+                            displaySamPatients(filteredPatientData);
+                        } else {
+                            alert("No data to download.");
+                        }
+                    });
+            }
+            async function searchSample_rect(event) {
+                if (event) {
+                    event.preventDefault();
+                }
+
+                const cancerTypeInput = document.getElementById("cancerTypeInput").value;
+                const gradeInput = document.getElementById("gradeInput_rect").value;
+                const nactInput = document.getElementById("nactInput_rect").value;
+                const pathSubtypeInput = document.getElementById("pathSubtype_rect").value;
+                const metaInput = document.getElementById("metaInput_rect").value;
+                const FamilyHInput = document.getElementById("fh1_rect").value;
+                const tempBiobankIdInput = document.getElementById("biobankIdInput_rect").value ? document.getElementById("biobankIdInput_rect").value : "";
+                const biobankIdInput = tempBiobankIdInput && tempBiobankIdInput.length === 6 ? tempBiobankIdInput : "";
+
+                sessionStorage.setItem("cancerTypeInput", cancerTypeInput);
+                sessionStorage.setItem("gradeInput_rect", gradeInput);
+                sessionStorage.setItem("nactInput_rect", nactInput);
+                sessionStorage.setItem("pathSubtypeInput_rect", pathSubtypeInput);
+                sessionStorage.setItem("metaInput_rect", metaInput);
+                sessionStorage.setItem("FamilyHInput_rect", FamilyHInput);
+                sessionStorage.setItem("biobankIdInput_rect", biobankIdInput);
 
                 db.ref(`sef/${cancerTypeInput}`)
                     .once("value")
@@ -7886,6 +8109,231 @@
                             "Multiple Polyps": decodeProcedureType(cofData?.mulP) || "-",
                             "Multiple Polyps description": cofData?.mulPD || "-",
                             "CO Specific form updated by": cofData?.cofu || "-",
+                            "follow Up Time": formatTimestamp(Math.floor(fwData?.timestamp) / 1000) || "-",
+                            "Last Followup status": decodeFollowUpType(fwData_fwlastTimestamp?.lfs) || "-",
+                            "Other reason": fwData_fwlastTimestamp?.othrs || "-",
+                            "Last Follow up Date": fwData_fwlastTimestamp?.lfd || "-",
+                            "Reason For lost to follow up": fwData_fwlastTimestamp?.rlfw || "-",
+                            "Recurrence Date": fwData_fwlastTimestamp?.rd || "-",
+                            "Reported Date for Progressive Disease": fwData_fwlastTimestamp?.rdpd || "-",
+                            "Progression metastasis remark": fwData_fwlastTimestamp?.pet || "-",
+                            "Vital Status": fwData_fwlastTimestamp?.vs || "-",
+                            "Death Date": fwData_fwlastTimestamp?.dd || "-",
+                            Remarks: fwData_fwlastTimestamp?.rmks || "-",
+                            "Treatment Completed": fwData_fwlastTimestamp?.tc || "-",
+                            "followUp updated by": fwData_fwlastTimestamp?.fw_ub || "-",
+
+                            "Shared Form Date - Time": formatTimestamp(osData?.lastKey) || "-",
+                            "Shared Date": osData?.oslastTimestamp?.doe || "-",
+                            "Shared Grid": row?.oSgrid,
+                            "Institute or Department": osData?.oslastTimestamp?.dpt || "-",
+                            Project: osData?.oslastTimestamp?.prj || "-",
+                            "PI of the Project": osData?.oslastTimestamp?.pip || "-",
+                            "Shared status": decodeFollowUpType(osData?.oslastTimestamp?.ossts) || "-",
+                            "Partial shared remark": osData?.oslastTimestamp?.psr || "-",
+                            "Shared form updated by": osData?.oslastTimestamp?.os_ub || "-",
+                        };
+                    }
+                    if (cancerType === "rect") {
+                        const ieData = row?.sefData?.ie;
+                        const mdData = row?.sefData?.md;
+                        const cofData = row?.sefData?.cof;
+                        const ftgGrid = row?.ftgGrid;
+                        const fngGrid = row?.fngGrid;
+                        const rltGrid = row?.rltGrid;
+                        const pcGrid = row?.pcGrid;
+                        const serumGrid = row?.serumGrid;
+                        const plasmaGrid = row?.plasmaGrid;
+                        const buffyCoatGrid = row?.buffyCoatGrid;
+                        const otherGrid = row?.otherGrid;
+                        const fwData = row?.fwData;
+                        const fwData_fwlastTimestamp = row?.fwData_fwlastTimestamp;
+                        const osData = row?.osData;
+                        return {
+                            Timestamp: formatTimestamp(row?.timestampKey),
+                            Consent: decodeProcedureType(ieData?.cnst) || "-",
+                            "Cancer Type": decodeProcedureType(ieData?.ct) || "-",
+                            "Bio Bank ID": row?.bioBankId,
+                            Age: ieData?.ag || "-",
+                            Gender: decodeProcedureType(ieData?.sx) || "-",
+                            "Procedure Types": decodeProcedureType(ieData?.tpr),
+                            "Details of Procedure": ieData?.dpr || "-",
+                            "Surgeon Name": ieData?.srn || "-",
+                            "Surgeon Name (Other)": ieData?.srnOth || "-",
+                            "Event Sample": decodeProcedureType(ieData?.mts) || "-",
+                            "Event Info": decodeProcedureType(ieData?.es) || "-",
+                            "Denovo Event": decodeProcedureType(ieData?.dm) || "-",
+                            "Age at Event": ieData?.ag_ms || "-",
+                            "Multiple Primary Sites": decode_mps_gast(ieData?.mps) || "-",
+                            "Multiple Primary Sites (Present)": ieData?.mpsOth || "-",
+                            // Site: decode_site_anal(ieData?.site) || "-",
+                            // "Site (Other)": ieData?.siteOth || "-",
+                            "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
+                            "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
+                            "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
+                            "FT Tube Grids": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[1] : "-",
+                            "No of FN Tubes": ieData?.nfn ? (ieData?.nfn.toString() === "0" ? "None" : ieData?.nfn) : "-",
+                            "FN Tissue Box Name": fngGrid && typeof fngGrid === "string" ? fngGrid.split("/")[0] : "-",
+                            "FN Tube Grids": fngGrid && typeof fngGrid === "string" ? fngGrid.split("/")[1] : "-",
+                            "Blood Sample": decodeProcedureType(ieData?.bs) || "-",
+                            "Blood box name(Serum)": serumGrid && typeof serumGrid === "string" ? serumGrid.split("/")[0] : "-",
+                            "Serum Grid": serumGrid && typeof serumGrid === "string" ? serumGrid.split("/")[1] : "-",
+                            "Blood box name(Plasma)": plasmaGrid && typeof plasmaGrid === "string" ? plasmaGrid.split("/")[0] : "-",
+                            "Plasma Grid": plasmaGrid && typeof plasmaGrid === "string" ? plasmaGrid.split("/")[1] : "-",
+                            "Blood box name(Buffy coat)": buffyCoatGrid && typeof buffyCoatGrid === "string" ? buffyCoatGrid.split("/")[0] : "-",
+                            "Buffy Coat Grid": buffyCoatGrid && typeof buffyCoatGrid === "string" ? buffyCoatGrid.split("/")[1] : "-",
+                            "Other Sample": decodeProcedureType(ieData?.osmp) || "-",
+                            "Other Sample box name": otherGrid && typeof otherGrid === "string" ? otherGrid.split("/")[0] : "-",
+                            "Other Sample Grid": otherGrid && typeof otherGrid === "string" ? otherGrid.split("/")[1] : "-",
+                            "Other Sample description": ieData?.osdsc || "-",
+                            "RLT Sample": decodeProcedureType(ieData?.rltS) || "-",
+                            "RLT Sample Box name": rltGrid && typeof rltGrid === "string" ? rltGrid.split("/")[0] : "-",
+                            "RLT Sample Grid": rltGrid && typeof rltGrid === "string" ? rltGrid.split("/")[1] : "-",
+                            "Primary Culture Sample": decodeProcedureType(ieData?.pcS) || "-",
+                            "Is Primary Culture Viable": ieData?.pssvl || "-",
+                            "Primary Culture Sample Box name": pcGrid && typeof pcGrid === "string" ? pcGrid.split("/")[0] : "-",
+                            "Primary Culture Sample Grids": pcGrid && typeof pcGrid === "string" ? pcGrid.split("/")[1] : "-",
+                            "Ischemic Sample": decodeProcedureType(ieData?.iss) || "-",
+                            NACT: decodeProcedureType(ieData?.nact) || "-",
+                            "Treatment effect": decode_natEff_gast(ieData?.nactEff) || "-",
+                            "Treatment effect (Other)": ieData?.nactEffOth || "-",
+                            "NACT Drug Cycles": ieData?.nactdc || "-",
+                            "NACT date of last cycle": ieData?.nactdlc || "-",
+                            "All sample Received together?": decodeProcedureType(ieData?.scpt) || "-",
+                            "Processed By": ieData?.prb || "-",
+                            "Received Time": formatTimestamp(ieData?.srt) || "-",
+                            "Processed Time": formatTimestamp(ieData?.spt) || "-",
+                            "Blood Sample Processed By": ieData?.bspb || "-",
+                            "Blood Sample Received Time": formatTimestamp(ieData?.brt) || "-",
+                            "Blood Sample Processed Time": formatTimestamp(ieData?.bpt) || "-",
+                            "Tissue Sample Processed by": ieData?.sspb || "-",
+                            "Tissue Sample Received Time": formatTimestamp(ieData?.sprt) || "-",
+                            "Tissue Sample Processed Time": formatTimestamp(ieData?.sppt) || "-",
+                            "Other Sample Processed by": ieData?.ospb || "-",
+                            "Other Sample Received Time": formatTimestamp(ieData?.osrt) || "-",
+                            "Other Sample Processed Time": formatTimestamp(ieData?.ospt) || "-",
+                            "RLT Sample processed by": ieData?.rltpb || "-",
+                            "RLT Sample Received Time": formatTimestamp(ieData?.rsrt) || "-",
+                            "RLT Sample processed Time": formatTimestamp(ieData?.rspt) || "-",
+                            "Primary Culture Sample processed by": ieData?.psspb || "-",
+                            "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
+                            "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
+                            "Data Entry By": ieData?.sef_ub || "-",
+                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family Relation": mdData?.fhcr || "-",
+                            "Family Cancer Type": mdData?.fhct || "-",
+                            "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
+                            "History Of Alcohol Consumption": decodeProcedureType(mdData?.hac) || "-",
+                            "History Of Smoking": decodeProcedureType(mdData?.hs) || "-",
+                            "Existing Comorbidities": decodeProcedureType(mdData?.ec) || "-",
+                            "Type 2 Diabetic Mellitus": findComorb("diabetic", mdData?.cm),
+                            "Cardiac History": findComorb("cardiac", mdData?.cm),
+                            Hypertension: findComorb("hypertension", mdData?.cm),
+                            "Other Comorbidities": findComorb("other1", mdData?.cm),
+                            "Other medications": findComorb("other2", mdData?.cm),
+                            "FF QC comments": mdData?.ffqc || "-",
+                            "FF Tissue Remarks": mdData?.ftr || "-",
+                            Laterality: decode_tst_colo(mdData?.tst) || "-",
+                            "Laterality (Other)": mdData?.tstOth || "-",
+                            "Tumor Subsite": decode_tsub_colo(mdData?.tsub) || "-",
+                            "Tumor Percentage": mdData?.tp || "-",
+                            "Age At Diagnosis": mdData?.ad || "-",
+                            "Clinical Stage ": mdData?.cs || "-",
+                            "IHC Marker status": decodeProcedureType(mdData?.ihcm) || "-",
+                            "Other Markers": mdData?.ihcd || "-",
+                            "PDL-1": mdData?.pdl1 || "-",
+                            "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
+                            "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
+                            "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
+
+                            "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
+                            "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
+                            "Genetic Testing Description": mdData?.gtd || "-",
+                            "Macroscopic Evaluation of Mesorectum": decode_mem_anal(mdData?.mem) || "-",
+                            "Macroscopic Evaluation of Mesorectum (Other)": mdData?.memOth || "-",
+                            "Tumor Extent Colorectal": decode_tec_anal(mdData?.tec) || "-",
+                            "Tumor Extent Colorectal (Other)": mdData?.tecOth || "-",
+                            // "Tumor Extent Anal": decode_tea_anal(mdData?.tea) || "-",
+                            // "Tumor Extent Anal (Other)": mdData?.teaOth || "-",
+                            "Sub-mucosal Invasion": decode_submI_anal(mdData?.submI) || "-",
+                            "Depth of Sub-mucosal Invasion": mdData?.dSubI || "-",
+                            "Extent of Sub-mucosal Invasion": mdData?.eSubI || "-",
+                            "Macroscopic Tumor Perforation": decode_mTP_anal(mdData?.mTP) || "-",
+                            "Macroscopic Tumor Perforation (Other)": mdData?.mTPOth || "-",
+                            "Histological Subtype": pst_colo(mdData?.pst) || "-",
+                            "Other Subtype": mdData?.pstOt || "-",
+                            Grade: decodeGrade_anal(mdData?.gd) || "-",
+                            "Grade (Other)": mdData?.gdOth || "-",
+                            // "Tumor Extent Colorectal ": decode_tec1_anal(mdData?.tec1) || "-",
+                            // "Tumor Extent Colorectal (Other) ": mdData?.tec1Oth || "-",
+                            "Sub-mucosal Invasion ": decode_submI1_anal(mdData?.submI1) || "-",
+                            "Depth of Sub-mucosal Invasion ": decode_dSubMI_anal(mdData?.dSubMI) || "-",
+                            "Depth of Sub-mucosal Invasion (Other)": mdData?.dSubMIOth || "-",
+                            "Extent of Sub-mucosal Invasion (Note E)": decode_eSubI_anal(mdData?.eSubMIE) || "-",
+                            "Extent of Sub-mucosal Invasion (Note E) (Other)": mdData?.eSubMIEOth || "-",
+                            LVI: decode_lviColon(mdData?.lviColo) || "-",
+                            "LVI (Other)": mdData?.lviColoOth || "-",
+                            // "LVI for anal": decode_lvi_pni_anal(mdData?.lvi) || "-",
+                            // "LVI for anal (Other)": mdData?.lviOth || "-",
+                            PNI: decode_lvi_pni_anal(mdData?.pni) || "-",
+                            "PNI (Other)": mdData?.pniOth || "-",
+                            "Tumor Budding Score": decode_tBS_anal(mdData?.tBS) || "-",
+                            "Tumor Budding Score (Other)": mdData?.tBSOth || "-",
+                            "Type of Polyp in which Invasive Carcinoma Arose": decode_typICA_anal(mdData?.typICA) || "-",
+                            "Type of Polyp in which Invasive Carcinoma Arose (Other)": mdData?.typICAOth || "-",
+                            "Specimen Margin Status for Invasive Tumor": decode_sMStsIT_anal(mdData?.sMStsIT) || "-",
+                            "Specimen Margin Status for Invasive Tumor (Other)": mdData?.sMStsITOth || "-",
+                            "Closest Margin(s) to Invasive Carcinoma": decode_cMIC_anal(mdData?.cMIC) || "-",
+                            "Closest Margin(s) to Invasive Carcinoma (Other)": mdData?.cmICOth || "-",
+                            "Distance from Invasive Tumor to Closest Specimen Margin": decode_dITCSM_anal(mdData?.dITCSM) || "-",
+                            "Distance from Invasive Tumor to Closest Specimen Margin (Other)": mdData?.dITCSMOth || "-",
+                            "Specimen Margin(s) Involved by Invasive Tumor": decode_sMSIT_anal(mdData?.sMSIT) || "-",
+                            "Specimen Margin(s) Involved by Invasive Tumor (Other)": mdData?.sMSITOth || "-",
+                            "Margin Status for Non-Invasive Tumor": decode_mststNIT_anal(mdData?.mststNIT) || "-",
+                            "Margin Status for Non-Invasive Tumor (Other)": mdData?.mststNITOth || "-",
+                            // "Specimen Margin Status for Invasive Tumor": decode_smstsN_anal(mdData?.smstsN) || "-",
+                            // "Closest Margin(s) to Invasive Carcinoma": decode_cMIC1_anal(mdData?.cMIC1) || "-",
+                            // "Closest Margin(s) to Invasive Carcinoma (Other)": mdData?.cMIC1Oth || "-",
+                            // "Distance from Invasive Tumor to Closest Specimen Margin": decode_dITCSM1_anal(row?.OthsefData?.md?.dITCSM1) || "-",
+                            // "Distance from Invasive Tumor to Closest Specimen Margin (Other)": row?.OthsefData?.md?.dITCSM1Oth || "-",
+                            // "Specimen Margin(s) Involved by Invasive Tumor": decode_sMIIT_anal(mdData?.sMIIT) || "-",
+                            // "Specimen Margin(s) Involved by Invasive Tumor (Other)": mdData?.sMIITOth || "-",
+                            // "Margin Status for High-Grade Intraepithelial Neoplasia": decode_mstsHGTN_anal(row?.OthsefData?.md?.mstsHGTN) || "-",
+                            // "Margin Status for High-Grade Intraepithelial Neoplasia (Other)": row?.OthsefData?.md?.mstsHGTNOth || "-",
+                            // "High-grade intraepithelial neoplasia present at margin": decode_hGINPM_anal(row?.OthsefData?.md?.hGINPM) || "-",
+                            // "High-grade intraepithelial neoplasia present at margin (Other)": row?.OthsefData?.md?.hGINPMOth || "-",
+                            pTNM: mdData?.ptnm || "-",
+                            "Regional Lymph Node Status": rlnS_hene(mdData?.rlnsts) || "-",
+                            "Number Of Nodes Tested": mdData?.nnt || "-",
+                            "Number Of Positive Nodes": mdData?.npn || "-",
+                            "Tumor Size": !mdData?.tsz || mdData?.tsz === "xx" ? "-" : mdData.tsz,
+                            "sTILs Percent Scores": mdData?.sps || "-",
+
+                            "Tumor Deposits": decode_tDep_anal(mdData?.tDep) || "-",
+                            "Tumor Deposits (Other)": mdData?.tDepOth || "-",
+                            "If Tumor Deposits present": decode_tDepP_anal(mdData?.tDepP) || "-",
+                            "If Tumor Deposits present (Other)": mdData?.tDepPOth || "-",
+                            "Additional findings": mdData?.af || "-",
+                            ACT: decodeProcedureType(mdData?.act) || "-",
+                            "ACT Drug Cycles": mdData?.actdc || "-",
+                            "ACT Date of last Cycle": mdData?.actdls || "-",
+                            Radiotherapy: decodeProcedureType(mdData?.rd) || "-",
+                            "Dosage & Fractions": mdData?.rdd1 || "-",
+                            Technique: mdData?.rdd2 || "-",
+                            Site: mdData?.rdd3 || "-",
+                            "Radiotherapy Date of last Cycle": mdData?.rtdls || "-",
+                            "Targeted Therapy": decodeProcedureType(mdData?.trt) || "-",
+                            "Targeted Therapy Details": mdData?.trtD || "-",
+                            "Is paraffin Block Available ": decodeProcedureType(mdData?.ipba) || "-",
+                            "Paraffin Block Number": mdData?.ipbainfo || "-",
+                            "Metadata updated by": mdData?.mdu || "-",
+                            "MSI IHC": cofData?.msiIHC || "-",
+                            "Other markers": cofData?.othM || "-",
+                            "PET CT SUV Max": cofData?.pcsm || "-",
+                            "PET CT Volume": cofData?.pcvm || "-",
+                            "Multiple Polyps": decodeProcedureType(cofData?.mulP) || "-",
+                            "Multiple Polyps description": cofData?.mulPD || "-",
+                            "RC Specific form updated by": cofData?.cofu || "-",
                             "follow Up Time": formatTimestamp(Math.floor(fwData?.timestamp) / 1000) || "-",
                             "Last Followup status": decodeFollowUpType(fwData_fwlastTimestamp?.lfs) || "-",
                             "Other reason": fwData_fwlastTimestamp?.othrs || "-",

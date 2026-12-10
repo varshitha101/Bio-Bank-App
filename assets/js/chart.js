@@ -73,7 +73,7 @@ function cancerChart(data) {
     myChart.clear();
     var option;
 
-    if (data.every((item) => item.value === 0)) {
+    if (data.length === 0 || data.every((item) => item.value === 0)) {
         option = {
             title: {
                 text: "No Data Available",

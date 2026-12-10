@@ -375,6 +375,7 @@
                                 let esophagealCancer = 0;
                                 let analCancer = 0;
                                 let gastricCancer = 0;
+                                let rectumCancer = 0;
 
                                 let biopsy = 0;
                                 let resection = 0;
@@ -426,7 +427,7 @@
                                                     else if (cancer === "colo") colorectalCancer++;
                                                     else if (cancer === "anal") analCancer++;
                                                     else if (cancer === "gast") gastricCancer++;
-
+                                                    else if (cancer === "rect") rectumCancer++;
                                                     if (procedure === "b") biopsy++;
                                                     else if (procedure === "r") resection++;
 
@@ -476,6 +477,7 @@
                                         { value: esophagealCancer, name: "Esophageal" },
                                         { value: analCancer, name: "Anal" },
                                         { value: gastricCancer, name: "Gastric" },
+                                        { value: rectumCancer, name: "Rectal" },
                                     ];
                                     allCancerTypes = allCancerTypes.filter((cancer) => cancer.value > 0);
                                     allCancerTypes = allCancerTypes.sort((a, b) => b.value - a.value);
