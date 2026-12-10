@@ -248,7 +248,7 @@ Following features and changes have been incorporates:
 - Issue related to entries being updated in the wrong sequence order is resolved.
 - Options for the question "Other Tissue / Organ Involvement" in Endometrium cancer have been updated.
 - Issues in the Sample search tab are resolved.
-  <hr>
+      <hr>
 
 ### Version 1.8.7
 
@@ -474,5 +474,11 @@ General Form Updates:
 - Resolved an issue where "Dosage & Fractions" were not displayed in Excel for Head and Neck Cancer.
 - Added "Surgeon Name (Other)" column in Excel for Lung Cancer.
 - Removed the 'IHC' and 'KI67' columns from the Excel export for Ovarian cancer.
+
+<hr>
+
+### Version 1.9.9
+
+- Added Rectum Cancer.
 
 <hr>
