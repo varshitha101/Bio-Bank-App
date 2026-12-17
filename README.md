@@ -483,3 +483,10 @@ General Form Updates:
 - Added PDL-1 to search parameters for Lung Cancer.
 
 <hr>
+
+### Version 1.9.10
+
+- Moved the question "Relationship of Tumor to Esophagogastric Junction" from 1st page to 2nd page in Gastric and Esophageal cancer.
+- Resolved an issues in the Excel Download.
+
+<hr>

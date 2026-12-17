@@ -20488,7 +20488,7 @@
                     &copy; Copyright <strong><span></span></strong>. All Rights Reserved
                 </div>
                 <div class="credits"></div>
-                <div class="version" style="float: right; font-size: 12px; color: rgb(255, 255, 255)">Version 1.9.9</div>
+                <div class="version" style="float: right; font-size: 12px; color: rgb(255, 255, 255)">Version 1.9.10</div>
             </div>
         </footer>
 
@@ -21152,6 +21152,7 @@
                     "PCSampleProcessedDate_colo",
                     // Rectum
                     "NACT_cycle_D_rect",
+                    "NART_cycle_DC_rect",
                     "actDateLastCycle_rect",
                     "rtDateOfLastCycle_rect",
                     "sampleReceivedDate_rect",
@@ -26169,51 +26170,61 @@
             document.getElementById("subtype").addEventListener("change", function () {
                 var selectedValue = this.value;
                 var otherSubtypeDiv = document.getElementById("pSubtypeOther");
+                var pstOt = document.getElementById("pstOt");
 
                 if (selectedValue === "other" || selectedValue === "option6") {
                     otherSubtypeDiv.style.display = "block";
                 } else {
                     otherSubtypeDiv.style.display = "none";
+                    pstOt.value = ""; // Clear the text field
                 }
             });
             document.getElementById("subtype_anal").addEventListener("change", function () {
                 var selectedValue = this.value;
                 var otherSubtypeDiv = document.getElementById("pSubtypeOther_anal");
+                var pstOt_anal = document.getElementById("pSubtypeOther_anal");
 
                 if (selectedValue === "op12" || selectedValue === "op13") {
                     otherSubtypeDiv.style.display = "block";
                 } else {
                     otherSubtypeDiv.style.display = "none";
+                    pstOt_anal.value = "";
                 }
             });
             document.getElementById("subtype_colo").addEventListener("change", function () {
                 var selectedValue = this.value;
                 var otherSubtypeDiv = document.getElementById("pSubtypeOther_colo");
+                var pstOt_colo = document.getElementById("pSubtypeOther_colo");
 
                 if (selectedValue === "op14" || selectedValue === "op15" || selectedValue === "op16") {
                     otherSubtypeDiv.style.display = "block";
                 } else {
                     otherSubtypeDiv.style.display = "none";
+                    pstOt_colo.value = "";
                 }
             });
             document.getElementById("subtype_rect").addEventListener("change", function () {
                 var selectedValue = this.value;
                 var otherSubtypeDiv = document.getElementById("pSubtypeOther_rect");
+                var pstOt_rect = document.getElementById("pstOt_rect");
 
                 if (selectedValue === "op14" || selectedValue === "op15" || selectedValue === "op16") {
                     otherSubtypeDiv.style.display = "block";
                 } else {
                     otherSubtypeDiv.style.display = "none";
+                    pstOt_rect.value = "";
                 }
             });
             document.getElementById("subtype_esph").addEventListener("change", function () {
                 var selectedValue = this.value;
                 var otherSubtypeDiv = document.getElementById("pSubtypeOther_esph");
+                var pstOt_esph = document.getElementById("pstOt_esph");
 
                 if (selectedValue === "op19" || selectedValue === "op20" || selectedValue === "op21") {
                     otherSubtypeDiv.style.display = "block";
                 } else {
                     otherSubtypeDiv.style.display = "none";
+                    pstOt_esph.value = "";
                 }
             });
 
@@ -26518,15 +26529,6 @@
                 localStorage.removeItem("LocalFT");
                 localStorage.removeItem("LocalFN");
             };
-            $(document).ready(function () {
-                var subtypeElement = document.getElementById("subtype");
-                var otherSubtypeDiv = document.getElementById("pSubtypeOther");
-                if (subtypeElement.value === "other" || subtypeElement.value === "option6") {
-                    otherSubtypeDiv.style.display = "block";
-                } else {
-                    otherSubtypeDiv.style.display = "none";
-                }
-            });
             $(document).ready(function () {
                 function toggleDeathDate() {
                     if ($("#radioDead").is(":checked")) {

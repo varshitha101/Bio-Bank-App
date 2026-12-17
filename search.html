@@ -1440,7 +1440,7 @@
                     &copy; Copyright <strong><span></span></strong>. All Rights Reserved
                 </div>
                 <div class="credits"></div>
-                <div class="version" style="float: right; font-size: 12px; color: rgb(255, 255, 255)">Version 1.9.9</div>
+                <div class="version" style="float: right; font-size: 12px; color: rgb(255, 255, 255)">Version 1.9.10</div>
             </div>
         </footer>
         <script>
@@ -8796,7 +8796,6 @@
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
                             "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
-
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
@@ -8880,7 +8879,6 @@
                             Remarks: fwData_fwlastTimestamp?.rmks || "-",
                             "Treatment Completed": fwData_fwlastTimestamp?.tc || "-",
                             "followUp updated by": fwData_fwlastTimestamp?.fw_ub || "-",
-
                             "Shared Form Date - Time": formatTimestamp(osData?.lastKey) || "-",
                             "Shared Date": osData?.oslastTimestamp?.doe || "-",
                             "Shared Grid": row?.oSgrid,
