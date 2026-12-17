@@ -7517,10 +7517,6 @@
                             "Event Info": decodeProcedureType(ieData?.es) || "-",
                             "Denovo Event": decodeProcedureType(ieData?.dm) || "-",
                             "Age at Event": ieData?.ag_ms || "-",
-
-                            "Relationship of Tumor to Esophagogastric Junction": decode_relT_esph(ieData?.relT) || "-",
-                            "Relationship of Tumor to Esophagogastric Junction (Other)": ieData?.relTOth || "-",
-
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -7572,7 +7568,7 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -7598,10 +7594,11 @@
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
                             "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
-
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
+                            "Relationship of Tumor to Esophagogastric Junction": decode_relT_esph(mdData?.relT) || "-",
+                            "Relationship of Tumor to Esophagogastric Junction (Other)": mdData?.relTOth || "-",
                             "Distance of Tumor Center from Esophagogastric Junction ": decode_disTCEJ_esph(mdData?.disTCEJ) || "-",
                             "Distance of Tumor Center from Esophagogastric Junction (Other) ": mdData?.disTCEJOth || "-",
                             "Histological Type": decode_pt_gast(mdData?.pt) || "-",
@@ -7609,7 +7606,6 @@
                             "Histological Subtype": decode_pst_gast(mdData?.pst) || "-",
                             Grade: decode_gd_esph(mdData?.gd) || "-",
                             "Grade (Other)": mdData?.gdOth || "-",
-
                             "Tumor Extent Gastric": decode_tEEGAS_esph(mdData?.tEEGAS) || "-",
                             "Tumor Extent Gastric (Other)": mdData?.tEEGASOth || "-",
                             LVI: decode_lvi_pni_anal(mdData?.lvi) || "-",
@@ -7643,7 +7639,6 @@
                             "Additional findings": mdData?.af || "-",
                             "Tumor Size": !mdData?.tsz || mdData?.tsz === "xx" ? "-" : mdData.tsz,
                             "sTILs Percent Scores": mdData?.sps || "-",
-
                             ACT: decodeProcedureType(mdData?.act) || "-",
                             "ACT Drug Cycles": mdData?.actdc || "-",
                             "ACT Date of last Cycle": mdData?.actdls || "-",
@@ -7675,7 +7670,6 @@
                             Remarks: fwData_fwlastTimestamp?.rmks || "-",
                             "Treatment Completed": fwData_fwlastTimestamp?.tc || "-",
                             "followUp updated by": fwData_fwlastTimestamp?.fw_ub || "-",
-
                             "Shared Form Date - Time": formatTimestamp(osData?.lastKey) || "-",
                             "Shared Date": osData?.oslastTimestamp?.doe || "-",
                             "Shared Grid": row?.oSgrid,
@@ -7717,10 +7711,6 @@
                             "Event Info": decodeProcedureType(ieData?.es) || "-",
                             "Denovo Event": decodeProcedureType(ieData?.dm) || "-",
                             "Age at Event": ieData?.ag_ms || "-",
-
-                            "Relationship of Tumor to Esophagogastric Junction": decode_relT_esph(ieData?.relT) || "-",
-                            "Relationship of Tumor to Esophagogastric Junction (Other)": ieData?.relTOth || "-",
-
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -7772,7 +7762,7 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -7797,10 +7787,11 @@
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
                             "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
-
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
+                            "Relationship of Tumor to Esophagogastric Junction": decode_relT_esph(mdData?.relT) || "-",
+                            "Relationship of Tumor to Esophagogastric Junction (Other)": mdData?.relTOth || "-",
                             "Distance of Tumor Center from Esophagogastric Junction ": decode_disTCEJ_esph(mdData?.disTCEJ) || "-",
                             "Distance of Tumor Center from Esophagogastric Junction (Other) ": mdData?.disTCEJOth || "-",
                             "Histological Subtype": decode_pst_esph(mdData?.pst) || "-",
@@ -7809,7 +7800,6 @@
                             "Grade (Other)": mdData?.gdOth || "-",
                             "Tumor Extent Esophagus": decode_tEESPH_gast(mdData?.tEESPH) || "-",
                             "Tumor Extent Esophagus (Other)": mdData?.tEESPHOth || "-",
-
                             LVI: decode_lvi_pni_anal(mdData?.lvi) || "-",
                             "LVI (Other)": mdData?.lviOth || "-",
                             PNI: decode_lvi_pni_anal(mdData?.pni) || "-",
@@ -7915,7 +7905,6 @@
                             "Age at Event": ieData?.ag_ms || "-",
                             "Multiple Primary Sites": decode_mps_gast(ieData?.mps) || "-",
                             "Multiple Primary Sites (Present)": ieData?.mpsOth || "-",
-
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -7967,7 +7956,7 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -7993,7 +7982,6 @@
                             "MMR IHC": mdData?.mmrihc ? (mdData?.mmrihc === "los" ? "Loss" : "Intact") : "-",
                             "MMR IHC Loss": decode_mmrihcLoss_gast(mdData?.mmrihcL) || "-",
                             "MMR IHC Loss (MLH1 PMS2 loss)": mdData?.mmrihcL && mdData?.mmrihcL.includes("op1") ? mdData?.mmrihcLOth : "-",
-
                             "Genetic Testing": decodeProcedureType(mdData?.gt) || "-",
                             "Genetic Testing Results": decodeProcedureType(mdData?.gtr) || "-",
                             "Genetic Testing Description": mdData?.gtd || "-",
@@ -8001,7 +7989,6 @@
                             "Macroscopic Evaluation of Mesorectum (Other)": mdData?.memOth || "-",
                             "Tumor Extent Colorectal": decode_tec_anal(mdData?.tec) || "-",
                             "Tumor Extent Colorectal (Other)": mdData?.tecOth || "-",
-
                             "Sub-mucosal Invasion": decode_submI_anal(mdData?.submI) || "-",
                             "Depth of Sub-mucosal Invasion": mdData?.dSubI || "-",
                             "Extent of Sub-mucosal Invasion": mdData?.eSubI || "-",
@@ -8011,7 +7998,6 @@
                             "Other Subtype": mdData?.pstOt || "-",
                             Grade: decodeGrade_anal(mdData?.gd) || "-",
                             "Grade (Other)": mdData?.gdOth || "-",
-
                             "Sub-mucosal Invasion ": decode_submI1_anal(mdData?.submI1) || "-",
                             "Depth of Sub-mucosal Invasion ": decode_dSubMI_anal(mdData?.dSubMI) || "-",
                             "Depth of Sub-mucosal Invasion (Other)": mdData?.dSubMIOth || "-",
@@ -8019,7 +8005,6 @@
                             "Extent of Sub-mucosal Invasion (Note E) (Other)": mdData?.eSubMIEOth || "-",
                             LVI: decode_lviColon(mdData?.lviColo) || "-",
                             "LVI (Other)": mdData?.lviColoOth || "-",
-
                             PNI: decode_lvi_pni_anal(mdData?.pni) || "-",
                             "PNI (Other)": mdData?.pniOth || "-",
                             "Tumor Budding Score": decode_tBS_anal(mdData?.tBS) || "-",
@@ -8036,14 +8021,12 @@
                             "Specimen Margin(s) Involved by Invasive Tumor (Other)": mdData?.sMSITOth || "-",
                             "Margin Status for Non-Invasive Tumor": decode_mststNIT_anal(mdData?.mststNIT) || "-",
                             "Margin Status for Non-Invasive Tumor (Other)": mdData?.mststNITOth || "-",
-
                             pTNM: mdData?.ptnm || "-",
                             "Regional Lymph Node Status": rlnS_hene(mdData?.rlnsts) || "-",
                             "Number Of Nodes Tested": mdData?.nnt || "-",
                             "Number Of Positive Nodes": mdData?.npn || "-",
                             "Tumor Size": !mdData?.tsz || mdData?.tsz === "xx" ? "-" : mdData.tsz,
                             "sTILs Percent Scores": mdData?.sps || "-",
-
                             "Tumor Deposits": decode_tDep_anal(mdData?.tDep) || "-",
                             "Tumor Deposits (Other)": mdData?.tDepOth || "-",
                             "If Tumor Deposits present": decode_tDepP_anal(mdData?.tDepP) || "-",
@@ -8082,7 +8065,6 @@
                             Remarks: fwData_fwlastTimestamp?.rmks || "-",
                             "Treatment Completed": fwData_fwlastTimestamp?.tc || "-",
                             "followUp updated by": fwData_fwlastTimestamp?.fw_ub || "-",
-
                             "Shared Form Date - Time": formatTimestamp(osData?.lastKey) || "-",
                             "Shared Date": osData?.oslastTimestamp?.doe || "-",
                             "Shared Grid": row?.oSgrid,
@@ -8126,7 +8108,6 @@
                             "Age at Event": ieData?.ag_ms || "-",
                             "Multiple Primary Sites": decode_mps_gast(ieData?.mps) || "-",
                             "Multiple Primary Sites (Present)": ieData?.mpsOth || "-",
-
                             "Tissue Sample": decodeProcedureType(ieData?.ss) || "-",
                             "No of FT Tubes": ieData?.nft ? (ieData?.nft.toString() === "0" ? "None" : ieData?.nft) : "-",
                             "FT Tissue Box Name": ftgGrid && typeof ftgGrid === "string" ? ftgGrid.split("/")[0] : "-",
@@ -8159,7 +8140,6 @@
                             "NACT Drug Cycles": ieData?.nactdc || "-",
                             "NACT date of last cycle": ieData?.nactdlc || "-",
                             NART: decodeProcedureType(ieData?.nart) || "-",
-
                             "Dosage & Fractions ": ieData?.nartdc || "-",
                             Techniquecycle: ieData?.narttc || "-",
                             "RT date of last cycle": ieData?.nartdcc || "-",
@@ -8183,7 +8163,7 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -8394,7 +8374,7 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -8602,7 +8582,7 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -8790,7 +8770,7 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -8873,7 +8853,7 @@
                             Radiotherapy: decodeProcedureType(mdData?.rd) || "-",
                             "Dosage & Fractions": mdData?.rdd1 || "-",
                             Technique: mdData?.rdd2 || "-",
-                            Site: mdData?.rdd3 || "-",
+                            "Site ": mdData?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": mdData?.rtdls || "-",
                             "Hormonal Therapy": decodeProcedureType(mdData?.hrt) || "-",
                             "Hormonal Therapy Details": mdData?.hrtD || "-",
@@ -8974,7 +8954,6 @@
                             "NACT Drug Cycles": ieData?.nactdc || "-",
                             "NACT date of last cycle": ieData?.nactdlc || "-",
                             NART: decodeProcedureType(ieData?.nart) || "-",
-
                             "Dosage & Fractions ": ieData?.nartdc || "-",
                             Techniquecycle: ieData?.narttc || "-",
                             "RT date of last cycle": ieData?.nartdcc || "-",
@@ -9000,11 +8979,10 @@
                             "Data Entry By": ieData?.sef_ub || "-",
                             "Head & Neck location": ttyp_hene(mdData?.ttyp) || "-",
                             "Tumor Site": tst_hene(mdData?.tst) || "-",
-
                             "Tumor Subsite": tsub_hene(mdData?.tst, mdData?.tsub, "data") || "-",
                             "Tumor Subsite (Other)": tsub_hene(mdData?.tst, mdData?.tsub, "other") || "-",
                             "HPV status": hpv_hene(mdData?.hpv),
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -9112,7 +9090,7 @@
                             Radiotherapy: decodeProcedureType(mdData?.rd) || "-",
                             "Dosage & Fractions": mdData?.rdd1 || "-",
                             Technique: mdData?.rdd2 || "-",
-                            Site: mdData?.rdd3 || "-",
+                            "Site ": mdData?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": mdData?.rtdls || "-",
                             "Targeted Therapy": decodeProcedureType(mdData?.trt) || "-",
                             "Targeted Therapy Details": mdData?.trtD || "-",
@@ -9135,7 +9113,6 @@
                             Remarks: fwData_fwlastTimestamp?.rmks || "-",
                             "Treatment Completed": fwData_fwlastTimestamp?.tc || "-",
                             "followUp updated by": fwData_fwlastTimestamp?.fw_ub || "-",
-
                             "Shared Form Date - Time": formatTimestamp(osData?.lastKey) || "-",
                             "Shared Date": osData?.oslastTimestamp?.doe || "-",
                             "Shared Grid": row?.oSgrid,
@@ -9209,7 +9186,6 @@
                             "NACT Drug Cycles": ieData?.nactdc || "-",
                             "NACT date of last cycle": ieData?.nactdlc || "-",
                             NART: decodeProcedureType(ieData?.nart) || "-",
-
                             "Dosage & Fractions": ieData?.nartdc || "-",
                             Techniquecycle: ieData?.narttc || "-",
                             "RT date of last cycle": ieData?.nartdcc || "-",
@@ -9233,7 +9209,7 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Age at Marriage": mdData?.aam || "-",
@@ -9286,14 +9262,13 @@
                             "Number Of Positive Para-aortic Nodes": mdData?.ppan || "-",
                             "Tumor Size": !mdData?.tsz || mdData?.tsz === "xx" ? "-" : mdData.tsz,
                             "sTILs Percent Scores": mdData?.sps || "-",
-
                             ACT: decodeProcedureType(mdData?.act) || "-",
                             "ACT Drug Cycles": mdData?.actdc || "-",
                             "ACT Date of last Cycle": mdData?.actdls || "-",
                             Radiotherapy: decodeProcedureType(mdData?.rd) || "-",
                             "Dosage & Fractions ": mdData?.rdd1 || "-",
                             Technique: mdData?.rdd2 || "-",
-                            Site: mdData?.rdd3 || "-",
+                            "Site ": mdData?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": mdData?.rtdls || "-",
                             "Targeted Therapy": decodeProcedureType(mdData?.trt) || "-",
                             "Targeted Therapy Details": mdData?.trtD || "-",
@@ -9322,7 +9297,6 @@
                             Remarks: fwData_fwlastTimestamp?.rmks || "-",
                             "Treatment Completed": fwData_fwlastTimestamp?.tc || "-",
                             "followUp updated by": fwData_fwlastTimestamp?.fw_ub || "-",
-
                             "Shared Form Date - Time": formatTimestamp(osData?.lastKey) || "-",
                             "Shared Date": osData?.oslastTimestamp?.doe || "-",
                             "Shared Grid": row?.oSgrid,
@@ -9415,10 +9389,9 @@
                             "Primary Culture Sample Received Time": formatTimestamp(ieData?.psrt) || "-",
                             "Primary Culture Sample processed Time": formatTimestamp(ieData?.pspt) || "-",
                             "Data Entry By": ieData?.sef_ub || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
                             "History of cancer": decodeProcedureType(mdData?.hoc),
                             Type: mdData?.typ,
                             "Treatment taken": mdData?.treat,
@@ -9487,7 +9460,7 @@
                             Technique: mdData?.rdd2 || "-",
                             "Site ": mdData?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": mdData?.rtdls || "-",
-                            Brachytherapy: decodeProcedureType(mdData?.bd) || "-",
+                            "Brachy Therapy": decodeProcedureType(mdData?.bd) || "-",
                             Dosage: mdData?.bdd1 || "-",
                             "Brachytherapy Date of last Cycle": mdData?.btdls || "-",
                             "Hormonal Therapy": decodeProcedureType(mdData?.hrt) || "-",
@@ -9525,7 +9498,6 @@
                             Remarks: fwData_fwlastTimestamp?.rmks || "-",
                             "Treatment Completed": fwData_fwlastTimestamp?.tc || "-",
                             "followUp updated by": fwData_fwlastTimestamp?.fw_ub || "-",
-
                             "Shared Form Date - Time": formatTimestamp(osData?.lastKey) || "-",
                             "Shared Date": osData?.oslastTimestamp?.doe || "-",
                             "Shared Grid": row?.oSgrid,
@@ -9622,7 +9594,7 @@
                             BMI: mdData?.bmi || "-",
                             "Weight at diagnosis": mdData?.wad || "-",
                             "Loss of appetite": mdData?.loa || "-",
-                            "Family History Cancer": decodeProcedureType(mdData?.fhc),
+                            "Family History of Cancer": decodeProcedureType(mdData?.fhc),
                             "Family Relation": mdData?.fhcr || "-",
                             "Family Cancer Type": mdData?.fhct || "-",
                             "Food Habbits": mdData?.fh === "true" ? "Veg" : mdData?.fh === "false" ? "Non Veg" : "-",
@@ -9717,7 +9689,7 @@
                             "PCI Score": mdData?.pci || "-",
                             Radiotherapy: decodeProcedureType(mdData?.rd) || "-",
                             Technique: mdData?.rdd2 || "-",
-                            Site: mdData?.rdd3 || "-",
+                            "Site ": mdData?.rdd3 || "-",
                             "Radiotherapy Date of last Cycle": mdData?.rtdls || "-",
                             "Hormonal Therapy": decodeProcedureType(mdData?.hrt) || "-",
                             "Hormonal Therapy Details": mdData?.hrtD || "-",
@@ -9769,6 +9741,7 @@
                     }
                 });
             }
+
             function downloadExcel(rowPromises) {
                 Promise.all(rowPromises)
                     .then((rowsData) => {

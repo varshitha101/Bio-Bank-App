@@ -3622,8 +3622,7 @@ function validateForm1() {
                         ag_ms: document.getElementById("mpt_age_esph").value || "",
                         // site: document.getElementById("mpt_site_esph").value || "",
                         // siteOth: document.getElementById("mpt_site_Oth_esph").value || "",
-                        relT: document.getElementById("relT_esph").value || "",
-                        relTOth: document.getElementById("relT_Oth_esph").value || "",
+
                         // disT: document.getElementById("disT_esph").value || "",
                         // disTOth: document.getElementById("disT_Oth_esph").value || "",
                         ss: document.querySelector('input[name="specimenSample_esph"]:checked').value,
@@ -3727,8 +3726,7 @@ function validateForm1() {
                         ag_ms: document.getElementById("mpt_age_gast").value || "",
                         // site: document.getElementById("mpt_site_gast").value || "",
                         // siteOth: document.getElementById("mpt_site_Oth_gast").value || "",
-                        relT: document.getElementById("relT_gast").value || "",
-                        relTOth: document.getElementById("relT_Oth_gast").value || "",
+
                         // disT: document.getElementById("disT_gast").value || "",
                         // disTOth: document.getElementById("disT_Oth_gast").value || "",
                         ss: document.querySelector('input[name="specimenSample_gast"]:checked').value,
@@ -4948,7 +4946,8 @@ function validateForm2() {
                 pst: document.getElementById("subType_gast").value || "",
                 gd: document.getElementById("sampleGrade_gast")?.value || "",
                 gdOth: document.getElementById("sampleGrade_Oth_gast")?.value || "",
-
+                relT: document.getElementById("relT_gast").value || "",
+                relTOth: document.getElementById("relT_Oth_gast").value || "",
                 tEEGAS: document.getElementById("tEEGAS_gast")?.value || "",
                 tEEGASOth: document.getElementById("tEEGAS_Oth_gast")?.value || "",
 
@@ -5474,19 +5473,19 @@ function validateForm2() {
         const form2Data = {
             md: {
                 fhc: document.querySelector('input[name="RadioFHabit_esph"]:checked')?.value || "",
-                fhcr: document.getElementById("familyRelation_esph").value || "",
-                fhct: document.getElementById("familyCancerType_esph").value || "",
+                fhcr: document.getElementById("familyRelation_esph")?.value || "",
+                fhct: document.getElementById("familyCancerType_esph")?.value || "",
                 fh: document.querySelector('input[name="RadioFdHabit_esph"]:checked')?.value || "",
                 hac: document.querySelector('input[name="RadioAlcoholHabit_esph"]:checked')?.value || "",
                 hs: document.querySelector('input[name="RadioSmokeHabit_esph"]:checked')?.value || "",
                 ec: document.querySelector('input[name="ECH_esph"]:checked')?.value || "",
                 cm: medResults,
-                ffqc: document.getElementById("ffQcComments_esph").value || "",
-                ftr: document.getElementById("ffTissueRemarks_esph").value || "",
+                ffqc: document.getElementById("ffQcComments_esph")?.value || "",
+                ftr: document.getElementById("ffTissueRemarks_esph")?.value || "",
                 tst: document.getElementById("tumor_esph")?.value || "",
-                tstOth: document.getElementById("tumor_Oth_esph").value || "",
-                tp: document.getElementById("tumorPercentage_esph").value || "",
-                ad: document.getElementById("ageAtDiagnosis_esph").value || "",
+                tstOth: document.getElementById("tumor_Oth_esph")?.value || "",
+                tp: document.getElementById("tumorPercentage_esph")?.value || "",
+                ad: document.getElementById("ageAtDiagnosis_esph")?.value || "",
                 cs: document.getElementById("clinicalStage_esph")?.value || "",
                 ihcm: document.querySelector('input[name="IHC_esph"]:checked')?.value || "",
                 ihcd: document.getElementById("IHC_Description_esph")?.value || "",
@@ -5497,10 +5496,12 @@ function validateForm2() {
                 gt: document.querySelector('input[name="GeneticT_esph"]:checked')?.value || "",
                 gtr: document.getElementById("gtr_esph")?.value || "",
                 gtd: document.getElementById("GT_Description_esph")?.value || "",
+                relT: document.getElementById("relT_esph").value || "",
+                relTOth: document.getElementById("relT_Oth_esph").value || "",
                 disTCEJ: document.getElementById("disTCEJ_esph")?.value || "",
                 disTCEJOth: document.getElementById("disTCEJ_Oth_esph")?.value || "",
-                pst: document.getElementById("subtype_esph").value || "",
-                pstOt: document.getElementById("pstOt_esph").value || "",
+                pst: document.getElementById("subtype_esph")?.value || "",
+                pstOt: document.getElementById("pstOt_esph")?.value || "",
                 gd: document.getElementById("sampleGrade_esph")?.value || "",
                 gdOth: document.getElementById("sampleGrade_Oth_esph")?.value || "",
                 tEESPH: document.getElementById("tEESPH_esph")?.value || "",
@@ -5523,22 +5524,22 @@ function validateForm2() {
                 mststDIMAdd,
                 ptnm: document.getElementById("pTNM_esph")?.value || "",
                 rlnsts: document.querySelector('input[name="rlnsts_esph"]:checked')?.value || "",
-                nnt: document.getElementById("nodesTested_esph").value || "",
-                npn: document.getElementById("positiveNodes_esph").value || "",
-                af: document.getElementById("af_esph").value || "",
+                nnt: document.getElementById("nodesTested_esph")?.value || "",
+                npn: document.getElementById("positiveNodes_esph")?.value || "",
+                af: document.getElementById("af_esph")?.value || "",
                 tsz: tumorSize,
-                sps: document.getElementById("sps_esph").value || "",
+                sps: document.getElementById("sps_esph")?.value || "",
 
                 act: document.querySelector('input[name="ACT_esph"]:checked')?.value || "",
-                actdc: document.getElementById("actDrugCycles_esph").value || "",
-                actdls: document.getElementById("actDateLastCycle_esph").value || "",
+                actdc: document.getElementById("actDrugCycles_esph")?.value || "",
+                actdls: document.getElementById("actDateLastCycle_esph")?.value || "",
                 rd: document.querySelector('input[name="RadioT_esph"]:checked')?.value || "",
-                rdd1: document.getElementById("rtDetails1_esph").value || "",
-                rdd2: document.getElementById("rtDetails2_esph").value || "",
-                rdd3: document.getElementById("rtDetails3_esph").value || "",
-                rtdls: document.getElementById("radiotherapyLastCycleDate_esph").value || "",
+                rdd1: document.getElementById("rtDetails1_esph")?.value || "",
+                rdd2: document.getElementById("rtDetails2_esph")?.value || "",
+                rdd3: document.getElementById("rtDetails3_esph")?.value || "",
+                rtdls: document.getElementById("radiotherapyLastCycleDate_esph")?.value || "",
                 trt: document.querySelector('input[name="tarT_esph"]:checked')?.value || "",
-                trtD: document.getElementById("Tar_Cycles_esph").value || "",
+                trtD: document.getElementById("Tar_Cycles_esph")?.value || "",
                 mdu: user,
                 ipba: document.querySelector('input[name="pbT_esph"]:checked')?.value || "",
                 ipbainfo: document.getElementById("PBInput_esph")?.value || "",
@@ -6430,8 +6431,7 @@ async function fillIeForm_gast(ieData) {
     document.getElementById("mpt_age_gast").value = ieData.ag_ms || "";
     // document.getElementById("mpt_site_gast").value = ieData.site || "";
     // document.getElementById("mpt_site_Oth_gast").value = ieData.siteOth || "";
-    document.getElementById("relT_gast").value = ieData.relT || "";
-    document.getElementById("relT_Oth_gast").value = ieData.relTOth || "";
+
     // document.getElementById("disT_gast").value = ieData.disT || "";
     // document.getElementById("disT_Oth_gast").value = ieData.disTOth || "";
     if (ieData.ss) document.querySelector(`input[name="specimenSample_gast"][value="${ieData.ss}"]`).checked = true || "";
@@ -6490,6 +6490,7 @@ async function fillIeForm_gast(ieData) {
     if (ieData.nact) document.querySelector(`input[name="NACT_gast"][value="${ieData.nact}"]`).checked = true || "";
     NactYes_gast();
     document.getElementById("nactEff_gast").value = ieData.nactEff || "";
+    document.getElementById("nactEff_gast").dispatchEvent(new Event("change"));
     document.getElementById("nactEff_Oth_gast").value = ieData.nactEffOth || "";
     document.getElementById("NACT_cycle_gast").value = ieData.nactdc || "";
     document.getElementById("NACT_cycle_D_gast").value = ieData.nactdlc || "";
@@ -8795,6 +8796,9 @@ function fillMdForm_gast(mdData) {
         GeneticT_gast();
         document.getElementById("gtr_gast").value = mdData?.gtr || "";
         document.getElementById("GT_Description_gast").value = mdData?.gtd || "";
+
+        document.getElementById("relT_gast").value = mdData.relT || "";
+        document.getElementById("relT_Oth_gast").value = mdData.relTOth || "";
 
         document.getElementById("disTCEJ_gast").value = mdData?.disTCEJ || "";
         document.getElementById("disTCEJ_Oth_gast").value = mdData?.disTCEJOth || "";
